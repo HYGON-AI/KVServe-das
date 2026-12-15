@@ -1,0 +1,579 @@
+{
+  "active105.so": {
+    "source": "active105.hip",
+    "unit": "candidate.hip",
+    "flags": [
+      "-O3",
+      "-std=c++17",
+      "-fPIC",
+      "-shared",
+      "--offload-arch=gfx936"
+    ],
+    "sha256": "c7282fa1335d27233781f12b2c416700370a2d598dc6f9f277158955e66e2019",
+    "runtime": "kvserve/native/pd/fp8_128k/packet127-native/active105.so",
+    "elf_sha256": "c6575878ccc63ec552004880d90dafe6184690a4f1db8b518194ebf2a0d49582"
+  },
+  "cemit.so": {
+    "source": "cemit.hip",
+    "unit": "candidate.hip",
+    "flags": [
+      "-O3",
+      "-std=c++17",
+      "-fPIC",
+      "-shared",
+      "--offload-arch=gfx936"
+    ],
+    "sha256": "4fc69a2e9cd64d6ac6425950d0bfdc3faf85d55ecd82fdbfa62b519877563ab0",
+    "runtime": "kvserve/native/pd/fp8_128k/packet127-native/cemit.so",
+    "elf_sha256": "e3bcd87f52637b716f7b418c98631790b0ba83f36a772a5c0daeb73d46c91254"
+  },
+  "early1.so": {
+    "source": "early1.hip",
+    "unit": "candidate.hip",
+    "flags": [
+      "-O3",
+      "-std=c++17",
+      "-fPIC",
+      "-shared",
+      "--offload-arch=gfx936"
+    ],
+    "sha256": "f77214647ec61c00631fd06fb85db9a6f8d89f5e83f8b9ded7545acbecabfa94",
+    "runtime": "kvserve/native/pd/fp8_128k/packet127-native/early1.so",
+    "elf_sha256": "9377ed8f5fb541d6c342912fb75cd19a7400824c26c950b52bc9e13718b2ecdd"
+  },
+  "early2.so": {
+    "source": "early2.hip",
+    "unit": "candidate.hip",
+    "flags": [
+      "-O3",
+      "-std=c++17",
+      "-fPIC",
+      "-shared",
+      "--offload-arch=gfx936"
+    ],
+    "sha256": "ff379dad02409d80df0ed5dd9aa6117c60a01075b6099adb57d05f9f4a0c4ceb",
+    "runtime": "kvserve/native/pd/fp8_128k/packet127-native/early2.so",
+    "elf_sha256": "bb3cc338a79fb621d3131dc1c49aba96f0a07f1fd41477672c36e6551074eaa6"
+  },
+  "expand89.so": {
+    "source": "expand89.hip",
+    "unit": "candidate.hip",
+    "flags": [
+      "-O3",
+      "-std=c++17",
+      "-fPIC",
+      "-shared",
+      "--offload-arch=gfx936"
+    ],
+    "sha256": "1e167fbcf6a30669104811acf383863d8277d0724c982105e1b89fe9e91f9268",
+    "runtime": "kvserve/native/pd/fp8_128k/packet127-native/expand89.so",
+    "elf_sha256": "8fa7cb08232c82289135c320da92ad802310118f64691c30e759e617d496f8a2"
+  },
+  "fetch100.so": {
+    "source": "fetch100.hip",
+    "unit": "candidate.hip",
+    "flags": [
+      "-O3",
+      "-std=c++17",
+      "-fPIC",
+      "-shared",
+      "--offload-arch=gfx936"
+    ],
+    "sha256": "6eb690d9a4498f2a6251303f7023ffdb79bdb5d32fffa087fb3d165fbd7d5aa4",
+    "runtime": "kvserve/native/pd/fp8_128k/packet127-native/fetch100.so",
+    "elf_sha256": "dc7a354b4fe8f34a50aa8f0134757f6f6bd4c822c751a9952007a194c7e69b20"
+  },
+  "flat.so": {
+    "source": "flat.hip",
+    "unit": "candidate.hip",
+    "flags": [
+      "-O3",
+      "-std=c++17",
+      "-fPIC",
+      "-shared",
+      "--offload-arch=gfx936"
+    ],
+    "sha256": "551c98ab80b9c10935664dfc250d4a5f151bf9933d84049508c33eff19b110e0",
+    "runtime": "kvserve/native/pd/fp8_128k/packet127-native/flat.so",
+    "elf_sha256": "9da6d9617fff366b43b8fb672a0abab451fcdbcc967a8440d332615f19b9b467"
+  },
+  "libpd-direct-restore.so": {
+    "source": "direct_restore.hip",
+    "unit": "direct_restore.hip",
+    "flags": [
+      "-O3",
+      "-std=c++17",
+      "-fPIC",
+      "-shared",
+      "--offload-arch=gfx936",
+      "-DPACKET_MODE=1",
+      "-DLUT_KEY=1",
+      "-DLUT_VALUE=1",
+      "-DREGISTER_VALUE=1",
+      "-DFRAME_SCAN=1",
+      "-DINGRESS_MODE=1",
+      "-DLC_LAYOUT=1",
+      "-DRESTORE_ORDER=2",
+      "-DREGISTER_KEY=1",
+      "-DRESTORE_OCC=3"
+    ],
+    "sha256": "014b6725e3162234b188eb8162d34d2507a14d6c344e5b387f5b98694024077a",
+    "runtime": "kvserve/native/pd/fp8_128k/packet127-native/libpd-direct-restore.so",
+    "elf_sha256": "79aeb3024610a5df46194e313c597f3a4353d65288f8c9a1f66de4b5f9eb344b"
+  },
+  "libpd-frameprep.so": {
+    "source": "frame_descriptor.cpp",
+    "unit": "frame_descriptor.cpp",
+    "flags": [
+      "-O3",
+      "-std=c++17",
+      "-shared",
+      "-fPIC"
+    ],
+    "sha256": "d2b811ad6d3dfff17c6813cffe826b6cb0df4f45ee4f206136450d85a325e420",
+    "runtime": "kvserve/native/pd/fp8_128k/packet127-native/libpd-frameprep.so",
+    "elf_sha256": "5fe9ed6210600ccf74c9d13528612d66c6bb03afdcd57d40144aa9757ce674ea"
+  },
+  "libpd-gdn-fused.so": {
+    "source": "gdn_fused.hip",
+    "unit": "gdn_fused.hip",
+    "flags": [
+      "-O3",
+      "-std=c++17",
+      "-fPIC",
+      "-shared",
+      "--offload-arch=gfx936"
+    ],
+    "sha256": "5d9d0adf01306d0ea3f1a3a995a29ffdf4934241dfdd9cfd809111101c480b3c",
+    "runtime": "kvserve/native/pd/fp8_128k/packet127-native/libpd-gdn-fused.so",
+    "elf_sha256": "a002b4ec3fdf2b59443521c7980e4b7302ce8eadac3f42561c0149359173ef9b"
+  },
+  "libpd-lcwrite-restore.so": {
+    "source": "key_swizzled_restore.hip",
+    "unit": "key_swizzled_restore.hip",
+    "flags": [
+      "-O3",
+      "-std=c++17",
+      "-fPIC",
+      "-shared",
+      "--offload-arch=gfx936",
+      "-DPACKET_MODE=1",
+      "-DLUT_KEY=1",
+      "-DLUT_VALUE=1",
+      "-DREGISTER_VALUE=1",
+      "-DFRAME_SCAN=1",
+      "-DINGRESS_MODE=1",
+      "-DLC_LAYOUT=1",
+      "-DRESTORE_ORDER=2",
+      "-DREGISTER_KEY=1",
+      "-DRESTORE_OCC=3",
+      "-DV_STORE4=1"
+    ],
+    "sha256": "0d976895ca3a6fc19b2b8c63a7377cc268b3e9eff483066308f3705493c03e2c",
+    "runtime": "kvserve/native/pd/fp8_128k/packet127-native/libpd-lcwrite-restore.so",
+    "elf_sha256": "bffdc2ca54885156fe50b40edb2adc4da17259d6acfc2aaf0c68b1589c707a8a"
+  },
+  "libpd-pack-stripe.so": {
+    "source": "pack_stripe.hip",
+    "unit": "pack_stripe.hip",
+    "flags": [
+      "-O3",
+      "-shared",
+      "-fPIC",
+      "--offload-arch=gfx936"
+    ],
+    "sha256": "280fc58a5a64b70e694e708917c6b8a37f03e20cefd67527c0055b7c5c95362f",
+    "runtime": "kvserve/native/pd/fp8_128k/packet127-native/libpd-pack-stripe.so",
+    "elf_sha256": "affa6a7013601cbb9fd714729b80e2f57b23319b630697f822b14b1d953f4ebc"
+  },
+  "libpd-pairprep.so": {
+    "source": "page_pairs.cpp",
+    "unit": "page_pairs.cpp",
+    "flags": [
+      "-O3",
+      "-std=c++17",
+      "-shared",
+      "-fPIC"
+    ],
+    "sha256": "188038cd37a4ce5e0eea9fcbb928856ab1d3a353f8f3d43d4547726271425a7b",
+    "runtime": "kvserve/native/pd/fp8_128k/packet127-native/libpd-pairprep.so",
+    "elf_sha256": "11c914275116ecc4e27d3341ada7f81066c62873f9fb5703af2a21185be9b8d2"
+  },
+  "libpd-qsa-elide.so": {
+    "source": "qsa_elide.hip",
+    "unit": "qsa_elide.hip",
+    "flags": [
+      "-O3",
+      "-std=c++17",
+      "-fPIC",
+      "-shared",
+      "--offload-arch=gfx936"
+    ],
+    "sha256": "43ceef1d053210fda59dfae7f97bdae0476205eb3f343e89d2113a44d8079feb",
+    "runtime": "kvserve/native/pd/fp8_128k/packet127-native/libpd-qsa-elide.so",
+    "elf_sha256": "cd8a49e32520d77f348619cacf852de3881f0e9aad6b457ac10ef2f54c6d0907"
+  },
+  "libpd-sendprep.so": {
+    "source": "sendprep.cpp",
+    "unit": "sendprep.cpp",
+    "flags": [
+      "-O3",
+      "-std=c++17",
+      "-shared",
+      "-fPIC"
+    ],
+    "sha256": "7c11b30638b00de8069340d10022e7bd660b638fccac49225cbabea6a74cc8bc",
+    "runtime": "kvserve/native/pd/fp8_128k/packet127-native/libpd-sendprep.so",
+    "elf_sha256": "aa1a7293bd2c675e002dd47bbaf5312dac49706a49c8dba9d1cb65d303e5aa03"
+  },
+  "libpd-unpack-flow.so": {
+    "source": "unpack_flow.hip",
+    "unit": "unpack_flow.hip",
+    "flags": [
+      "-O3",
+      "-shared",
+      "-fPIC",
+      "--offload-arch=gfx936"
+    ],
+    "sha256": "1554cd9d9af4f148cfdc0efc6ce885dea57981591cc7c65011222701aff71d98",
+    "runtime": "kvserve/native/pd/fp8_128k/packet127-native/libpd-unpack-flow.so",
+    "elf_sha256": "815184e17a9dda3621c734f7eb7e76eb84eb03548db9decc5890343086de4f21"
+  },
+  "libpd-unpack-tiles.so": {
+    "source": "unpack_tiles.hip",
+    "unit": "unpack_tiles.hip",
+    "flags": [
+      "-O3",
+      "-std=c++17",
+      "-fPIC",
+      "-shared",
+      "--offload-arch=gfx936"
+    ],
+    "sha256": "fdae56daee73b1cea3130b5ef7878b13c118ccd5caa7733f94cb60d2b8f89264",
+    "runtime": "kvserve/native/pd/fp8_128k/packet127-native/libpd-unpack-tiles.so",
+    "elf_sha256": "ea24f96354f41640a565ba0508670fc6b0d46cb70459a3d770467324169027cc"
+  },
+  "libpd-wide-key.so": {
+    "source": "key.hip",
+    "unit": "key.hip",
+    "flags": [
+      "-O3",
+      "-std=c++17",
+      "-fPIC",
+      "-shared",
+      "--offload-arch=gfx936"
+    ],
+    "sha256": "78378d8fda1d1d16661fd42c4ac588e4166e0c22ba6a1b3d8bb86898dddf7163",
+    "runtime": "kvserve/native/pd/fp8_128k/packet127-native/libpd-wide-key.so",
+    "elf_sha256": "4c55482ede4eec086e2ce9aed7c83d69d1e35fb5cf9b31cab8981d8623842f60"
+  },
+  "libpd-wide-mixed.so": {
+    "source": "mixed.hip",
+    "unit": "mixed.hip",
+    "flags": [
+      "-O3",
+      "-std=c++17",
+      "-fPIC",
+      "-shared",
+      "--offload-arch=gfx936"
+    ],
+    "sha256": "77159d963df9358e28d2817373b7f1adfc5fbfc3cd2e30b2385997b8aae38b36",
+    "runtime": "kvserve/native/pd/fp8_128k/packet127-native/libpd-wide-mixed.so",
+    "elf_sha256": "7f112e83457f7023fe9f620de6cff163bea6d0b4c31346875491585c039de8e4"
+  },
+  "libpd-wide-packet.so": {
+    "source": "packet.hip",
+    "unit": "packet.hip",
+    "flags": [
+      "-O3",
+      "-std=c++17",
+      "-fPIC",
+      "-shared",
+      "--offload-arch=gfx936",
+      "-DPACKET_MODE=1"
+    ],
+    "sha256": "60e14ad6fc640497d160683a1f807c845226f989ff61e826f24d45f989bfd07a",
+    "runtime": "kvserve/native/pd/fp8_128k/packet127-native/libpd-wide-packet.so",
+    "elf_sha256": "b01e4f7f0c9031c52dc80870bacbf340454c4247739cb18edb3bb596a8099877"
+  },
+  "p65m49.so": {
+    "source": "p65m49.hip",
+    "unit": "candidate.hip",
+    "flags": [
+      "-O3",
+      "-std=c++17",
+      "-fPIC",
+      "-shared",
+      "--offload-arch=gfx936"
+    ],
+    "sha256": "a47ecd9b095d8e30f7c69a40d8f7a592e625b9021ef6ab143759b41acbe5a4e5",
+    "runtime": "kvserve/native/pd/fp8_128k/packet127-native/p65m49.so",
+    "elf_sha256": "8029a075879672f85cd8917cd09e71666d67c56669cc344a73deb61c9229b733"
+  },
+  "pkvs.so": {
+    "source": "pkvs.hip",
+    "unit": "candidate.hip",
+    "flags": [
+      "-O3",
+      "-std=c++17",
+      "-fPIC",
+      "-shared",
+      "--offload-arch=gfx936"
+    ],
+    "sha256": "db34dc6f25aacd1ecba68a00bc5027f40b6e31ece281ffd5b8cbb96463ad2d3c",
+    "runtime": "kvserve/native/pd/fp8_128k/packet127-native/pkvs.so",
+    "elf_sha256": "c5711263a62e56d8fae2dc4b36fa10d951526c035d4dfaaa831bffb27b117931"
+  },
+  "post14v4.so": {
+    "source": "post14v4.hip",
+    "unit": "candidate.hip",
+    "flags": [
+      "-O3",
+      "-std=c++17",
+      "-fPIC",
+      "-shared",
+      "--offload-arch=gfx936"
+    ],
+    "sha256": "67ea093dffcd1a7c371cbbb778d885db47b23d904e1e670cfe7882f7f8e6bcf5",
+    "runtime": "kvserve/native/pd/fp8_128k/packet127-native/post14v4.so",
+    "elf_sha256": "725e9ff9fcd93b9afe0d2125a5742da7148ce3373021a473daec8d06c6d39c67"
+  },
+  "q12emit.so": {
+    "source": "q12safe.hip",
+    "unit": "candidate.hip",
+    "flags": [
+      "-O3",
+      "-std=c++17",
+      "-fPIC",
+      "-shared",
+      "--offload-arch=gfx936"
+    ],
+    "sha256": "93d3f6e3a26ad6c7cd4d03b5ecbc1f90ddd4a89fd1080499082002c248accc62",
+    "runtime": "kvserve/native/pd/fp8_128k/packet127-native/q12emit.so",
+    "elf_sha256": "2ed44a40e89ba323e39d6dedfcc38914dea268b78ac145ea5e0ec1f7082161d2"
+  },
+  "q12one.so": {
+    "source": "q12one.hip",
+    "unit": "candidate.hip",
+    "flags": [
+      "-O3",
+      "-std=c++17",
+      "-fPIC",
+      "-shared",
+      "--offload-arch=gfx936"
+    ],
+    "sha256": "a592b9c6c509b405b015285fa24ca3c3d03ac08f675270160c625969c5aadd70",
+    "runtime": "kvserve/native/pd/fp8_128k/packet127-native/q12one.so",
+    "elf_sha256": "57e2ac43ab4eb9dd39b6cc428b701081bd1c6e32f76129f3decf5a7a42c29f91"
+  },
+  "q12two.so": {
+    "source": "q12two.hip",
+    "unit": "candidate.hip",
+    "flags": [
+      "-O3",
+      "-std=c++17",
+      "-fPIC",
+      "-shared",
+      "--offload-arch=gfx936"
+    ],
+    "sha256": "b0d7011b73f01603c20d827faba7a38b40edc944532515b9aebeffcd7d72114a",
+    "runtime": "kvserve/native/pd/fp8_128k/packet127-native/q12two.so",
+    "elf_sha256": "e65d61cf66f23324e475240aac66f44f649f32ea6d578e521eddd98f89eff105"
+  },
+  "r39map.so": {
+    "source": "r39map.hip",
+    "unit": "candidate.hip",
+    "flags": [
+      "-O3",
+      "-std=c++17",
+      "-fPIC",
+      "-shared",
+      "--offload-arch=gfx936"
+    ],
+    "sha256": "3ae040c05742fd9f960d194e156f742ecf3ed644afd5ceb158cac4a909eb1b12",
+    "runtime": "kvserve/native/pd/fp8_128k/packet127-native/r39map.so",
+    "elf_sha256": "7f1745d09cf02185f68b0f5809a1dd07478c4ababbd23f242432105da60d940b"
+  },
+  "r40bulk.so": {
+    "source": "r40bulk.hip",
+    "unit": "candidate.hip",
+    "flags": [
+      "-O3",
+      "-std=c++17",
+      "-fPIC",
+      "-shared",
+      "--offload-arch=gfx936"
+    ],
+    "sha256": "8c6febb80809e3c622c0cbeaa61ea058cd50d15887b7da6f6de0ace777478b96",
+    "runtime": "kvserve/native/pd/fp8_128k/packet127-native/r40bulk.so",
+    "elf_sha256": "910351c570a751c5b0f95efd596f3d9852f772ba083c531ce35a5be0b9fe8cc5"
+  },
+  "r40tail.so": {
+    "source": "r40tail.hip",
+    "unit": "candidate.hip",
+    "flags": [
+      "-O3",
+      "-std=c++17",
+      "-fPIC",
+      "-shared",
+      "--offload-arch=gfx936"
+    ],
+    "sha256": "8eebb9b621e494e0399fec381d2c9990e44d7bac9655eb928b8f29809e915a18",
+    "runtime": "kvserve/native/pd/fp8_128k/packet127-native/r40tail.so",
+    "elf_sha256": "d39548c5f0fed589680ee08ec4ea5581cea301d538609af091dd7c04b12975a8"
+  },
+  "r64m49h2.so": {
+    "source": "r64m49h2.hip",
+    "unit": "candidate.hip",
+    "flags": [
+      "-O3",
+      "-std=c++17",
+      "-fPIC",
+      "-shared",
+      "--offload-arch=gfx936"
+    ],
+    "sha256": "ce1400c358098cba3918c5174521c33684b07455bd630db21b81c5432e6b15d2",
+    "runtime": "kvserve/native/pd/fp8_128k/packet127-native/r64m49h2.so",
+    "elf_sha256": "bdf66ad51e9773ac60cc73193b8b1e3559153893470cffafc4098edf446aac36"
+  },
+  "read129b.so": {
+    "source": "read129b.hip",
+    "unit": "candidate.hip",
+    "flags": [
+      "-O3",
+      "-std=c++17",
+      "-fPIC",
+      "-shared",
+      "--offload-arch=gfx936"
+    ],
+    "sha256": "fcfa4dc3b7aa6e07af10ce2dc47556945467d9f52f49fc36434bd7e6232c987a",
+    "runtime": "kvserve/native/pd/fp8_128k/packet127-native/read129b.so",
+    "elf_sha256": "ef2f7a8285c83146a2e9376a8db77f93f02efcaa64b3077fbfa448f765f016a1"
+  },
+  "read86.so": {
+    "source": "read86.hip",
+    "unit": "candidate.hip",
+    "flags": [
+      "-O3",
+      "-std=c++17",
+      "-fPIC",
+      "-shared",
+      "--offload-arch=gfx936"
+    ],
+    "sha256": "385d342da6912565afbdbcd13201dc512a26fc9b4b971095725004fca8c6a2a2",
+    "runtime": "kvserve/native/pd/fp8_128k/packet127-native/read86.so",
+    "elf_sha256": "c79ab3676c2f4d9651e67e44fd4243cc740d419164dd029e10b5ca5195714b92"
+  },
+  "read93.so": {
+    "source": "read93.hip",
+    "unit": "candidate.hip",
+    "flags": [
+      "-O3",
+      "-std=c++17",
+      "-fPIC",
+      "-shared",
+      "--offload-arch=gfx936"
+    ],
+    "sha256": "62e8189fefbd801a699ee61bdb413088044910db127e5a50c1289c110ae48820",
+    "runtime": "kvserve/native/pd/fp8_128k/packet127-native/read93.so",
+    "elf_sha256": "263b72443ceb9b0dc3818fbc1351309e9eccbae2bc2c1a0f7884aab0427d8947"
+  },
+  "read95.so": {
+    "source": "read95.hip",
+    "unit": "candidate.hip",
+    "flags": [
+      "-O3",
+      "-std=c++17",
+      "-fPIC",
+      "-shared",
+      "--offload-arch=gfx936"
+    ],
+    "sha256": "8bfd9c16fef6cca6ecc8d49285289a53d1f8802be8df2bbc228725a5a7029fd1",
+    "runtime": "kvserve/native/pd/fp8_128k/packet127-native/read95.so",
+    "elf_sha256": "8a41c260926558ab377fc06a9c7084aa9c380697583f4a4d00a4bd89484b7b7d"
+  },
+  "resident87.so": {
+    "source": "resident87.hip",
+    "unit": "candidate.hip",
+    "flags": [
+      "-O3",
+      "-std=c++17",
+      "-fPIC",
+      "-shared",
+      "--offload-arch=gfx936"
+    ],
+    "sha256": "73057b820678e48d4e0922f5bebc1cda8a27a8349c4742719ed088848d1ba240",
+    "runtime": "kvserve/native/pd/fp8_128k/packet127-native/resident87.so",
+    "elf_sha256": "43526f454b751562b3159807977a0318d2b079946220a03c3936f665aee52191"
+  },
+  "scale32.so": {
+    "source": "scale32.hip",
+    "unit": "candidate.hip",
+    "flags": [
+      "-O3",
+      "-std=c++17",
+      "-fPIC",
+      "-shared",
+      "--offload-arch=gfx936"
+    ],
+    "sha256": "b342a54a7ef069ef65d41fe04debab6befc62abd53af659fd0f2e32d87615d8d",
+    "runtime": "kvserve/native/pd/fp8_128k/packet127-native/scale32.so",
+    "elf_sha256": "c1084121ec3435b54e4bcb890f508f31cb8eceefe777f22e2e89b32cb4e694b8"
+  },
+  "g44.so": {
+    "source": "g44.hip",
+    "unit": "candidate.hip",
+    "flags": [
+      "-O3",
+      "-std=c++17",
+      "-fPIC",
+      "-shared",
+      "--offload-arch=gfx936"
+    ],
+    "sha256": "bfb95b7092f7f71751b6a53414339b16b31f2036d45d162e4bf07b411f691a6e",
+    "runtime": "kvserve/native/pd/fp8_128k/decode-experiment/g28/g44.so",
+    "elf_sha256": "aaffc857cce629633d64494c5ff033e610e92f2a7a1b14a7a324a1e2935f13f4"
+  },
+  "g46.so": {
+    "source": "g46.hip",
+    "unit": "candidate.hip",
+    "flags": [
+      "-O3",
+      "-std=c++17",
+      "-fPIC",
+      "-shared",
+      "--offload-arch=gfx936"
+    ],
+    "sha256": "ffac6649f58b0acfacb2b1ed600666d2d4f311dc76e69af3e56c55ae2fbc3dec",
+    "runtime": "kvserve/native/pd/fp8_128k/decode-experiment/g28/g46.so",
+    "elf_sha256": "ecb6e26abde32df9b6155b6598bdbcd4f788af71d8364bf5a77edfaef9ac7799"
+  },
+  "gemv28.so": {
+    "source": "gemv28.hip",
+    "unit": "candidate.hip",
+    "flags": [
+      "-O3",
+      "-std=c++17",
+      "-fPIC",
+      "-shared",
+      "--offload-arch=gfx936"
+    ],
+    "sha256": "33c9ee0ba930fc83601e57cdc9a06afe8721ea9a63e90fbca9d77bbee34b42e3",
+    "runtime": "kvserve/native/pd/fp8_128k/decode-experiment/g28/gemv28.so",
+    "elf_sha256": "fedf72b933afc8bb34b2dd69c7afc47ba64fc01b89844446c86c307f7d71d67a"
+  },
+  "r64m49h1.so": {
+    "source": "r64m49h1.hip",
+    "unit": "candidate.hip",
+    "flags": [
+      "-O3",
+      "-std=c++17",
+      "-fPIC",
+      "-shared",
+      "--offload-arch=gfx936"
+    ],
+    "sha256": "2813becac49ae32d5124781661c59ef8e051e53491861129958cd59c3fb48374",
+    "runtime": "kvserve/native/pd/fp8_tp2/r64m49h1.so",
+    "elf_sha256": "510d55a1068c882fd8c3178510918baeddd87e67eb268601097fa01a5655cad2"
+  }
+}

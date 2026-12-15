@@ -1,0 +1,32 @@
+{
+  "mounts": {
+    "store_model/fused_moe_c_decode.py": "/usr/local/lib/python3.10/dist-packages/aiter/fused_moe_c.py",
+    "store_model/hc_mix_triton_split.py": "/usr/local/lib/python3.10/dist-packages/sglang/srt/layers/hc_mix_triton.py",
+    "store_model/hc_split_candidate.py": "/usr/local/lib/python3.10/dist-packages/sglang/srt/layers/hc_split_candidate.py",
+    "store_model/slimquant_w4a8_marlin.py": "/usr/local/lib/python3.10/dist-packages/sglang/srt/layers/quantization/slimquant_w4a8_marlin.py",
+    "store_model/qsa_decode_dcu.py": "/usr/local/lib/python3.10/dist-packages/sglang/srt/layers/attention/qsa_decode_dcu.py",
+    "store_model/qwen_sparse_attn_backend.py": "/usr/local/lib/python3.10/dist-packages/sglang/srt/layers/attention/qwen_sparse_attn_backend.py",
+    "store_model/qsa_indexer_dcu.py": "/usr/local/lib/python3.10/dist-packages/sglang/srt/layers/attention/qsa/qsa_indexer.py",
+    "store_model/slimquant_w4a8.py": "/usr/local/lib/python3.10/dist-packages/sglang/srt/layers/quantization/slimquant_w4a8.py",
+    "store_model/gemv28.so": "/tmp/kvserve-gemv28.so",
+    "store_model/g44.so": "/tmp/kvserve-g44.so",
+    "store_model/g46.so": "/tmp/kvserve-g46.so"
+  },
+  "environment": {
+    "QWEN_EP65_SMALL_DECODE": "1",
+    "QWEN_EPx_SMALL_DECODE": "1",
+    "QWEN_HC_ONE_JOINED": "1",
+    "QWEN_HC_SMALL_DECODE": "1",
+    "QWEN_QSA_CHECKED_COPY": "1",
+    "QWEN_QSA_COMPACT_DECODE": "1",
+    "QWEN_QSA_ORDERED_TILES": "1",
+    "QWEN_QSA_SINGLE_COUNT": "1",
+    "QWEN_GEMV28": "1",
+    "QWEN_QSA_INDEX_ROTATE": "1",
+    "QWEN_QSA_RING7": "1",
+    "QWEN_QSA_STORE8": "1",
+    "QWEN_QSA_POOL8": "1"
+  },
+  "source": "fpd135 with non-PD QSA from fpall50",
+  "calibration_sha256": "45af28c7ba78072ccb9baf557517d618c8ef1b9ab6875f4737425d9cba0aa3c0"
+}
