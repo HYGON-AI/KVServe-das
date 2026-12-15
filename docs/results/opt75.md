@@ -184,7 +184,7 @@ V 前端分段打标中，Gather＋符号约占 V 块时间的 **51.2%**，跨 l
 ### D128 稳定版
 
 ```text
-/public/home/zedong_liu/scnet-workbench/p0-chapter4-tune-20261112/
+$KVSERVE_WORK_ROOT/p0-chapter4-tune-20261112/
   tune/bench-ingress-scan.py                 模式 ingress-scan-broadcast-tail
   tune/kv-front-grid-owner.hip              K/V 前端
   tune/chunk-lc-encode-scan.hip             LC 编码
@@ -195,7 +195,7 @@ V 前端分段打标中，Gather＋符号约占 V 块时间的 **51.2%**，跨 l
 ### Qwen3.8 D256 最终版
 
 ```text
-/public/home/zedong_liu/scnet-workbench/kvserve-benefit-65gb-20261116/qwen-d256-packed/chapter4-parity/
+$KVSERVE_WORK_ROOT/kvserve-benefit-65gb-20261116/qwen-d256-packed/chapter4-parity/
   joint/dpp/qwen-opt75-page-spec.hip        V 分页算址专门化
   joint/dpp/qwen-d256-packed.h              D256 相关定义
   bench-chapter-opt75spec.py                测试脚本

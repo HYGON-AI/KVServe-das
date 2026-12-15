@@ -527,7 +527,7 @@ class AiterRunnerCore(MoeRunnerCore):
                 status = False
         if not status:
             # The direct Triton path has safe heuristics even when the installed
-            # tuned-config table has no MiniMax-M3/BW1100 entry.
+            # tuned-config table has no MiniMax-M3/gfx938 entry.
             moe_config = AiterMoeConfig(
                 quant_type=quant_type,
                 solution_type=MoeSolutionType.TRITON,

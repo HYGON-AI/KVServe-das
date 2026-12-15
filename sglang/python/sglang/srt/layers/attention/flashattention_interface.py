@@ -49,7 +49,7 @@ IS_SLIMQUANT_W4A8 = None
 IS_KVCACHE_FP8_E4M3 = None
 
 
-def is_nmz_fp8(dtype: torch.dtype) -> bool:
+def is_hcu_gfx938_fp8(dtype: torch.dtype) -> bool:
     if is_hcu():
         props = torch.cuda.get_device_properties(0)
         gcn_arch = getattr(props, "gcnArchName", "")
@@ -180,15 +180,15 @@ def flash_attn_with_kvcache(
                 torch.cumsum(cache_seqlens, dim=0, dtype=torch.int32),
             ]
         )
-        k_cache = k_cache.to(q.dtype) if not is_nmz_fp8(k_cache.dtype) else k_cache
-        v_cache = v_cache.to(q.dtype) if not is_nmz_fp8(v_cache.dtype) else v_cache
+        k_cache = k_cache.to(q.dtype) if not is_hcu_gfx938_fp8(k_cache.dtype) else k_cache
+        v_cache = v_cache.to(q.dtype) if not is_hcu_gfx938_fp8(v_cache.dtype) else v_cache
         # BSHD paged caches are [pages, page_size, heads, head_dim], whereas
         # the HND/BHSD layout is [pages, heads, page_size, head_dim].
         page_size = k_cache.shape[1] if layout != "bhsd" else k_cache.shape[2]
         if (
             _is_hcu
             and _use_triton_vllm_fa
-            and is_nmz_fp8(k_cache.dtype)
+            and is_hcu_gfx938_fp8(k_cache.dtype)
             and not return_softmax_lse
         ):
             result = triton_vllm_flash_attn_varlen_func(
@@ -253,7 +253,7 @@ def flash_attn_with_kvcache(
             )
         return _apply_flash_attn_varlen_out(result, out, return_softmax_lse)
 
-    if _is_hcu and _use_triton_vllm_fa and is_nmz_fp8(k_cache.dtype):
+    if _is_hcu and _use_triton_vllm_fa and is_hcu_gfx938_fp8(k_cache.dtype):
         result = triton_vllm_flash_attn_with_kvcache(
             q=q.contiguous().view(-1, max_seqlen_q, q.shape[-2], q.shape[-1]),
             k_cache=k_cache,
@@ -272,8 +272,8 @@ def flash_attn_with_kvcache(
         )
         return _apply_flash_attn_varlen_out(result, out, return_softmax_lse)
 
-    k_cache = k_cache.to(q.dtype) if not is_nmz_fp8(k_cache.dtype) else k_cache
-    v_cache = v_cache.to(q.dtype) if not is_nmz_fp8(k_cache.dtype) else v_cache
+    k_cache = k_cache.to(q.dtype) if not is_hcu_gfx938_fp8(k_cache.dtype) else k_cache
+    v_cache = v_cache.to(q.dtype) if not is_hcu_gfx938_fp8(k_cache.dtype) else v_cache
     result = flash_attn_with_kvcache_interface(
         q=q.contiguous().view(-1, max_seqlen_q, q.shape[-2], q.shape[-1]),
         k_cache=k_cache,
@@ -411,7 +411,7 @@ def flash_attn_varlen_func(
     # gfx938 FP8 varlen attention dequantizes with these scales. The kernel
     # requires shape (batch, num_kv_heads); a missing or 1-element scale makes
     # it treat the FP8 prefill K/V as unscaled bits and the logits collapse.
-    if is_nmz_fp8(k.dtype) and not IS_SLIMQUANT_W4A8:
+    if is_hcu_gfx938_fp8(k.dtype) and not IS_SLIMQUANT_W4A8:
         descale_shape = (cu_seqlens_q.shape[0] - 1, k.shape[-2])
 
         def _as_descale(scale):

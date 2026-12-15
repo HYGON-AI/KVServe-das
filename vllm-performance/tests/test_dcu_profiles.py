@@ -52,7 +52,7 @@ def test_int8_gpu_page_roundtrip(mode):
     import torch
     from kvserve_v1.compression.runtime.dcu import create_paged_runtime
     if not torch.cuda.is_available():
-        pytest.skip("requires DCU/CUDA")
+        pytest.skip("requires an HCU or CUDA device")
     torch.manual_seed(321)
     src = [torch.randn(4, 2, 64, 8, 128, dtype=torch.bfloat16, device="cuda")
            for _ in range(36)]
@@ -95,7 +95,7 @@ def test_composed_gpu_operator_roundtrip(profile_name, layout):
     import torch
     from kvserve_v1.compression.runtime.dcu import create_paged_runtime
     if not torch.cuda.is_available():
-        pytest.skip("requires HCU/DCU GPU")
+        pytest.skip("requires an HCU device")
     torch.manual_seed(7701)
     if layout == "hcu-strided-lbnhc":
         source = [torch.randn(3, 2, 8, 64, 128, dtype=torch.bfloat16,

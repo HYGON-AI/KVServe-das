@@ -41,7 +41,7 @@ def _compute_enable_hcu_deepgemm():
     """Detect the DTK/HCU DeepGEMM runtime (``deepgemm``, no underscore).
 
     Upstream SGLang's CUDA backend is the unrelated ``deep_gemm`` package.
-    The BW1100 image ships ``deepgemm`` with gfx938 code objects and a
+    The gfx938 image ships ``deepgemm`` with gfx938 code objects and a
     different grouped-GEMM ABI.  Keep the two capability bits separate so an
     accidentally installed CUDA wheel can never be selected on HIP.
     """

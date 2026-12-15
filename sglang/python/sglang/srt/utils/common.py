@@ -1070,7 +1070,7 @@ def is_gfx95_supported():
 
 @lru_cache(maxsize=1)
 def is_gfx938_supported():
-    """Whether the device is an AMD gfx938 GPU (BW1100/CDNA family)."""
+    """Whether the device is an AMD gfx938 GPU (CDNA family)."""
     if torch.version.hip:
         gcn_arch = torch.cuda.get_device_properties(0).gcnArchName
         return "gfx938" in gcn_arch

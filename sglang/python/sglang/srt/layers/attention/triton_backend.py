@@ -268,7 +268,7 @@ class TritonAttnBackend(AttentionBackend):
         self.topk = get_spec().speculative_eagle_topk or 0
         # Split-KV verify is bit-equivalent only for a pure-causal chain
         # (topk==1).  The Triton implementation is validated on both gfx95 and
-        # BW1100/gfx938; other architectures retain the generic extend path.
+        # gfx938; other architectures retain the generic extend path.
         self.use_verify_splitkv = (
             (is_gfx95_supported() or is_gfx938_supported())
             and envs.SGLANG_ENABLE_SPLITKV_VERIFY.get()

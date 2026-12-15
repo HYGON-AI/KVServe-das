@@ -354,7 +354,7 @@ _use_int4_w4a8 = get_bool_env_var("SGLANG_USE_INT4_W4A8")
 class MarlinMoeWorkspace:
     """
     Singleton manager for device-specific workspace buffers used by w4a8 Marlin-MoE.
-    global_reduce_buffer will take 1.5MB * cus (about 120MB for BW200) memory in each device
+    global_reduce_buffer will take 1.5MB * cus (about 120 MB on the tested HCU) memory in each device
     """
 
     _instances = {}

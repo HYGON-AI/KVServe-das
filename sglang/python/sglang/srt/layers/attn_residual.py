@@ -54,7 +54,7 @@ def _use_hcu_aggregate(
     """Choose BoltOps or the fused Triton kernel on HCU.
 
     Fusion is disabled by default. With SGLANG_K3_FUSED_ATTN_RES=1,
-    BW1100 CUDA Graph microbenchmarks of the full aggregation chain with
+    gfx938 CUDA Graph microbenchmarks of the full aggregation chain with
     H=7168, T=1/8/64/128/256, and nvb=1..8 favor the fused kernel whenever
     output RMSNorm is present. The nvb>=7 kernel uses 8 warps. Pre-norm
     auxiliary aggregation and unmeasured shapes retain BoltOps.

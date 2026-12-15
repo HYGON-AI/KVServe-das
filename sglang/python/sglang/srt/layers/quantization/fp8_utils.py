@@ -1849,7 +1849,7 @@ def _apply_fallback_scaled_mm(
         TORCH_DEVICE_IDENTITY = torch.ones(1, dtype=torch.float32, device=weight.device)
 
     # hipBLASLt does not provide solutions for every channel-FP8 matrix shape
-    # on BW1100 (for example MiniMax-M3 TP8 decode: M=17, K=6144, N=768).
+    # on gfx938 (for example MiniMax-M3 TP8 decode: M=17, K=6144, N=768).
     # Probe each runtime shape once, then keep it on the numerically equivalent
     # Triton rowwise/channelwise scaled GEMM instead of crashing every rank.
     hip_shape_key = (
@@ -2274,7 +2274,7 @@ def apply_fp8_lightop_channelwise_linear(
 ) -> torch.Tensor:
     """Run dynamic-token/channel-weight FP8 GEMM through LightOp on ROCm.
 
-    LightOp's BW1100 channelwise kernels consume OCP E4M3 weights in ``[N, K]``
+    LightOp's gfx938 channelwise kernels consume OCP E4M3 weights in ``[N, K]``
     layout. This deliberately differs from the native gfx94/FNUZ path, which
     stores transposed FNUZ weights for ``torch._scaled_mm``/Triton.
     """

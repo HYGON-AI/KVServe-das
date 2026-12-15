@@ -297,7 +297,7 @@ def build_query_group_topk_union(
     # The grouped consumer is exact only when every per-query selected block
     # fits.  Never make correctness depend on a model-dependent empirical
     # union-size observation; the theoretical bound is small (16*16=256 for
-    # MiniMax-M3) and costs <1% versus a 64-entry buffer on BW1100.
+    # MiniMax-M3) and costs <1% versus a 64-entry buffer on gfx938.
     if max_union < block_size_q * topk:
         raise ValueError(
             f"max_union={max_union} is smaller than the exact bound "

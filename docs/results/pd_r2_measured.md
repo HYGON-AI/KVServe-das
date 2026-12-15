@@ -103,5 +103,5 @@ Prefill端有Prefill graph实际使用日志；Decode端有Decode graph实际使
 
 - r1源码清单：`4f0d259675f21adfe7cd01163f84462ca9f93a01308876b19f95d87db6632a7f`。
 - r2源码清单：`31444369d91c7501206509b8fda2109bd36facba6f76bc8892a81ce89b9cfb0c`。
-- 原始远端工作目录：`/public/home/zedong_liu/scnet-workbench/kvserve-pd-unified-20261126/`。
+- 原始远端工作目录：`$KVSERVE_WORK_ROOT/kvserve-pd-unified-20261126/`。
 - 本地各case的 `PLAN.json`、`RUN_EXIT.json`、`RESULT.json`、`DETAILED_RESULT.json`、客户端逐请求日志、两端服务日志、容器配置与graph捕获记录保留在同目录的各run子目录。

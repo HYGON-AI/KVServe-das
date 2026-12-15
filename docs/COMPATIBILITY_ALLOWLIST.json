@@ -1,7 +1,8 @@
 {
   "reason": {
-    "image_config_binding": "Exact device values used by the image runtime to select tuned configuration.",
-    "upstream_reference": "Fixed upstream snapshot, platform semantics, or device-named configuration file."
+    "image_config_binding": "Exact case-sensitive device values used by the image runtime to select tuned configuration.",
+    "upstream_config_filename": "Configuration filename matched by the unmodified upstream loader.",
+    "upstream_identifier": "Existing upstream identifiers and comments with unrelated meanings, including public bindings and width or bandwidth variables."
   },
   "entries": [
     {
@@ -9,6 +10,7 @@
       "file_sha256": "7ca4e97e77026661a61275ddf0c9905b07547d3d252a2a4ed71f30044c5b31bd",
       "uses": {
         "image_config_binding": [
+          723,
           724,
           1733,
           3003,
@@ -22,6 +24,7 @@
       "file_sha256": "ad73540db909667e66ca99dc7734587538db769499d3942c2f619b40c94c9bde",
       "uses": {
         "image_config_binding": [
+          723,
           724,
           1733,
           3003,
@@ -35,6 +38,7 @@
       "file_sha256": "4c71eeb6326dc4e98fcd94e957c8a9ddfd31a01540d57298f2670bf745eec4da",
       "uses": {
         "image_config_binding": [
+          723,
           724,
           1730,
           3000,
@@ -48,6 +52,7 @@
       "file_sha256": "fa10a3d90085c780dddad4423cb3cf237e5861da8e660a5025dbd7910c5f67e3",
       "uses": {
         "image_config_binding": [
+          723,
           724,
           1755,
           3025,
@@ -61,6 +66,7 @@
       "file_sha256": "7e7c605464cfe90b799501c513505dae2f03f43dd44c21b158530ca088e8b17d",
       "uses": {
         "image_config_binding": [
+          698,
           699,
           1593,
           2863,
@@ -74,6 +80,7 @@
       "file_sha256": "c383261b3936976bb210936103430c2100896cf9903857a3de9a0bc5b2d6926e",
       "uses": {
         "image_config_binding": [
+          723,
           724,
           1670,
           2940,
@@ -87,6 +94,7 @@
       "file_sha256": "93b2dbb7fd24798012b66a2aa9b86dbd4c9c2887d71ce2e9db826958a6ee6e06",
       "uses": {
         "image_config_binding": [
+          741,
           742,
           1688,
           2958,
@@ -96,164 +104,122 @@
       "file": "sglang/overlays/pd/moe-overlay/aiter/fused_moe_c_combined_silu.py"
     },
     {
+      "path_sha256": "688ba02704d5a79a610051a4ee7227ed041fd192b3eb4c52c919a6df411bc245",
+      "file_sha256": "7fbf26e2007cea158de50a593efcf8ef8ee69e60b509cfd6df89156eaf12bc5a",
+      "uses": {
+        "upstream_identifier": [
+          312,
+          321,
+          331
+        ]
+      },
+      "file": "sglang/python/sglang/kernels/jit/benchmark/marker.py"
+    },
+    {
+      "path_sha256": "46dc355231a0bb19dcbc1344ad429b89520b1c73b93e6ad011422cdbe64782df",
+      "file_sha256": "9d918668ab24c4c4bd9c74c193040e97af1a91f657eff8822fc94bf4d2dbbabd",
+      "uses": {
+        "upstream_identifier": [
+          2787,
+          2791
+        ]
+      },
+      "file": "sglang/python/sglang/kernels/jit/csrc/attention/kda_prefill.cu"
+    },
+    {
       "path_sha256": "bd17d7942edc7b024a1035044fe6a51092e2abefb006953881717ef6016c76a4",
       "file_sha256": "ca49b68c9151df67919a9fbf2247828b0ab79785466959c7c8a7eda2f69e4d35",
       "uses": {
-        "upstream_reference": [
+        "upstream_identifier": [
           556
         ]
       },
       "file": "sglang/python/sglang/kernels/ops/attention/dsv4/unified_kv_kernels/paged_decode.py"
     },
     {
-      "path_sha256": "984b786ec6ed5a7b5ca278f824810c05c6b90589006e5a26fee26e9dda477f1f",
-      "file_sha256": "113c95c9ee94070237e5835e2bda6fbf6bd432e10e135717c44da54b84115a91",
+      "path_sha256": "0e8a55a463a881bb059618d58c6207c49be5d7795f31fc1bbb027061797b6152",
+      "file_sha256": "6d162651eddbb853b5729e8ddf49c24986d995ef127d51ac2ae370a03008e39b",
       "uses": {
-        "upstream_reference": [
-          300
+        "upstream_identifier": [
+          227,
+          228,
+          231
         ]
       },
-      "file": "sglang/python/sglang/kernels/ops/attention/minimax_sparse/prefill/topk_sparse.py"
+      "file": "sglang/python/sglang/multimodal_gen/configs/pipeline_configs/joy_image.py"
     },
     {
-      "path_sha256": "1e41d2be2660372a9696805dd16eae1cfe915810a28cf9d5df55d370060443a7",
-      "file_sha256": "f0977b8acfce07f87475c4dcf1d68fe4c7f7d6e41e520e95995183861058293a",
+      "path_sha256": "85eb1d96e301ad882a1460850553227529c75570c0399f4012221d327b5f8258",
+      "file_sha256": "3d46554d0eacddea95c24b3b677d71061de7cb1ae255daedadcf520ace61c7c2",
       "uses": {
-        "upstream_reference": [
-          33
+        "upstream_identifier": [
+          914,
+          1129,
+          1130,
+          1762,
+          1770,
+          6502,
+          6503,
+          6796,
+          6797,
+          6798,
+          6799,
+          6800,
+          6854,
+          6855,
+          6856,
+          6857,
+          6858,
+          6859
         ]
       },
-      "file": "sglang/python/sglang/kernels/ops/attention/verify_mla.py"
-    },
-    {
-      "path_sha256": "672fdb668a7d1e75c018d5c66eac81c039f8583ccdd82b0259b54029e47bd17c",
-      "file_sha256": "2d99acb1e69110546d51155bb7482878f997b69ed42093dd1a9e2c339ca352ee",
-      "uses": {
-        "upstream_reference": [
-          271
-        ]
-      },
-      "file": "sglang/python/sglang/srt/layers/attention/triton_backend.py"
-    },
-    {
-      "path_sha256": "c57c3bdf3f714270d0c9d04e7fefbc5f7caf7328824535d80f000ed6260547ff",
-      "file_sha256": "961edb2a615b09116b0d04fb369b7a07d2c1141e0a3e1de3765f74a3eae77b52",
-      "uses": {
-        "upstream_reference": [
-          57
-        ]
-      },
-      "file": "sglang/python/sglang/srt/layers/attn_residual.py"
-    },
-    {
-      "path_sha256": "0c462183953daab9efd858d0728727ea678439626aa14e4db8924a5f2ffe51f0",
-      "file_sha256": "516a4246c7a31d51d0889f6a3a6e3ed95b81b845474f37fbe63a0ca96f839d68",
-      "uses": {
-        "upstream_reference": [
-          44
-        ]
-      },
-      "file": "sglang/python/sglang/srt/layers/deep_gemm_wrapper/configurer.py"
-    },
-    {
-      "path_sha256": "e968c97c86a83f20ce93091340d8e97d81d8f40d0609300385a005e18d46e9b3",
-      "file_sha256": "6b2aa6034bcd91eb95b271df4bd571f7c22733ade4c1c119330b1336701b2dd1",
-      "uses": {
-        "upstream_reference": [
-          647
-        ]
-      },
-      "file": "sglang/python/sglang/srt/layers/moe/ep_moe/layer.py"
+      "file": "sglang/python/sglang/multimodal_gen/third_party/pynvml.py"
     },
     {
       "path_sha256": "320559c18366f2c597b99cf415ab645a1a37915a996d593c7b4f32e405cafdcf",
       "file_sha256": "59f6b81d649fe931790a1dae1b7dcfc6e37c54fa8c4ba1874d98c358450ddf59",
       "uses": {
-        "upstream_reference": [
+        "upstream_config_filename": [
           0
         ]
-      }
+      },
+      "references": [
+        "MANIFEST.json#/files"
+      ]
     },
     {
       "path_sha256": "07f724ff5c65c05237340e59d26c721325c88f30b687c3e8b8dd1d888bcdf69e",
       "file_sha256": "21dfef6965ad47c795a7c9c84d7a6b9f5d0deaf9783427a8af12aab15a120582",
       "uses": {
-        "upstream_reference": [
+        "upstream_config_filename": [
           0
         ]
-      }
+      },
+      "references": [
+        "MANIFEST.json#/files"
+      ]
     },
     {
-      "path_sha256": "59b6a7b840680496b2344e3ab0a696d9e951ed848d6ab3b43d220f740c6ac11a",
-      "file_sha256": "50b5d04519bc28cfb5f3f09601cd8aeaad74811d00174187e732cc13f691d278",
+      "path_sha256": "3560c7729b9ec458279ceaa6f850185bd8d3f13699b13347d57f9f8a0ac18435",
+      "file_sha256": "8d9109990e4bbb2fd0ad60dc676c4369fabbd946ab84cd32c6a093af5125797f",
       "uses": {
-        "upstream_reference": [
-          530
+        "upstream_identifier": [
+          811,
+          815
         ]
       },
-      "file": "sglang/python/sglang/srt/layers/moe/moe_runner/aiter.py"
+      "file": "sglang/python/sglang/srt/mem_cache/storage/nixl/hicache_nixl.py"
     },
     {
-      "path_sha256": "5e7af737e46d511d4fabefeaae36245d1d5ce335c728ed4a276b30531c64182b",
-      "file_sha256": "a7bdd93e6344f4f3f47a45ee84bf1c511a7f3a076f67622301d35fed2bc0c34d",
+      "path_sha256": "32f29474073c463e1ce9c4b79819f7f70b442b8d71f0358a1ce3eb265b062023",
+      "file_sha256": "cc482bbf6f04f75df155c8be405cea46f6fd0cd180f2337f5f282b7d5556d64c",
       "uses": {
-        "upstream_reference": [
-          115,
-          142
+        "upstream_identifier": [
+          200,
+          204
         ]
       },
-      "file": "sglang/python/sglang/srt/layers/moe/token_dispatcher/deepep.py"
-    },
-    {
-      "path_sha256": "a2fc4cf8841f733944cc99ce1438da132653cf29006754e83a5b23df79248d01",
-      "file_sha256": "495101114117a8ae5a37c8ec7960222a3250a5cfd662eceec21e8c5e5dfc9f40",
-      "uses": {
-        "upstream_reference": [
-          175
-        ]
-      },
-      "file": "sglang/python/sglang/srt/layers/quantization/compressed_tensors/schemes/compressed_tensors_w8a8_fp8.py"
-    },
-    {
-      "path_sha256": "00af23d763e98771b6dd22caa8d3f1ef0dd53eb3ffd6f9304866b6668bdc1d13",
-      "file_sha256": "b6ec5b5372d6f9fcf674f999d482dd538d18bfce5f97d8c183acc98c9a7517f7",
-      "uses": {
-        "upstream_reference": [
-          1852,
-          2277
-        ]
-      },
-      "file": "sglang/python/sglang/srt/layers/quantization/fp8_utils.py"
-    },
-    {
-      "path_sha256": "77f8f80cd68eb6d0de1793c7659a0a84a372c5a0061008f410de72a4bfbc83d7",
-      "file_sha256": "5d5ce6fdb8594ed5868c72e1fb846879de40d927c653d650934fdd6d08e27f65",
-      "uses": {
-        "upstream_reference": [
-          573
-        ]
-      },
-      "file": "sglang/python/sglang/srt/layers/quantization/modelslim/aiter_w4a8.py"
-    },
-    {
-      "path_sha256": "cb5bbf4f26f2bdfe00d252fdcb53e90dd01b717379090c597555e2b277c477f6",
-      "file_sha256": "7e3ea226cc023eb33975b7498f4afac9cafc69da0df3bb999f3b0a7e58700e88",
-      "uses": {
-        "upstream_reference": [
-          357
-        ]
-      },
-      "file": "sglang/python/sglang/srt/layers/quantization/slimquant_w4a8_marlin.py"
-    },
-    {
-      "path_sha256": "ee73500259c62406e47bb87611c5ab7499dd563fe76321163b5b4449b26496bc",
-      "file_sha256": "ec104fd2be1533fb0bfd2e7653ed15e61a33e71479e5b0d64e5d6d6070d57f4c",
-      "uses": {
-        "upstream_reference": [
-          1073
-        ]
-      },
-      "file": "sglang/python/sglang/srt/utils/common.py"
+      "file": "sglang/python/sglang/srt/multimodal/processors/minicpmv4_6.py"
     }
   ]
 }

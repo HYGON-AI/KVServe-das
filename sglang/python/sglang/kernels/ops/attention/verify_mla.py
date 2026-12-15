@@ -30,7 +30,7 @@ _DSPARK_SPLITKV_V2 = os.environ.get("SGLANG_DSPARK_SPLITKV_V2", "0") == "1"
 
 MAX_N_SPLITS = 32  # Grid split dim upper bound
 TARGET_PROGRAMS = 512  # Target total stage-1 programs
-# DSpark/BW1100: measured for page64, D64, gamma7, Hq8/Hkv2.
+# DSpark/gfx938: measured for page64, D64, gamma7, Hq8/Hkv2.
 # Retain the existing launch hints for all other attention geometries.
 _DSPARK_PAGED_LAUNCH_KWARGS = (
     dict(_AMD_LAUNCH_KWARGS, waves_per_eu=1, kpack=2)

@@ -172,7 +172,7 @@ class CompressedTensorsW8A8Fp8(CompressedTensorsLinearScheme):
             weight = layer.weight
 
             if _use_lightop_channel_fp8:
-                # LightOp BW1100 kernels use OCP E4M3 in [N,K] layout. Keep
+                # LightOp gfx938 kernels use OCP E4M3 in [N,K] layout. Keep
                 # checkpoint weights intact instead of converting to FNUZ.
                 weight_scale = layer.weight_scale.data
             elif is_fp8_fnuz():

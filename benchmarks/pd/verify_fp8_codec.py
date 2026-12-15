@@ -183,7 +183,7 @@ def main():
     from hashlib import sha256
     p=argparse.ArgumentParser(description=__doc__)
     p.add_argument("--fixture",required=True,type=Path)
-    p.add_argument("--rank",type=int,choices=(0,1),default=0,help="Logical TP2 rank to test on the single DCU.")
+    p.add_argument("--rank",type=int,choices=(0,1),default=0,help="Logical TP2 rank to test on a single HCU device.")
     p.add_argument("--iterations",type=int,default=240)
     p.add_argument("--baseline",type=Path,help="Require byte-identical frame and writeback compared with this test result.")
     p.add_argument("--expect-fused",action="store_true",help="Require zero explicit K intermediate bytes.")

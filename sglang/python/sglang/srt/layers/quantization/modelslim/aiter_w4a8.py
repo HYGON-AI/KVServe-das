@@ -570,7 +570,7 @@ def _clear_moe_configs_marlin_cache() -> None:
 
 
 def _arch_candidates_for_moe_c_json() -> list[str]:
-    """Arch subdirs to try when loading MOE_C JSON (BW200B may not report gfx938)."""
+    """Arch subdirs to try when loading MOE_C JSON (some devices may report a different architecture)."""
     candidates: list[str] = []
     try:
         import aiter.fused_moe_c as fused_moe_c

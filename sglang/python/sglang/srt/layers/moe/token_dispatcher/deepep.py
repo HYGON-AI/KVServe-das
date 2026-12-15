@@ -112,7 +112,7 @@ def _set_nvshmem_qp_depth(num_max_dispatch_tokens_per_rank: int) -> None:
     )
 
 
-# The BW1100 DeepEP wheel exposes a vendor API where low-latency dispatch uses
+# The gfx938 DeepEP wheel exposes a vendor API where low-latency dispatch uses
 # ``topk_weight`` plus an integer ``quant_type``. Upstream DeepEP instead uses
 # ``use_fp8`` and does not require top-k weights during dispatch. Resolve the
 # ABI once at import time; signature inspection must not sit on the decode hot
@@ -139,7 +139,7 @@ def _low_latency_dispatch_compat(
     async_finish: bool,
     return_recv_hook: bool,
 ):
-    """Call either upstream or BW1100-vendor DeepEP low-latency ABI."""
+    """Call either upstream or gfx938-vendor DeepEP low-latency ABI."""
     if _DEEPEP_LL_DISPATCH_USES_QUANT_TYPE:
         if use_nvfp4 or input_global_scale is not None:
             raise RuntimeError(

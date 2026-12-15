@@ -644,7 +644,7 @@ class DeepEPMoE(FusedMoE):
             self.deprecate_flag = True
         # Explicit --moe-runner-backend aiter must take the modern FusedMoE
         # dispatcher/runner path too.  Checking only SGLANG_USE_AITER misses
-        # deployments (notably MiniMax-M3 channel-FP8 on BW1100) that keep the
+        # deployments (notably MiniMax-M3 channel-FP8 on gfx938) that keep the
         # global AITER switch off to avoid selecting AITER for dense GEMMs but
         # opt the MoE runner in explicitly.
         elif should_use_aiter_runner():

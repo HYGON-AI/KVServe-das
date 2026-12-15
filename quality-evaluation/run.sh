@@ -3,7 +3,7 @@ set -euo pipefail
 
 usage() {
     printf '%s\n' \
-        'bash run.sh {gpqa-diamond|aime|openmrcr} <DCU IDs> <absolute output directory> [--limit N]' \
+        'bash run.sh {gpqa-diamond|aime|openmrcr} <HCU IDs> <absolute output directory> [--limit N]' \
         'bash run.sh {gpqa-diamond|aime|openmrcr} --check'
 }
 
@@ -51,7 +51,7 @@ test "$(docker image inspect -f '{{.Id}}' "$image_id")" = "$image_id"
     BEGIN { n = split(list, ids, ","); for (i = 1; i <= n; i++) wanted["HCU[" ids[i] "]"] = 1 }
     $1 in wanted { if ($NF !~ /^0+$/) busy = 1; if (!seen[$1]++) count++ }
     END { exit (busy || count != n) }
-' || { printf 'Selected DCUs are occupied or unreadable: %s\n' "$devices" >&2; exit 2; }
+' || { printf 'Selected HCU devices are occupied or unreadable: %s\n' "$devices" >&2; exit 2; }
 
 umask 007
 mkdir -p -- "$(dirname -- "$output")"
