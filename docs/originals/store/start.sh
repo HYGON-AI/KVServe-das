@@ -35,13 +35,15 @@ case "$scene" in ssd|hbm) ;; *) exit 2;; esac
 case "$arm" in raw|int4|int8|mixhq|composed) ;; *) exit 2;; esac
 case "$concurrency" in 8|16) ;; *) exit 2;; esac
 case "${KVSERVE_SSD_DEPTH:-2}" in 2|3|4) ;; *) echo 'SSD depth must be 2..4' >&2; exit 2;; esac
-[[ "$(hostname -s)" == "${KVSERVE_BENEFIT_NODE:-f14r2n18}" && "$SLURM_JOB_ID" == 983290 ]]
+[[ "${SLURM_JOB_ID:-}" =~ ^[0-9]+$ ]]
+[[ -z "${KVSERVE_BENEFIT_NODE:-}" || "$(hostname -s)" == "${KVSERVE_BENEFIT_NODE%%.*}" ]]
+store_ip=${KVSERVE_MC_MASTER_HOST:?Set the Store interface IPv4 address}
 image=sha256:461f8146292d3ca327f0b44350cbe2f29650783d2fa4b1d9179b21fc8a190ec5
 model=/srv/kvserve/models/Qwen3.8-Flash-Next-w4a8-slimquant-ngram-int8-mtp
-name="zedong-q38-lcfull-$run_tag"
+name="kvserve-q38-lcfull-$run_tag"
 pkg=/usr/local/lib/python3.10/dist-packages/sglang/srt/mem_cache
 tag="$run_tag"
-code_dir=$(mktemp -d "/dev/shm/zedong-q38-lcfull-code-$tag-XXXXXXXX")
+code_dir=$(mktemp -d "/dev/shm/kvserve-q38-lcfull-code-$tag-XXXXXXXX")
 source_root="${KVSERVE_CODE_ROOT:-$PWD}"
 cp "$source_root/overlay/"*.py "$source_root/overlay/"*.so "$code_dir/"
 mkdir "$code_dir/native"
@@ -149,18 +151,18 @@ if [[ "${KVSERVE_AUDIT_MODE:-0}" == 1 ]]; then
         -e KVSERVE_AUDIT_VERIFY_KV=1)
 fi
 if [[ "$scene" == ssd && "${KVSERVE_CACHE_TIER:-}" != cpu ]]; then
-    volume="zedong-q38-lcfull-$tag-$(date +%s)"
-    docker volume create --label scnet.job=983290 --label scnet.role=qwen38-cpuoffload-1126 "$volume" > "$tag.volume"
+    volume="kvserve-q38-lcfull-$tag-$(date +%s)"
+    docker volume create --label "scnet.job=$SLURM_JOB_ID" --label scnet.role=qwen38-cpuoffload-1126 "$volume" > "$tag.volume"
     mounts+=(-v "$volume:/localssd" -e KVSERVE_LOCAL_SSD=/localssd/current)
     docker run --rm --pull=never -v "$volume:/localssd" --entrypoint bash "$image" -c 'mkdir /localssd/current'
     volume_path=$(docker volume inspect -f '{{.Mountpoint}}' "$volume")
-    [[ "$volume_path" == /data/docker/volumes/zedong-q38-lcfull-* ]]
+    [[ "$volume_path" == /data/docker/volumes/kvserve-q38-lcfull-* ]]
     findmnt -T /data/docker > "$tag.ssd-filesystem.txt"
     grep -q nvme "$tag.ssd-filesystem.txt"
     grep -q xfs "$tag.ssd-filesystem.txt"
 fi
 docker run --detach --init --pull=never --name "$name" --network host --shm-size=8g \
-  --label scnet.job=983290 --label scnet.role=qwen38-cpuoffload-1126 \
+  --label "scnet.job=$SLURM_JOB_ID" --label scnet.role=qwen38-cpuoffload-1126 \
   --memory=360g --memory-swap=360g --oom-score-adj=500 --group-add video --cap-add IPC_LOCK --ulimit memlock=-1:-1 --ulimit stack=67108864 \
   --device /dev/kfd --device /dev/mkfd --device /dev/dri --device /dev/infiniband --security-opt seccomp=unconfined \
   -v /opt/hyhal:/opt/hyhal:ro -v /usr/local/hyhal:/usr/local/hyhal:ro -v "$model:/model:ro" -v "$code_dir:/experiment:ro" \
@@ -191,7 +193,7 @@ docker run --detach --init --pull=never --name "$name" --network host --shm-size
   -e KVSERVE_NUMA_TRANSPORT="${KVSERVE_NUMA_TRANSPORT:-off}" \
   -e KVSERVE_SSD_KV_GIB=48 -e KVSERVE_SSD_STATE_GIB=16 \
   -e KVSERVE_IO_CPUS="${KVSERVE_IO_CPUS:-}" -e KVSERVE_PROFILE_STAGES="${KVSERVE_PROFILE_STAGES:-0}" \
-  -e KVSERVE_MC_MASTER_HOST=10.6.14.38 -e KVSERVE_MC_SEGMENTS=10.6.14.38:28152,10.6.14.38:28153,10.6.14.38:28154,10.6.14.38:28155 -e KVSERVE_MC_HOST="$(hostname -I | awk '{print $1}')" \
+  -e "KVSERVE_MC_MASTER_HOST=$store_ip" -e "KVSERVE_MC_SEGMENTS=$store_ip:28152,$store_ip:28153,$store_ip:28154,$store_ip:28155" -e KVSERVE_MC_HOST="$(hostname -I | awk '{print $1}')" \
   -e MOONCAKE_OFFLOAD_TOTAL_SIZE_LIMIT_BYTES=137438953472 -e MOONCAKE_OFFLOAD_BUCKET_MAX_TOTAL_SIZE=137438953472 \
   -e MOONCAKE_OFFLOAD_LOCAL_BUFFER_SIZE_BYTES=268435456 -e MOONCAKE_OFFLOAD_BUCKET_KEYS_LIMIT=1 \
   -e MOONCAKE_OFFLOAD_HEARTBEAT_INTERVAL_SECONDS=1 -e MOONCAKE_OFFLOAD_BUCKET_SIZE_LIMIT_BYTES=134217728 -e MOONCAKE_OFFLOAD_USE_URING=1 \
@@ -203,7 +205,7 @@ docker run --detach --init --pull=never --name "$name" --network host --shm-size
   -e SGLANG_DP_USE_GATHERV=1 -e SGLANG_ENABLE_DP_GATHER_INT8=1 -e SGLANG_PLE_ETP_REDUCE_SCATTER=1 -e SGLANG_PLE_PIN_MEMORY=off \
   -e SGLANG_QSA_INDEXER_FP8_DECODE=0 -e KVOPT_VARIANT="${KVOPT_VARIANT:-graph}" "${mounts[@]}" \
   --entrypoint python3 "$image" -u -m sglang.launch_server --model-path /model --host 127.0.0.1 --port "$port" --trust-remote-code \
-  --quantization slimquant_w4a8_marlin --tp-size 4 --ep-size 4 --nnodes 1 --node-rank "${KVSERVE_NODE_RANK:?}" --dist-init-addr 10.6.14.38:29578 --disable-custom-all-reduce --dp-size 1 --moe-runner-backend triton --dtype bfloat16 --attention-backend fa3 \
+  --quantization slimquant_w4a8_marlin --tp-size 4 --ep-size 4 --nnodes 1 --node-rank "${KVSERVE_NODE_RANK:?}" --dist-init-addr "$store_ip:29578" --disable-custom-all-reduce --dp-size 1 --moe-runner-backend triton --dtype bfloat16 --attention-backend fa3 \
   --mem-fraction-static 0.94 --max-total-tokens "$tokens" --max-mamba-cache-size "$states" \
   --context-length "${KVSERVE_CONTEXT_LENGTH:-132096}" --chunked-prefill-size 8192 --max-prefill-tokens 8192 --max-running-requests "$run_cap" --random-seed 20261118 \
   --page-size 64 --kv-cache-dtype bfloat16 "${graph_flags[@]}" --skip-server-warmup --ple-offload-embedding \

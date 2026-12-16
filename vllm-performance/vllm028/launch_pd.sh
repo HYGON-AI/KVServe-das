@@ -14,8 +14,8 @@ case "$role" in
   prefill) port=18660; kv_role=kv_producer; image=$KVSERVE_VLLM_IMAGE; image_id=$KVSERVE_VLLM_IMAGE_ID ;;
   decode)
     port=18661; kv_role=kv_consumer
-    image=zedong/scnet-pd-stack:vllm028-kvserve-native-store-hook-20261104
     image_id=sha256:bf3eb0aa7fa8f736d1cdaf9fd8b8845e46320823cfe6c9e0162d8b4d2d1c63b2
+    image=${KVSERVE_VLLM_DECODE_IMAGE:-$image_id}
     ;;
   *) exit 2 ;;
 esac

@@ -9,7 +9,7 @@
 Prefill产生KV/混合状态 → RAW打包或优化LC压缩 → 本rank受限页锁定CPU缓存 → 有需要时H2D恢复/解压写回 → Prefill新增500 token → Decode输出16 token。
 显存中的活跃缓存保持自然LRU；CPU缓存也有独立的严格字节容量和LRU。CPU没有数据时，按实际命中情况重算历史。
 
-- f14r2n18，物理4–7卡，单节点TP4/EP4，DP1。启动本轮时0–3卡有其他任务，故选4–7卡；CPU/内存等共享。
+- node-a.example，物理4–7卡，单节点TP4/EP4，DP1。启动本轮时0–3卡有其他任务，故选4–7卡；CPU/内存等共享。
 - 保留指定旧HCU SGLang镜像，Qwen3.8-Flash-Next-w4a8-slimquant-ngram-int8-mtp模型。
 - 实测SGLang包版本：0.5.18+dtk2604.torch2110.2610211227.g414c32（CPU_ENV_VERSION.json）。
 - 实际镜像ID：sha256:461f8146292d3ca327f0b44350cbe2f29650783d2fa4b1d9179b21fc8a190ec5。

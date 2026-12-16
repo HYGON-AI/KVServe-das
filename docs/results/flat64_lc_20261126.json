@@ -3,7 +3,7 @@
     "plan": {
       "scene": "ssd_l3",
       "tag": "flat64-ssd-l3-c8",
-      "workdir": "/public/home/zedong_liu/scnet-workbench/kvserve-flat-64k-20261126/flat64-ssd-l3-c8",
+      "workdir": "/work/kvserve/scnet-workbench/kvserve-flat-64k-20261126/flat64-ssd-l3-c8",
       "role": "kvserve-unified-20261126",
       "image": "sha256:461f8146292d3ca327f0b44350cbe2f29650783d2fa4b1d9179b21fc8a190ec5",
       "model": "/srv/kvserve/models/Qwen3.8-Flash-Next-w4a8-slimquant-ngram-int8-mtp",
@@ -13,9 +13,9 @@
       "output": 16,
       "concurrency": 8,
       "rounds": 4,
-      "job_id": "983290",
+      "job_id": "100001",
       "nodes": [
-        "f14r2n18"
+        "node-a.example"
       ],
       "physical_cards": [
         "4,5,6,7"
@@ -33,10 +33,10 @@
       "env": {
         "KVOPT_VARIANT": "graph",
         "KVSERVE_PREFILL_GRAPH": "0",
-        "KVSERVE_JOB_ID": "983290",
+        "KVSERVE_JOB_ID": "100001",
         "KVSERVE_ROLE": "kvserve-unified-20261126",
         "KVSERVE_PORT": "19188",
-        "KVSERVE_BENEFIT_NODE": "f14r2n18",
+        "KVSERVE_BENEFIT_NODE": "node-a.example",
         "KVSERVE_PHYSICAL_CARDS": "4,5,6,7",
         "KVSERVE_NODE_RANK": "0",
         "KVSERVE_PREFIX_TOKENS": "65536",
@@ -55,7 +55,7 @@
         "KVSERVE_SSD_KV_WIDTH": "32",
         "KVSERVE_SSD_READERS": "2",
         "KVSERVE_NUMA_TRANSPORT": "local",
-        "KVSERVE_MC_MASTER_HOST": "10.6.14.38",
+        "KVSERVE_MC_MASTER_HOST": "198.51.100.11",
         "KVSERVE_MODEL_PATH": "/srv/kvserve/models/Qwen3.8-Flash-Next-w4a8-slimquant-ngram-int8-mtp",
         "KVSERVE_CACHE_TIER": "ssd",
         "KVSERVE_SMOKE": "0",
@@ -65,8 +65,8 @@
       "commands": {
         "server": [
           "bash",
-          "/public/home/zedong_liu/scnet-workbench/kvserve-flat-64k-20261126/flat64-ssd-l3-c8/start.sh",
-          "/public/home/zedong_liu/scnet-workbench/kvserve-flat-64k-20261126/flat64-ssd-l3-c8",
+          "/work/kvserve/scnet-workbench/kvserve-flat-64k-20261126/flat64-ssd-l3-c8/start.sh",
+          "/work/kvserve/scnet-workbench/kvserve-flat-64k-20261126/flat64-ssd-l3-c8",
           "ssd",
           "composed",
           "8",
@@ -479,7 +479,7 @@
     "plan": {
       "scene": "ssd_l3",
       "tag": "flat64-ssd-l3-c16",
-      "workdir": "/public/home/zedong_liu/scnet-workbench/kvserve-flat-64k-20261126/flat64-ssd-l3-c16",
+      "workdir": "/work/kvserve/scnet-workbench/kvserve-flat-64k-20261126/flat64-ssd-l3-c16",
       "role": "kvserve-unified-20261126",
       "image": "sha256:461f8146292d3ca327f0b44350cbe2f29650783d2fa4b1d9179b21fc8a190ec5",
       "model": "/srv/kvserve/models/Qwen3.8-Flash-Next-w4a8-slimquant-ngram-int8-mtp",
@@ -489,9 +489,9 @@
       "output": 16,
       "concurrency": 16,
       "rounds": 4,
-      "job_id": "983290",
+      "job_id": "100001",
       "nodes": [
-        "f14r2n18"
+        "node-a.example"
       ],
       "physical_cards": [
         "4,5,6,7"
@@ -509,10 +509,10 @@
       "env": {
         "KVOPT_VARIANT": "graph",
         "KVSERVE_PREFILL_GRAPH": "0",
-        "KVSERVE_JOB_ID": "983290",
+        "KVSERVE_JOB_ID": "100001",
         "KVSERVE_ROLE": "kvserve-unified-20261126",
         "KVSERVE_PORT": "19188",
-        "KVSERVE_BENEFIT_NODE": "f14r2n18",
+        "KVSERVE_BENEFIT_NODE": "node-a.example",
         "KVSERVE_PHYSICAL_CARDS": "4,5,6,7",
         "KVSERVE_NODE_RANK": "0",
         "KVSERVE_PREFIX_TOKENS": "65536",
@@ -531,7 +531,7 @@
         "KVSERVE_SSD_KV_WIDTH": "32",
         "KVSERVE_SSD_READERS": "2",
         "KVSERVE_NUMA_TRANSPORT": "local",
-        "KVSERVE_MC_MASTER_HOST": "10.6.14.38",
+        "KVSERVE_MC_MASTER_HOST": "198.51.100.11",
         "KVSERVE_MODEL_PATH": "/srv/kvserve/models/Qwen3.8-Flash-Next-w4a8-slimquant-ngram-int8-mtp",
         "KVSERVE_CACHE_TIER": "ssd",
         "KVSERVE_SMOKE": "0",
@@ -541,8 +541,8 @@
       "commands": {
         "server": [
           "bash",
-          "/public/home/zedong_liu/scnet-workbench/kvserve-flat-64k-20261126/flat64-ssd-l3-c16/start.sh",
-          "/public/home/zedong_liu/scnet-workbench/kvserve-flat-64k-20261126/flat64-ssd-l3-c16",
+          "/work/kvserve/scnet-workbench/kvserve-flat-64k-20261126/flat64-ssd-l3-c16/start.sh",
+          "/work/kvserve/scnet-workbench/kvserve-flat-64k-20261126/flat64-ssd-l3-c16",
           "ssd",
           "composed",
           "16",
@@ -955,7 +955,7 @@
     "plan": {
       "scene": "hbm_cpu_offload",
       "tag": "flat64-hbm-cpu-offload-c8",
-      "workdir": "/public/home/zedong_liu/scnet-workbench/kvserve-flat-64k-20261126/flat64-hbm-cpu-offload-c8",
+      "workdir": "/work/kvserve/scnet-workbench/kvserve-flat-64k-20261126/flat64-hbm-cpu-offload-c8",
       "role": "kvserve-unified-20261126",
       "image": "sha256:461f8146292d3ca327f0b44350cbe2f29650783d2fa4b1d9179b21fc8a190ec5",
       "model": "/srv/kvserve/models/Qwen3.8-Flash-Next-w4a8-slimquant-ngram-int8-mtp",
@@ -965,9 +965,9 @@
       "output": 16,
       "concurrency": 8,
       "rounds": 4,
-      "job_id": "983290",
+      "job_id": "100001",
       "nodes": [
-        "f14r2n18"
+        "node-a.example"
       ],
       "physical_cards": [
         "4,5,6,7"
@@ -985,10 +985,10 @@
       "env": {
         "KVOPT_VARIANT": "graph",
         "KVSERVE_PREFILL_GRAPH": "0",
-        "KVSERVE_JOB_ID": "983290",
+        "KVSERVE_JOB_ID": "100001",
         "KVSERVE_ROLE": "kvserve-unified-20261126",
         "KVSERVE_PORT": "19188",
-        "KVSERVE_BENEFIT_NODE": "f14r2n18",
+        "KVSERVE_BENEFIT_NODE": "node-a.example",
         "KVSERVE_PHYSICAL_CARDS": "4,5,6,7",
         "KVSERVE_NODE_RANK": "0",
         "KVSERVE_PREFIX_TOKENS": "65536",
@@ -1007,7 +1007,7 @@
         "KVSERVE_SSD_KV_WIDTH": "32",
         "KVSERVE_SSD_READERS": "2",
         "KVSERVE_NUMA_TRANSPORT": "local",
-        "KVSERVE_MC_MASTER_HOST": "10.6.14.38",
+        "KVSERVE_MC_MASTER_HOST": "198.51.100.11",
         "KVSERVE_MODEL_PATH": "/srv/kvserve/models/Qwen3.8-Flash-Next-w4a8-slimquant-ngram-int8-mtp",
         "KVSERVE_CACHE_TIER": "cpu",
         "KVSERVE_CPU_CACHE_GIB": "16",
@@ -1018,8 +1018,8 @@
       "commands": {
         "server": [
           "bash",
-          "/public/home/zedong_liu/scnet-workbench/kvserve-flat-64k-20261126/flat64-hbm-cpu-offload-c8/start.sh",
-          "/public/home/zedong_liu/scnet-workbench/kvserve-flat-64k-20261126/flat64-hbm-cpu-offload-c8",
+          "/work/kvserve/scnet-workbench/kvserve-flat-64k-20261126/flat64-hbm-cpu-offload-c8/start.sh",
+          "/work/kvserve/scnet-workbench/kvserve-flat-64k-20261126/flat64-hbm-cpu-offload-c8",
           "ssd",
           "composed",
           "8",
@@ -1449,7 +1449,7 @@
     "plan": {
       "scene": "hbm_cpu_offload",
       "tag": "flat64-hbm-cpu-offload-c16",
-      "workdir": "/public/home/zedong_liu/scnet-workbench/kvserve-flat-64k-20261126/flat64-hbm-cpu-offload-c16",
+      "workdir": "/work/kvserve/scnet-workbench/kvserve-flat-64k-20261126/flat64-hbm-cpu-offload-c16",
       "role": "kvserve-unified-20261126",
       "image": "sha256:461f8146292d3ca327f0b44350cbe2f29650783d2fa4b1d9179b21fc8a190ec5",
       "model": "/srv/kvserve/models/Qwen3.8-Flash-Next-w4a8-slimquant-ngram-int8-mtp",
@@ -1459,9 +1459,9 @@
       "output": 16,
       "concurrency": 16,
       "rounds": 4,
-      "job_id": "983290",
+      "job_id": "100001",
       "nodes": [
-        "f14r2n18"
+        "node-a.example"
       ],
       "physical_cards": [
         "4,5,6,7"
@@ -1479,10 +1479,10 @@
       "env": {
         "KVOPT_VARIANT": "graph",
         "KVSERVE_PREFILL_GRAPH": "0",
-        "KVSERVE_JOB_ID": "983290",
+        "KVSERVE_JOB_ID": "100001",
         "KVSERVE_ROLE": "kvserve-unified-20261126",
         "KVSERVE_PORT": "19188",
-        "KVSERVE_BENEFIT_NODE": "f14r2n18",
+        "KVSERVE_BENEFIT_NODE": "node-a.example",
         "KVSERVE_PHYSICAL_CARDS": "4,5,6,7",
         "KVSERVE_NODE_RANK": "0",
         "KVSERVE_PREFIX_TOKENS": "65536",
@@ -1501,7 +1501,7 @@
         "KVSERVE_SSD_KV_WIDTH": "32",
         "KVSERVE_SSD_READERS": "2",
         "KVSERVE_NUMA_TRANSPORT": "local",
-        "KVSERVE_MC_MASTER_HOST": "10.6.14.38",
+        "KVSERVE_MC_MASTER_HOST": "198.51.100.11",
         "KVSERVE_MODEL_PATH": "/srv/kvserve/models/Qwen3.8-Flash-Next-w4a8-slimquant-ngram-int8-mtp",
         "KVSERVE_CACHE_TIER": "cpu",
         "KVSERVE_CPU_CACHE_GIB": "16",
@@ -1512,8 +1512,8 @@
       "commands": {
         "server": [
           "bash",
-          "/public/home/zedong_liu/scnet-workbench/kvserve-flat-64k-20261126/flat64-hbm-cpu-offload-c16/start.sh",
-          "/public/home/zedong_liu/scnet-workbench/kvserve-flat-64k-20261126/flat64-hbm-cpu-offload-c16",
+          "/work/kvserve/scnet-workbench/kvserve-flat-64k-20261126/flat64-hbm-cpu-offload-c16/start.sh",
+          "/work/kvserve/scnet-workbench/kvserve-flat-64k-20261126/flat64-hbm-cpu-offload-c16",
           "ssd",
           "composed",
           "16",
@@ -1946,7 +1946,7 @@
     "plan": {
       "scene": "pd",
       "tag": "flat64-pd-c8-r3",
-      "workdir": "/public/home/zedong_liu/scnet-workbench/kvserve-flat-64k-20261126/flat64-pd-c8-r3",
+      "workdir": "/work/kvserve/scnet-workbench/kvserve-flat-64k-20261126/flat64-pd-c8-r3",
       "role": "kvserve-unified-20261126",
       "image": "sha256:461f8146292d3ca327f0b44350cbe2f29650783d2fa4b1d9179b21fc8a190ec5",
       "model": "/srv/kvserve/models/Qwen3.8-Flash-Next-w4a8-slimquant-ngram-int8-mtp",
@@ -1957,10 +1957,10 @@
       "output": 16,
       "concurrency": 8,
       "rounds": 4,
-      "job_id": "983290",
+      "job_id": "100001",
       "nodes": [
-        "f14r2n18",
-        "f14r2n19"
+        "node-a.example",
+        "node-b.example"
       ],
       "physical_cards": [
         "4,5",
@@ -1979,10 +1979,10 @@
       "env": {
         "KVOPT_VARIANT": "graph",
         "KVSERVE_PREFILL_GRAPH": "0",
-        "KVSERVE_JOB_ID": "983290",
+        "KVSERVE_JOB_ID": "100001",
         "KVSERVE_ROLE": "kvserve-unified-20261126",
         "KVSERVE_PORT": "19278",
-        "KVSERVE_BENEFIT_NODE": "f14r2n18",
+        "KVSERVE_BENEFIT_NODE": "node-a.example",
         "KVSERVE_PHYSICAL_CARDS": "4,5",
         "KVSERVE_NODE_RANK": "0",
         "KVSERVE_PREFIX_TOKENS": "65536",
@@ -2001,7 +2001,7 @@
         "KVSERVE_SSD_KV_WIDTH": "32",
         "KVSERVE_SSD_READERS": "2",
         "KVSERVE_NUMA_TRANSPORT": "local",
-        "KVSERVE_MC_MASTER_HOST": "10.6.14.38",
+        "KVSERVE_MC_MASTER_HOST": "198.51.100.11",
         "KVSERVE_MODEL_PATH": "/srv/kvserve/models/Qwen3.8-Flash-Next-w4a8-slimquant-ngram-int8-mtp",
         "KVSERVE_CACHE_TIER": "ssd",
         "QWEN_TEST_DECODE_NORMAL": "1",
@@ -2031,10 +2031,10 @@
         "QWEN_BENCH_PREFILL_MEM_FRACTION": "0.85",
         "QWEN_BENCH_FRAME_MIB": "98",
         "QWEN_BENCH_PIPELINE": "on",
-        "KVSERVE_PD_PREFILL_IP": "12.6.14.38",
-        "KVSERVE_PD_DECODE_IP": "12.6.14.39",
-        "KVSERVE_PD_PREFILL_URL": "http://12.6.14.38:19278",
-        "KVSERVE_PD_DECODE_URL": "http://12.6.14.39:19279",
+        "KVSERVE_PD_PREFILL_IP": "192.0.2.11",
+        "KVSERVE_PD_DECODE_IP": "192.0.2.12",
+        "KVSERVE_PD_PREFILL_URL": "http://192.0.2.11:19278",
+        "KVSERVE_PD_DECODE_URL": "http://192.0.2.12:19279",
         "KVSERVE_PD_BOOTSTRAP_PORT": "19280",
         "KVSERVE_PD_DECODE_CARDS": "4,5",
         "KVSERVE_PD_REQUESTS": "8",
@@ -2054,8 +2054,8 @@
       "commands": {
         "server": [
           "bash",
-          "/public/home/zedong_liu/scnet-workbench/kvserve-flat-64k-20261126/flat64-pd-c8-r3/worker.sh",
-          "/public/home/zedong_liu/scnet-workbench/kvserve-flat-64k-20261126/flat64-pd-c8-r3",
+          "/work/kvserve/scnet-workbench/kvserve-flat-64k-20261126/flat64-pd-c8-r3/worker.sh",
+          "/work/kvserve/scnet-workbench/kvserve-flat-64k-20261126/flat64-pd-c8-r3",
           "mixhq-qsa-frame48"
         ]
       }
@@ -2566,7 +2566,7 @@
     "plan": {
       "scene": "pd",
       "tag": "flat64-pd-c16-r3",
-      "workdir": "/public/home/zedong_liu/scnet-workbench/kvserve-flat-64k-20261126/flat64-pd-c16-r3",
+      "workdir": "/work/kvserve/scnet-workbench/kvserve-flat-64k-20261126/flat64-pd-c16-r3",
       "role": "kvserve-unified-20261126",
       "image": "sha256:461f8146292d3ca327f0b44350cbe2f29650783d2fa4b1d9179b21fc8a190ec5",
       "model": "/srv/kvserve/models/Qwen3.8-Flash-Next-w4a8-slimquant-ngram-int8-mtp",
@@ -2577,10 +2577,10 @@
       "output": 16,
       "concurrency": 16,
       "rounds": 4,
-      "job_id": "983290",
+      "job_id": "100001",
       "nodes": [
-        "f14r2n18",
-        "f14r2n19"
+        "node-a.example",
+        "node-b.example"
       ],
       "physical_cards": [
         "4,5",
@@ -2599,10 +2599,10 @@
       "env": {
         "KVOPT_VARIANT": "graph",
         "KVSERVE_PREFILL_GRAPH": "0",
-        "KVSERVE_JOB_ID": "983290",
+        "KVSERVE_JOB_ID": "100001",
         "KVSERVE_ROLE": "kvserve-unified-20261126",
         "KVSERVE_PORT": "19278",
-        "KVSERVE_BENEFIT_NODE": "f14r2n18",
+        "KVSERVE_BENEFIT_NODE": "node-a.example",
         "KVSERVE_PHYSICAL_CARDS": "4,5",
         "KVSERVE_NODE_RANK": "0",
         "KVSERVE_PREFIX_TOKENS": "65536",
@@ -2621,7 +2621,7 @@
         "KVSERVE_SSD_KV_WIDTH": "32",
         "KVSERVE_SSD_READERS": "2",
         "KVSERVE_NUMA_TRANSPORT": "local",
-        "KVSERVE_MC_MASTER_HOST": "10.6.14.38",
+        "KVSERVE_MC_MASTER_HOST": "198.51.100.11",
         "KVSERVE_MODEL_PATH": "/srv/kvserve/models/Qwen3.8-Flash-Next-w4a8-slimquant-ngram-int8-mtp",
         "KVSERVE_CACHE_TIER": "ssd",
         "QWEN_TEST_DECODE_NORMAL": "1",
@@ -2651,10 +2651,10 @@
         "QWEN_BENCH_PREFILL_MEM_FRACTION": "0.85",
         "QWEN_BENCH_FRAME_MIB": "98",
         "QWEN_BENCH_PIPELINE": "on",
-        "KVSERVE_PD_PREFILL_IP": "12.6.14.38",
-        "KVSERVE_PD_DECODE_IP": "12.6.14.39",
-        "KVSERVE_PD_PREFILL_URL": "http://12.6.14.38:19278",
-        "KVSERVE_PD_DECODE_URL": "http://12.6.14.39:19279",
+        "KVSERVE_PD_PREFILL_IP": "192.0.2.11",
+        "KVSERVE_PD_DECODE_IP": "192.0.2.12",
+        "KVSERVE_PD_PREFILL_URL": "http://192.0.2.11:19278",
+        "KVSERVE_PD_DECODE_URL": "http://192.0.2.12:19279",
         "KVSERVE_PD_BOOTSTRAP_PORT": "19280",
         "KVSERVE_PD_DECODE_CARDS": "4,5",
         "KVSERVE_PD_REQUESTS": "16",
@@ -2674,8 +2674,8 @@
       "commands": {
         "server": [
           "bash",
-          "/public/home/zedong_liu/scnet-workbench/kvserve-flat-64k-20261126/flat64-pd-c16-r3/worker.sh",
-          "/public/home/zedong_liu/scnet-workbench/kvserve-flat-64k-20261126/flat64-pd-c16-r3",
+          "/work/kvserve/scnet-workbench/kvserve-flat-64k-20261126/flat64-pd-c16-r3/worker.sh",
+          "/work/kvserve/scnet-workbench/kvserve-flat-64k-20261126/flat64-pd-c16-r3",
           "mixhq-qsa-frame48"
         ]
       }

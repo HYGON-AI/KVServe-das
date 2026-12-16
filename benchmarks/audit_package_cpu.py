@@ -92,7 +92,7 @@ for c in allcases:
     assert ('KVSERVE_CACHE_TIER=ssd' if c['scene']=='ssd_l3' else 'KVSERVE_CACHE_TIER=cpu') in native
     assert any(str(arg).endswith(':/localssd') for arg in native)==(c['scene']=='ssd_l3')
     code=Path((w/(c['tag']+'.code-path.txt')).read_text().strip()).resolve()
-    assert code.parent==Path('/dev/shm') and code.name.startswith('zedong-q38-lcfull-code-')
+    assert code.parent==Path('/dev/shm') and code.name.startswith('kvserve-q38-lcfull-code-')
     shutil.rmtree(code)
  checks[c['tag']]=True
 receipt=dict(passed=True,gpu_benchmark_started=False,model_container_started=False,

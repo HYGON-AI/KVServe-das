@@ -12,7 +12,7 @@ Usage:
 benchmark retains the existing BF16/INT4 comparison; arm store-int8 runs the new profile separately.
 compare checks matching inputs and writes workload/TAG-SCENARIO-compared.json.
 For a separately retried INT4 arm, pass its full tag with --int4-tag.
-Benchmark requires the existing f14r2n18 job 983290 allocation, an idle HCU4,
+Benchmark requires the a Slurm allocation, an idle HCU4,
 the task-owned master container, and free ports; it stops only its own services.
 TAG must be fresh and contain lowercase letters, digits or hyphens.
 TRACE_REQUESTS=1 is required for Store per-request comparison.

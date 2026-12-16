@@ -13,7 +13,7 @@ import time
 from jinja2 import Environment
 from tokenizers import Tokenizer
 
-from client_qwen import DECODE, PREFILL, generate, ready, stream, request as api_request
+from client_qwen import BOOTSTRAP_HOST, BOOTSTRAP_PORT, DECODE, PREFILL, generate, ready, stream, request as api_request
 
 ROOT = Path("/capture")
 LENGTHS = tuple(map(int, os.environ.get("QWEN_TUNE_LENGTHS", "16384").split(",")))
@@ -72,8 +72,8 @@ def request(pool, item, room, warmup):
     row_id, ids = item
     payload = {
         "input_ids": ids,
-        "bootstrap_host": "12.6.14.38",
-        "bootstrap_port": 40204,
+        "bootstrap_host": BOOTSTRAP_HOST,
+        "bootstrap_port": BOOTSTRAP_PORT,
         "bootstrap_room": room,
         "sampling_params": {"temperature": 0, "max_new_tokens": OUTPUT, "ignore_eos": True},
     }

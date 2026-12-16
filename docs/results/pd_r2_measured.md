@@ -9,7 +9,7 @@
 - 指定旧 HCU SGLang：`0.5.18+dtk2604.torch2110.2610211227.g414c32`。
 - 镜像：`sha256:461f8146292d3ca327f0b44350cbe2f29650783d2fa4b1d9179b21fc8a190ec5`。
 - 模型：`Qwen3.8-Flash-Next-w4a8-slimquant-ngram-int8-mtp`；实际 `speculative_algorithm=None`，非推测 Decode。
-- Prefill：`f14r2n18 HCU6,7`，TP2，NUMA6,5；Decode：`f14r2n19 HCU0,1`，TP2，NUMA0,3。两端通过 Mooncake、`ib0/shca_0` 通信。不是跨节点 TP4，也不是 SSD 恢复。
+- Prefill：`node-a.example HCU6,7`，TP2，NUMA6,5；Decode：`node-b.example HCU0,1`，TP2，NUMA0,3。两端通过 Mooncake、`ib0/shca_0` 通信。不是跨节点 TP4，也不是 SSD 恢复。
 - 同一批 20 条 HotpotQA，精确输入 4096 token，并发20，每请求输出8 token、`ignore_eos=True`。先预热2波，每波20请求；再测3波，共60请求、480输出token、245760输入token。
 - 输入来自 HotpotQA，按原基准分词及裁剪/重复上下文至精确4K；不是原始自然长度分布。输入指纹与历史完全一致：`47fd33f9b224188a62d76dfcd607e8df471907c53a00d310c84c21f3ad04bfd5`。
 - 缓存关闭，Prefill 对每条请求计算完整4K，再压缩/发送 KV；这不是“缓存历史＋500新增token”的场景。Decode 接收并恢复 KV 后续写。

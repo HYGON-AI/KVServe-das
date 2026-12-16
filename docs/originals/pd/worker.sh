@@ -2,7 +2,7 @@
 set -euo pipefail
 cd "${1:?}"
 profile=${2:?}
-role=prefill
+role=${KVSERVE_PD_ROLE:?Set KVSERVE_PD_ROLE to prefill or decode}
 card_pair=6,7
 numa=(6 5)
 pipeline="${QWEN_BENCH_PIPELINE:-on}"
@@ -15,10 +15,9 @@ if [[ $profile == mixhq-qsa-pipeline || $profile == mixhq-qsa-local || $profile 
   mem_fraction=${QWEN_BENCH_PREFILL_MEM_FRACTION:-0.80}
 fi
 port=40202
-ip=12.6.14.38
-case "$(hostname -s)" in
-  f14r2n18) ;;
-  f14r2n19) pipeline=off; role=decode; card_pair=0,1; numa=(0 3); port=40203; ip=12.6.14.39 ;;
+case "$role" in
+  prefill) ip="${KVSERVE_PD_PREFILL_IP:?}" ;;
+  decode) pipeline=off; card_pair=0,1; numa=(0 3); port=40203; ip="${KVSERVE_PD_DECODE_IP:?}" ;;
   *) exit 2 ;;
 esac
 test -n "$(ip -o -4 addr show dev ib0 | awk -v target="$ip" '$4 ~ ("^" target "/")')"
@@ -38,7 +37,7 @@ image=sha256:461f8146292d3ca327f0b44350cbe2f29650783d2fa4b1d9179b21fc8a190ec5
 test -r "$model/config.json"
 test -r "$model/model.safetensors.index.json"
 docker image inspect "$image" --format '{{.Id}}'
-name=zedong-qwen38-length-v2-$profile-$role
+name=kvserve-qwen38-length-v2-$profile-$role
 package=/usr/local/lib/python3.10/dist-packages/sglang/srt
 extra=()
 # Avoid a pinned PLE allocation stall during rank-zero startup.
@@ -261,6 +260,6 @@ done
 trap 'docker stop -t 8 "$name" >/dev/null 2>&1 || true' EXIT
 trap 'exit 143' TERM
 trap 'exit 130' INT
-docker run --init --rm --pull=never --name "$name" --network host --ipc host   --group-add video --cap-add IPC_LOCK --ulimit memlock=-1:-1 --ulimit stack=67108864   --device /dev/kfd --device /dev/mkfd --device /dev/dri --device /dev/infiniband   --security-opt seccomp=unconfined   -v /opt/hyhal:/opt/hyhal:ro -v /usr/local/hyhal:/usr/local/hyhal:ro   -v "$model:/model:ro" -v "$PWD:/capture:ro" -v "$PWD/traces:/traces:rw"   -e "ROCR_VISIBLE_DEVICES=$card_pair" -e HIP_VISIBLE_DEVICES=0,1 -e CUDA_VISIBLE_DEVICES=0,1   -e "SGLANG_HOST_IP=$ip" -e "NO_PROXY=127.0.0.1,localhost,12.6.14.38,12.6.14.39"   -e HF_HUB_OFFLINE=1 -e TRANSFORMERS_OFFLINE=1 -e PYTHONUNBUFFERED=1 -e OMP_NUM_THREADS=4   -e NCCL_SOCKET_IFNAME=ib0   -e SGLANG_USE_LIGHTOP=1 -e SGLANG_USE_FUSED_TOPK_SOFTMAX=1 -e SGLANG_USE_CAUSAL_CONV1D=1   -e SGLANG_USE_AITER_LINEAR_ATTN=1 -e SGLANG_USE_AITER_AR=1 -e W8A8_SUPPORT_METHODS=3   -e SGLANG_W4A8_TPMOE_BACKEND=aiter -e SGLANG_FORCE_AITER_MOE_C=1   -e SGLANG_ROCM_USE_AITER_MOE=0 -e SGLANG_DP_USE_GATHERV=1 -e SGLANG_ENABLE_DP_GATHER_INT8=1   -e SGLANG_PLE_ETP_REDUCE_SCATTER=1   "${ple[@]}" "${extra[@]}" --entrypoint python3 "$image" -u -m sglang.launch_server   --model-path /model --host "$ip" --port "$port" --trust-remote-code   --quantization slimquant_w4a8_marlin --tp-size 2 --dp-size 1 --ep-size 2   --moe-runner-backend triton --dtype bfloat16   --attention-backend fa3 --mem-fraction-static "$mem_fraction" --context-length 24576   --chunked-prefill-size "$chunked_prefill" --max-prefill-tokens "$max_prefill" --enable-request-time-stats-logging --max-running-requests "${QWEN_4K_MAX_RUNNING:-20}" --page-size 64   --kv-cache-dtype fp8_e5m2 "${graph_args[@]}" --disable-radix-cache   --skip-server-warmup --ple-offload-embedding --numa-node "${numa[@]}" "${pd_args[@]}" "${batch_args[@]}" > "$profile-$role.log" 2>&1 &
+docker run --init --rm --pull=never --name "$name" --network host --ipc host   --group-add video --cap-add IPC_LOCK --ulimit memlock=-1:-1 --ulimit stack=67108864   --device /dev/kfd --device /dev/mkfd --device /dev/dri --device /dev/infiniband   --security-opt seccomp=unconfined   -v /opt/hyhal:/opt/hyhal:ro -v /usr/local/hyhal:/usr/local/hyhal:ro   -v "$model:/model:ro" -v "$PWD:/capture:ro" -v "$PWD/traces:/traces:rw"   -e "ROCR_VISIBLE_DEVICES=$card_pair" -e HIP_VISIBLE_DEVICES=0,1 -e CUDA_VISIBLE_DEVICES=0,1   -e "SGLANG_HOST_IP=$ip" -e ""NO_PROXY=127.0.0.1,localhost,${KVSERVE_PD_PREFILL_IP:-},${KVSERVE_PD_DECODE_IP:-}""   -e HF_HUB_OFFLINE=1 -e TRANSFORMERS_OFFLINE=1 -e PYTHONUNBUFFERED=1 -e OMP_NUM_THREADS=4   -e NCCL_SOCKET_IFNAME=ib0   -e SGLANG_USE_LIGHTOP=1 -e SGLANG_USE_FUSED_TOPK_SOFTMAX=1 -e SGLANG_USE_CAUSAL_CONV1D=1   -e SGLANG_USE_AITER_LINEAR_ATTN=1 -e SGLANG_USE_AITER_AR=1 -e W8A8_SUPPORT_METHODS=3   -e SGLANG_W4A8_TPMOE_BACKEND=aiter -e SGLANG_FORCE_AITER_MOE_C=1   -e SGLANG_ROCM_USE_AITER_MOE=0 -e SGLANG_DP_USE_GATHERV=1 -e SGLANG_ENABLE_DP_GATHER_INT8=1   -e SGLANG_PLE_ETP_REDUCE_SCATTER=1   "${ple[@]}" "${extra[@]}" --entrypoint python3 "$image" -u -m sglang.launch_server   --model-path /model --host "$ip" --port "$port" --trust-remote-code   --quantization slimquant_w4a8_marlin --tp-size 2 --dp-size 1 --ep-size 2   --moe-runner-backend triton --dtype bfloat16   --attention-backend fa3 --mem-fraction-static "$mem_fraction" --context-length 24576   --chunked-prefill-size "$chunked_prefill" --max-prefill-tokens "$max_prefill" --enable-request-time-stats-logging --max-running-requests "${QWEN_4K_MAX_RUNNING:-20}" --page-size 64   --kv-cache-dtype fp8_e5m2 "${graph_args[@]}" --disable-radix-cache   --skip-server-warmup --ple-offload-embedding --numa-node "${numa[@]}" "${pd_args[@]}" "${batch_args[@]}" > "$profile-$role.log" 2>&1 &
 wait "$!"
 

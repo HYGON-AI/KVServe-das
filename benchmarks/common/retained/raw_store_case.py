@@ -17,10 +17,12 @@ def client_command(w,tier,c,tag,rounds=4,smoke=False,length=65536):
     return cmd
 
 
-def run(scene,c,smoke=False,rounds=4,*,tp=4,length=65536,graph='decode',store_ip='10.6.14.38'):
+def run(scene,c,smoke=False,rounds=4,*,tp=4,length=65536,graph='decode',store_ip=None,store_interface='eno1'):
     # Validate before creating directories or starting a service.
     if not isinstance(rounds,int) or isinstance(rounds,bool) or not 1<=rounds<=4:
         raise ValueError('rounds must be 1..4')
+    if not store_ip:
+        raise ValueError('Store execution requires a resolved Store IP')
     measured_rounds=1 if smoke else rounds
     tier='ssd' if scene=='ssd_l3' else 'cpu'
     tag=os.environ['KVSERVE_COMPARE_CASE_TAG']
@@ -34,10 +36,10 @@ def run(scene,c,smoke=False,rounds=4,*,tp=4,length=65536,graph='decode',store_ip
     plan=dict(scene=scene,arm='raw',baseline='vendor_compat_noopt_storage',length=length,new_input=500,output=16,concurrency=c,rounds=measured_rounds,smoke=smoke,forced_cpu_restore=smoke and tier=='cpu',graph=dict(decode=graph=='decode',prefill=False),tp=tp,store_tp=tp,cards='4,5,6,7' if tp==4 else '0,1,2,3,4,5,6,7',rank_hbm_gib=12,rank_cpu_gib=16 if tier=='cpu' else None,source_shared_directory_unchanged=True,correctness_manifest=json.loads((w/'raw_compat/MANIFEST.json').read_text()))
     rt.write(w/'PLAN.json',plan)
     env=rt.clean_environment();env.update(KVSERVE_JOB_ID=os.environ['SLURM_JOB_ID'],KVSERVE_PORT='18953',KVSERVE_RELEASE_COMMON=str(ROOT/'benchmarks/common'),KVSERVE_ROLE=rt.ROLE,KVSERVE_CACHE_TIER=tier,KVSERVE_MODEL_DIR=rt.MODEL)
-    model='zedong-q38-lcfull-'+tag;master='kvserve-unified-master-'+tag
+    model='kvserve-q38-lcfull-'+tag;master='kvserve-unified-master-'+tag
     try:
         if tier=='ssd':rt.checked(['bash',ROOT/'benchmarks/common/start_master.sh',master],env=env)
-        rt.checked(['python3',Path(__file__).with_name('launch_raw_store.py'),w,tier,'--concurrency',c,'--tag',tag,'--tp',tp,'--length',length,'--graph',graph,'--host',store_ip],env=env)
+        rt.checked(['python3',Path(__file__).with_name('launch_raw_store.py'),w,tier,'--concurrency',c,'--tag',tag,'--tp',tp,'--length',length,'--graph',graph,'--host',store_ip,'--interface',store_interface],env=env)
         rt.ready(model,18953)
         cmd=client_command(w,tier,c,tag,rounds=rounds,smoke=smoke,length=length)
         with (w/'client.log').open('x') as f:rt.checked(cmd,cwd=w,env=env,stdout=f,stderr=subprocess.STDOUT)

@@ -100,8 +100,12 @@ def store_replay(get, key, reference, old, current, diff, archive, timings=None)
             check(s['rounds']==4 and s['data_sha256']==latest['data_sha256'] and
                   s['recipe_sha256']==latest['recipe_sha256']==base['input_recipe_sha256'],'archive store inputs')
             reads=[]
+            prefix=f'{scene}/{run}/evidence-'
             for rank in range(4):
-                for line in fetch(f'evidence-zedong-q38-lcfull-{run}/rank{rank}.jsonl').splitlines():
+                suffix=f'-{run}/rank{rank}.jsonl'
+                paths=[name for name in src.getnames() if name.startswith(prefix) and name.endswith(suffix)]
+                check(len(paths)==1,('archived evidence path',run,rank))
+                for line in src.extractfile(paths[0]).read().splitlines():
                     if not line.strip():continue
                     v=json.loads(line)
                     if v['event']==tag and s['wall_start_ns']<=v['start_ns']<s['wall_end_ns']:

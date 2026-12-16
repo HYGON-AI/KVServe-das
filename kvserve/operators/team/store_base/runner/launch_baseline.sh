@@ -4,9 +4,10 @@ set -euo pipefail
 
 # Run only within the user's existing allocation. This starts the uncompressed
 # prefix-cache baseline and owns exactly one GPU; it never alters the hold job.
-[[ "$(hostname -s)" == f14r2n18 && "${SLURM_JOB_ID:-}" == 983290 ]]
+[[ "${SLURM_JOB_ID:-}" =~ ^[0-9]+$ ]] || { echo "Run inside a Slurm allocation." >&2; exit 2; }
+[[ -z "${KVSERVE_NODE:-}" || "$(hostname -s)" == "${KVSERVE_NODE%%.*}" ]]
 image=${KVSERVE_VLLM_IMAGE:-sha256:58279db9e5bb9fe6c0e5c682c7be4c1987eca3102081e82f6c3a241a7c702e6f}
-name=${RAW_CONTAINER_NAME:-codex-int4-capacity-raw-983290}
+name=${RAW_CONTAINER_NAME:-codex-int4-capacity-raw-${SLURM_JOB_ID}}
 work=$(cd "$(dirname "$0")/.." && pwd -P)
 model=/srv/kvserve/models/Qwen3-8B
 port=18460
@@ -28,7 +29,7 @@ if ! /usr/local/hyhal/bin/hy-smi | awk '$1 == 4 {ok=($6 == "0%" && $7 == "0.0%")
 fi
 
 docker run -d --name "$name" --restart=no --network host --ipc host \
-  --label scnet.job=983290 --label scnet.role=int4-capacity-raw \
+  --label "scnet.job=${SLURM_JOB_ID:?}" --label scnet.role=int4-capacity-raw \
   --memory=90g --memory-swap=90g --cpus=16 --group-add video \
   --cap-add SYS_PTRACE --cap-add IPC_LOCK --ulimit memlock=-1:-1 \
   --security-opt seccomp=unconfined \

@@ -3,11 +3,14 @@
 from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
 from urllib.request import build_opener,ProxyHandler
-import argparse, base64, gzip, hashlib, ipaddress, json, os, re, shutil
+import argparse, base64, gzip, hashlib, json, os, re, shutil
 import signal, socket, subprocess as sp, sys, time, uuid
 
 HERE = Path(__file__).resolve().parent
 ROOT = HERE.parents[2]
+sys.path.insert(0, str(ROOT/'benchmarks/common'))
+from runtime import add_topology_arguments, resolve_topology
+
 CONFIG = json.loads((HERE/'profile.json').read_bytes())
 IMAGE = CONFIG['image']
 ROLES = ('prefill', 'decode')
@@ -27,7 +30,7 @@ def require(x,msg):
 def resolve(s,c,role):
     fields=dict(local='/dev/shm/kv-'+c['nonce']+'-'+role, p_ip=c['prefill_ip'], d_ip=c['decode_ip'],
                 p_port=str(c['port']), d_port=str(c['port']+1), boot_port=str(c['port']+2),
-                owner=c['nonce'], name='kvserve-'+c['tag']+'-'+role, model=c['model'])
+                owner=c['nonce'], name='kvserve-'+c['tag']+'-'+role, model=c['model'], pd_interface=c.get('pd_interface','ib0'))
     for k,v in fields.items():s=s.replace('@'+k+'@',v)
     return s
 def command(c,role):
@@ -169,10 +172,7 @@ def main():
     ap=argparse.ArgumentParser(description='FP8 TP8/DP8 cached-prefix KVServe qualification')
     ap.add_argument('--workdir',required=True,type=Path)
     ap.add_argument('--job-id',default=os.environ.get('SLURM_JOB_ID',''))
-    ap.add_argument('--node',default='f14r2n18')
-    ap.add_argument('--decode-node',default='f14r2n19')
-    ap.add_argument('--prefill-ip',default='12.6.14.38')
-    ap.add_argument('--decode-ip',default='12.6.14.39')
+    add_topology_arguments(ap, store=False)
     ap.add_argument('--port',default=43140,type=int)
     ap.add_argument('--model', default=os.environ.get('KVSERVE_MODEL_DIR',
                     '/models/Qwen3.8-Flash-Next-w4a8-slimquant-ngram-int8-mtp'))
@@ -190,12 +190,15 @@ def main():
         ap.error('Build the runtime from source first. See docs/NATIVE_BUILD.md.')
     if a.execute and (os.name=='nt' or not a.job_id.isdigit() or sys.flags.optimize):
         ap.error('Use Linux with --job-id and Python checks enabled')
+    try:
+        resolve_topology(a, pd=True)
+    except (ValueError, OSError, sp.SubprocessError) as exc:
+        ap.error(f'Cannot resolve deployment topology: {exc}')
     if a.node==a.decode_node or any(not re.fullmatch(r'[A-Za-z0-9][\w.-]{0,48}',s) for s in (a.node,a.decode_node,a.tag)):
         ap.error('Need distinct hosts and a safe run tag')
     if not Path(a.model).is_absolute() or ':' in a.model:
         ap.error('Use an absolute model directory without colons')
     if not 1024<=a.port<=65533:ap.error('Use port between 1024 and 65533')
-    if ipaddress.IPv4Address(a.prefill_ip)==ipaddress.IPv4Address(a.decode_ip):ap.error('Use distinct host IPs')
     w=a.workdir.resolve()
     if not a.workdir.is_absolute() or w==ROOT or ROOT in w.parents:ap.error('New absolute --workdir outside delivery required')
     w.mkdir(parents=True,exist_ok=False)

@@ -16,8 +16,8 @@
         "decode": true
       },
       "nodes": [
-        "f14r2n19",
-        "f14r2n18"
+        "node-b.example",
+        "node-a.example"
       ],
       "cards": [
         "6,7",
@@ -147,8 +147,8 @@
         "decode": true
       },
       "nodes": [
-        "f14r2n19",
-        "f14r2n18"
+        "node-b.example",
+        "node-a.example"
       ],
       "cards": [
         "4,5",
@@ -271,7 +271,7 @@
         "decode": true
       },
       "nodes": [
-        "f14r2n18"
+        "node-a.example"
       ],
       "cards": [
         "0,1,2,3"
@@ -471,7 +471,7 @@
         "decode": true
       },
       "nodes": [
-        "f14r2n19"
+        "node-b.example"
       ],
       "cards": [
         "0,1,2,3"

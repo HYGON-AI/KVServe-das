@@ -34,7 +34,7 @@ def analyze(work):
         qs=[q for q in lines(work/('run-'+plan['tag'])/'requests.jsonl') if q['turn']>0]
         assert len(qs)==plan['concurrency']*plan['rounds']
         assert all(q['input_tokens']==plan['length']+500 and q['output_tokens']==16 for q in qs)
-        d=next(work.glob('evidence-zedong-q38-lcfull-*'))
+        d=next(work.glob('evidence-kvserve-q38-lcfull-*'))
         reads=[];ff=[];peaks=[];cap=[]
         tp=plan.get('store_tp',4)
         for rank in range(tp):

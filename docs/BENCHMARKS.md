@@ -22,7 +22,7 @@
 | [SSD L3 恢复](STORE_TP8.md) | 单节点 8 卡和本地 NVMe。64K 历史，8 并发，输出 16 token。 |
 | [HBM＋CPU 扩容](STORE_TP8.md) | 单节点 8 卡。128K 历史，16 并发，输出 16 token，使用自然 LRU 淘汰。 |
 
-在已分配的 Slurm 作业中运行。两个 P/D 节点需通过同一绝对路径读取仓库和模型。先准备[固定镜像](../images/README.md)，再根据相应场景文档填写本机拓扑。下列命令从仓库根目录执行。
+在已分配的 Slurm 作业中运行。两个 P/D 节点需通过同一绝对路径读取仓库和模型。脚本从作业选取节点，并从网卡获取 IPv4 地址。用 `--node` 和 `--decode-node` 可以指定作业中的节点。离线计划用示例地址。下列命令从构建后的运行目录执行。[固定镜像](../images/README.md)
 
 ```bash
 export KVSERVE_MODEL_DIR=/path/to/model

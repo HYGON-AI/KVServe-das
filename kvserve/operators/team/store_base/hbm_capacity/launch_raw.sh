@@ -2,14 +2,15 @@
 # Modified by Hygon Information Technology Co., Ltd., 2026.
 # Single-budget BF16 HBM prefix-cache baseline using vLLM's own eviction.
 set -euo pipefail
-[[ "$(hostname -s)" == f14r2n18 && "${SLURM_JOB_ID:-}" == 983290 ]]
+[[ "${SLURM_JOB_ID:-}" =~ ^[0-9]+$ ]] || { echo "Run inside a Slurm allocation." >&2; exit 2; }
+[[ -z "${KVSERVE_NODE:-}" || "$(hostname -s)" == "${KVSERVE_NODE%%.*}" ]]
 : "${RUN_TAG:?fresh unique tag}"
 [[ "$RUN_TAG" =~ ^[a-z0-9-]+$ ]]
 work=$(cd "$(dirname "$0")/.." && pwd -P)
 image=${KVSERVE_VLLM_IMAGE:-sha256:58279db9e5bb9fe6c0e5c682c7be4c1987eca3102081e82f6c3a241a7c702e6f}
 model=/srv/kvserve/models/Qwen3-8B
 port=${PORT:-18460}
-name="kvserve-hbm-raw-$RUN_TAG-983290"
+name="kvserve-hbm-raw-$RUN_TAG-${SLURM_JOB_ID}"
 budget=${TOTAL_HBM_BYTES:-25769803776}
 [[ "$budget" =~ ^[0-9]+$ && "$budget" -ge 1073741824 ]]
 [[ -r "$model/config.json" && -r "$work/hbm_capacity/sitecustomize.py" ]]
@@ -23,7 +24,7 @@ for suffix in scheduler memory; do
   [[ ! -e "$work/hbm_capacity/$RUN_TAG-$suffix.jsonl" ]] || exit 2
 done
 docker run -d --name "$name" --restart=no --network host --ipc host \
-  --label scnet.job=983290 --label scnet.role=hbm-budget-bf16 \
+  --label "scnet.job=${SLURM_JOB_ID:?}" --label scnet.role=hbm-budget-bf16 \
   --memory=90g --memory-swap=90g --cpus=16 --group-add video \
   --cap-add SYS_PTRACE --cap-add IPC_LOCK --ulimit memlock=-1:-1 \
   --security-opt seccomp=unconfined --device /dev/kfd --device /dev/mkfd --device /dev/dri \

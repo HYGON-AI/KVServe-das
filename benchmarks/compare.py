@@ -61,25 +61,21 @@ def parse(argv=None):
                    if store_cli else 'Default: none for P/D TP8, decode otherwise.')
     p.add_argument('--job-id', default=os.environ.get('SLURM_JOB_ID'),
                    help='Slurm allocation id. Defaults to SLURM_JOB_ID.')
-    p.add_argument('--node', default='f14r2n18', help='Execution node (default: f14r2n18).')
+    rt.add_topology_arguments(p, pd=not store_cli, store=store_cli)
     p.add_argument('--cards', help='Store: TP8 cards 0–7, TP4 cards 4–7.'
                    if store_cli else 'Store 4,5,6,7; P/D default 6,7.')
     p.add_argument('--tp', type=int, choices=(4, 8) if store_cli else (2, 4, 8),
                    help='Tensor parallel size (default: 4).' if store_cli else 'TP per node. P/D supports 2/8; Store supports 4/8.')
     if store_cli:
-        p.set_defaults(pd_tp=None, decode_node='f14r2n19', decode_cards=None, pd_ib=None,
-                       pd_warmups=None, prefill_numa=None, decode_numa=None,
-                       prefill_ip='12.6.14.38', decode_ip='12.6.14.39')
+        p.set_defaults(pd_tp=None, decode_cards=None, pd_ib=None,
+                       pd_warmups=None, prefill_numa=None, decode_numa=None)
     else:
-        p.add_argument('--decode-node', default='f14r2n19')
         p.add_argument('--decode-cards')
         p.add_argument('--pd-tp', type=int, choices=(2, 8), help='Alias for --tp in P/D.')
         p.add_argument('--pd-ib', type=rt.parse_ib_devices, help='One HCA or a JSON map of logical GPU id to HCA.')
         p.add_argument('--pd-warmups', type=int, choices=range(9), help='Default: 6 for P/D TP8, 3 for P/D TP2.')
         p.add_argument('--prefill-numa')
         p.add_argument('--decode-numa')
-        p.add_argument('--prefill-ip', default='12.6.14.38')
-        p.add_argument('--decode-ip', default='12.6.14.39')
     p.add_argument('--tag', default='cmp-'+time.strftime('%Y%m%d-%H%M%S'))
     p.add_argument('--workdir', required=not store_cli,
                    help='New absolute output directory. Defaults to a unique /dev/shm directory.'
@@ -129,8 +125,7 @@ def parse(argv=None):
     a.decode_cards = a.decode_cards or (PD_TP8_CARDS if tp8 else '0,1')
     if tp8:
         known_topology = (
-            (a.node, a.decode_node) == ('f14r2n18', 'f14r2n19')
-            and a.cards == a.decode_cards == PD_TP8_CARDS
+            a.cards == a.decode_cards == PD_TP8_CARDS
             and all(numa in (None, PD_TP8_NUMA) for numa in (a.prefill_numa, a.decode_numa))
         )
         if known_topology:
@@ -168,18 +163,19 @@ def parse(argv=None):
                 p.error('cards must be comma-separated integers')
             if len(cards) != a.pd_tp or len(set(cards)) != a.pd_tp or any(c not in range(8) for c in cards):
                 p.error('P/D requires TP distinct cards per node')
-        if a.node == a.decode_node:
-            p.error('this P/D preset requires two nodes')
     else:
         lengths = (65536, 131072) if store8 and a.scene == 'hbm_cpu_offload' else (65536,)
         if a.length not in lengths or any(c not in (8, 16) for c in a.concurrency):
             p.error(f'Store requires history length in {lengths}, concurrency 8/16 and output16')
         expected_cards = PD_TP8_CARDS if store8 else '4,5,6,7'
-        nodes = ('f14r2n18','f14r2n19') if store8 else ('f14r2n18',)
-        if a.node not in nodes or a.cards != expected_cards:
-            p.error(f'Store TP{a.store_tp} uses {"/".join(nodes)} cards {expected_cards}')
+        if a.cards != expected_cards:
+            p.error(f'Store TP{a.store_tp} uses cards {expected_cards}')
         if not store8 and a.graph != 'decode':
             p.error('The TP4 Store comparison requires Decode graph')
+    try:
+        rt.resolve_topology(a, pd=is_pd)
+    except (ValueError, OSError, subprocess.SubprocessError) as exc:
+        p.error(f'Cannot resolve deployment topology: {exc}')
     return a
 
 
@@ -196,7 +192,7 @@ def legacy_raw_pd(a):
         '--graph', a.graph, '--node', a.node, '--decode-node', a.decode_node,
         '--cards', a.cards, '--decode-cards', a.decode_cards,
         '--prefill-numa', a.prefill_numa, '--decode-numa', a.decode_numa,
-        '--prefill-ip', a.prefill_ip, '--decode-ip', a.decode_ip,
+        '--prefill-ip', a.prefill_ip, '--decode-ip', a.decode_ip, '--pd-interface', a.pd_interface,
         '--port', str(a.port), '--tag', a.tag, '--workdir', a.workdir,
     ]
     if a.job_id:
@@ -210,10 +206,15 @@ def main(argv=None):
     a = parse() if argv is None else parse(argv)
     if a.execute and not a.on_node:
         forwarded = list(sys.argv[1:] if argv is None else argv)
+        forwarded += ['--node', a.node]
         if a.scene != 'pd':
+            forwarded += ['--store-ip', a.store_ip, '--store-interface', a.store_interface]
             for flag, value in (('--tag', a.tag), ('--workdir', a.workdir)):
                 if not any(arg == flag or arg.startswith(flag+'=') for arg in forwarded):
                     forwarded += [flag, value]
+        else:
+            forwarded += ['--decode-node', a.decode_node, '--prefill-ip', a.prefill_ip,
+                          '--decode-ip', a.decode_ip, '--pd-interface', a.pd_interface]
         cmd = ['srun', '--jobid='+str(a.job_id), '--overlap', '--exact',
                '--cpu-bind=none', '--input=none', '-N1', '-n1', '-c8', '-w', a.node,
                'python3', str(Path(__file__).resolve()), *forwarded, '--on-node']
@@ -238,7 +239,8 @@ def main(argv=None):
                        new_input=128 if a.scene == 'pd' else 500,
                        graph_requested=dict(decode=a.graph == 'decode', prefill=False),
                        store_tp=a.store_tp,
-                       store_ip=rt.STORE_HOSTS.get(a.node) if a.store_tp else None,
+                       store_ip=a.store_ip if a.store_tp else None,
+                       store_interface=a.store_interface if a.store_tp else None,
                        rank_hbm_gib=12 if a.scene != 'pd' else None,
                        rank_cpu_gib=16 if a.scene == 'hbm_cpu_offload' else None,
                        raw_profile='vendor_compat_noopt',
@@ -247,6 +249,7 @@ def main(argv=None):
                 cfg.update(decode_node=a.decode_node, decode_cards=a.decode_cards,
                            prefill_numa=a.prefill_numa, decode_numa=a.decode_numa,
                            prefill_ip=a.prefill_ip, decode_ip=a.decode_ip, pd_tp=a.pd_tp,
+                           pd_interface=a.pd_interface,
                            pd_ib=a.pd_ib, pd_frame_pages=256, pd_warmups=a.pd_warmups)
             if arm == 'kvserve':
                 if a.scene == 'pd':

@@ -31,7 +31,7 @@ def storage(c):
     assert len(qs) == c['rounds']*c['concurrency'] == s['count']
     assert all(q['input_tokens'] == c['length']+500 and q['output_tokens'] == 16 for q in qs)
     assert {q['turn'] for q in qs} == set(range(1, c['rounds']+1))
-    ev = w/('evidence-zedong-q38-lcfull-'+c['tag'])
+    ev = w/('evidence-kvserve-q38-lcfull-'+c['tag'])
     tp = c.get('store_tp',4)
     by_rank = [[json.loads(v) for v in (ev/f'rank{rank}.jsonl').read_text().splitlines() if v.strip()] for rank in range(tp)]
     events = [v for rr in by_rank for v in rr]

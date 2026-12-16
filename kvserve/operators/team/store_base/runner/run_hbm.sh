@@ -1,7 +1,8 @@
 #!/usr/bin/env bash
 # Scenario 2: one HBM budget, vLLM BF16 vs KVServe compressed HBM, LRU only.
 set -euo pipefail
-[[ "$(hostname -s)" == f14r2n18 && "${SLURM_JOB_ID:-}" == 983290 ]]
+[[ "${SLURM_JOB_ID:-}" =~ ^[0-9]+$ ]] || { echo "Run inside a Slurm allocation." >&2; exit 2; }
+[[ -z "${KVSERVE_NODE:-}" || "$(hostname -s)" == "${KVSERVE_NODE%%.*}" ]]
 root=$(cd "$(dirname "$0")/.." && pwd -P)
 suite=${1:?fresh suite tag}
 concurrency=${2:-8}
@@ -17,7 +18,7 @@ esac
 run="$root/runner/$suite"
 [[ ! -e "$run" ]] || { echo 'Suite name exists' >&2; exit 2; }
 mkdir -p "$run"
-master=codex-int4-mooncake-master-983290
+master=codex-int4-mooncake-master-${SLURM_JOB_ID}
 current=
 master_started=0
 cleanup(){
@@ -46,11 +47,11 @@ for arm in "${arms[@]}";do
   tag="$suite-hbm-$arm"
   mark "launching HBM $arm"
   if [[ "$arm" == raw ]];then
-    current="kvserve-hbm-raw-$tag-983290"
+    current="kvserve-hbm-raw-$tag-${SLURM_JOB_ID}"
     RUN_TAG="$tag" TOTAL_HBM_BYTES=25769803776 MAX_NUM_SEQS="$concurrency" \
       bash "$root/hbm_capacity/launch_raw.sh" </dev/null
   else
-    current="kvserve-hbm-compressed-$tag-983290"
+    current="kvserve-hbm-compressed-$tag-${SLURM_JOB_ID}"
     case "$arm" in
       int4) profile=int4-g128 ;;
       int8) profile=int8-g128 ;;

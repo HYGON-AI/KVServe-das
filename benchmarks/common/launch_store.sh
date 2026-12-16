@@ -31,7 +31,7 @@ done
 segment_list=$(IFS=,; echo "${segments[*]}")
 python3 "$PWD/build_receipt.py" verify
 if [[ "$plan_only" != 1 ]]; then
-    [[ "$(hostname -s)" == "${KVSERVE_BENEFIT_NODE:?}" && "${SLURM_JOB_ID:-}" == "${KVSERVE_JOB_ID:?}" ]] || {
+    [[ "$(hostname -s)" == "${KVSERVE_BENEFIT_NODE%%.*}" && "${SLURM_JOB_ID:-}" == "${KVSERVE_JOB_ID:?}" ]] || {
         echo "Store launch requires the planned Slurm node and allocation." >&2
         exit 2
     }
@@ -42,9 +42,9 @@ export KVSERVE_COMPOSED_CODEC="${KVSERVE_COMPARE_CODEC:-lc67}"
 export KVSERVE_NUMA_TRANSPORT="${KVSERVE_LC67_NUMA_TRANSPORT:-local}"
 image=sha256:461f8146292d3ca327f0b44350cbe2f29650783d2fa4b1d9179b21fc8a190ec5
 model="${KVSERVE_MODEL_PATH:?}"
-name="zedong-q38-lcfull-$tag"
+name="kvserve-q38-lcfull-$tag"
 pkg=/usr/local/lib/python3.10/dist-packages/sglang/srt/mem_cache
-code_dir=$(mktemp -d "/dev/shm/zedong-q38-lcfull-code-$tag-XXXXXXXX")
+code_dir=$(mktemp -d "/dev/shm/kvserve-q38-lcfull-code-$tag-XXXXXXXX")
 source_root="$PWD"
 cp "$source_root/overlay/"*.py "$source_root/overlay/"*.so "$code_dir/"
 cp "$source_root/overlay/selected153-env.json" "$source_root/overlay/handoff115-head-mask.json" "$code_dir/"
@@ -131,11 +131,11 @@ fi
 if [[ "$tier" == ssd ]]; then
     volume=plan-localssd
     if [[ "$plan_only" != 1 ]]; then
-        volume="zedong-q38-lcfull-$tag-$(date +%s)"
+        volume="kvserve-q38-lcfull-$tag-$(date +%s)"
         docker volume create --label "scnet.job=${KVSERVE_JOB_ID:?}" --label "scnet.role=${KVSERVE_ROLE:?}" "$volume" > "$tag.volume"
         docker run --rm --pull=never -v "$volume:/localssd" --entrypoint bash "$image" -c 'mkdir /localssd/current'
         volume_path=$(docker volume inspect -f '{{.Mountpoint}}' "$volume")
-        [[ "$volume_path" == /data/docker/volumes/zedong-q38-lcfull-* ]]
+        [[ "$volume_path" == /data/docker/volumes/kvserve-q38-lcfull-* ]]
         findmnt -T /data/docker > "$tag.ssd-filesystem.txt"
         grep -q nvme "$tag.ssd-filesystem.txt"
         grep -q xfs "$tag.ssd-filesystem.txt"
@@ -148,7 +148,7 @@ cmd=(docker run --detach --init --pull=never --name "$name" --network host --shm
   --device /dev/kfd --device /dev/mkfd --device /dev/dri --device /dev/infiniband --security-opt seccomp=unconfined \
   -v /opt/hyhal:/opt/hyhal:ro -v /usr/local/hyhal:/usr/local/hyhal:ro -v "$model:/model:ro" -v "$code_dir:/experiment:ro" \
   -v "$code_dir/scheduler.py:/usr/local/lib/python3.10/dist-packages/sglang/srt/managers/scheduler.py:ro" \
-  -e ROCR_VISIBLE_DEVICES="${KVSERVE_PHYSICAL_CARDS:-0,1,2,3}" -e HIP_VISIBLE_DEVICES="$visible" -e CUDA_VISIBLE_DEVICES="$visible" -e SGLANG_HOST_IP="$(hostname -I | awk '{print $1}')" -e NO_PROXY=127.0.0.1,localhost \
+  -e ROCR_VISIBLE_DEVICES="${KVSERVE_PHYSICAL_CARDS:-0,1,2,3}" -e HIP_VISIBLE_DEVICES="$visible" -e CUDA_VISIBLE_DEVICES="$visible" -e SGLANG_HOST_IP="${KVSERVE_MC_MASTER_HOST:?}" -e NO_PROXY=127.0.0.1,localhost \
   -e SGLANG_ALLOW_OVERWRITE_LONGER_CONTEXT_LEN=1 \
   -e KVSERVE_CACHE_TIER="$tier" -e KVSERVE_CPU_CACHE_GIB="${KVSERVE_CPU_CACHE_GIB:-8}" \
   -e KVSERVE_HCU_NATIVE_DIR=/experiment/native -e KVSERVE_RESIDENT_CAP_BYTES="${KVSERVE_RESIDENT_CAP_BYTES:-999999999999}" \
@@ -179,7 +179,7 @@ cmd=(docker run --detach --init --pull=never --name "$name" --network host --shm
   -e MOONCAKE_OFFLOAD_LOCAL_BUFFER_SIZE_BYTES=268435456 -e MOONCAKE_OFFLOAD_BUCKET_KEYS_LIMIT=1 \
   -e MOONCAKE_OFFLOAD_HEARTBEAT_INTERVAL_SECONDS=1 -e MOONCAKE_OFFLOAD_BUCKET_SIZE_LIMIT_BYTES=134217728 -e MOONCAKE_OFFLOAD_USE_URING=1 \
   -e PYTHONPATH=/experiment -e HF_HUB_OFFLINE=1 -e TRANSFORMERS_OFFLINE=1 -e PYTHONUNBUFFERED=1 -e OMP_NUM_THREADS=4 \
-  -e NCCL_SOCKET_IFNAME=eno1 -e NCCL_NET_PLUGIN=shca -e HSA_FORCE_FINE_GRAIN_PCIE=1 -e NCCL_DEBUG=INFO -e NCCL_DEBUG_SUBSYS=INIT,NET --device /dev/shca-ioctl -e SGLANG_AUTO_NUMA_BIND=0 -e SGLANG_NUMA_BIND_V2=0 \
+  -e "NCCL_SOCKET_IFNAME=${KVSERVE_STORE_INTERFACE:-eno1}" -e NCCL_NET_PLUGIN=shca -e HSA_FORCE_FINE_GRAIN_PCIE=1 -e NCCL_DEBUG=INFO -e NCCL_DEBUG_SUBSYS=INIT,NET --device /dev/shca-ioctl -e SGLANG_AUTO_NUMA_BIND=0 -e SGLANG_NUMA_BIND_V2=0 \
   -e SGLANG_USE_LIGHTOP=1 -e SGLANG_USE_FUSED_TOPK_SOFTMAX=1 -e SGLANG_USE_CAUSAL_CONV1D=1 \
   -e SGLANG_USE_AITER_LINEAR_ATTN=1 -e SGLANG_USE_AITER_AR=1 -e W8A8_SUPPORT_METHODS=3 \
   -e SGLANG_W4A8_TPMOE_BACKEND=aiter -e SGLANG_FORCE_AITER_MOE_C=1 -e SGLANG_ROCM_USE_AITER_MOE=0 \
