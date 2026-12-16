@@ -1,3 +1,5 @@
+# Modified by Hygon Information Technology Co., Ltd., 2026.
+
 from pathlib import Path
 import importlib.util,sys,json,traceback,time,subprocess,os,shutil,re,hashlib
 from datetime import datetime

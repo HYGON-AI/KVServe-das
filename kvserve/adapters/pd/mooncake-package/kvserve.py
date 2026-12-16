@@ -1,3 +1,5 @@
+# Modified by Hygon Information Technology Co., Ltd., 2026.
+
 """KVServe LC and Original MixHQ for the HCU Mooncake P/D transport."""
 
 from concurrent.futures import ThreadPoolExecutor

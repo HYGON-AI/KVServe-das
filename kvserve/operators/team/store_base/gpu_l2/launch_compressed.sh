@@ -1,4 +1,5 @@
 #!/usr/bin/env bash
+# Modified by Hygon Information Technology Co., Ltd., 2026.
 set -euo pipefail
 
 # Called by the GPU owner in the existing Slurm allocation; never alters job

@@ -1,3 +1,5 @@
+# Modified by Hygon Information Technology Co., Ltd., 2026.
+
 import logging
 
 from sglang.srt.environ import envs

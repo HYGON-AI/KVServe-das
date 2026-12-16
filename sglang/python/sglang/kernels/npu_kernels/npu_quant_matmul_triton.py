@@ -1,3 +1,5 @@
+# Modified by Hygon Information Technology Co., Ltd., 2026.
+
 """Triton implementation of ``torch_npu.npu_quant_matmul``.
 
 Implements the formulas in ``torch_npu-npu_quant_matmul.md`` with a Triton

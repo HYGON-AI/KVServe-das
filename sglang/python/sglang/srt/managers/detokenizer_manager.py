@@ -1,4 +1,4 @@
-# Modified by KVServe platform contributors, 2026.
+# Modified by Hygon Information Technology Co., Ltd., 2026.
 
 # Copyright 2023-2024 SGLang Team
 # Licensed under the Apache License, Version 2.0 (the "License");

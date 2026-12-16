@@ -15,6 +15,7 @@
 #           everywhere the fast kernel does not apply.
 # aggregate_stream_torch is the eager reference (tests and the
 # H % _BLOCK_H != 0 shape fallback of aggregate_stream).
+# Modified by Hygon Information Technology Co., Ltd., 2026.
 
 from typing import Optional
 

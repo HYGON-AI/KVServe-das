@@ -1,3 +1,5 @@
+# Modified by Hygon Information Technology Co., Ltd., 2026.
+
 """Triton implementation of ``torch_npu.npu_dynamic_quant``.
 
 Per-token symmetric dynamic quantization (doc)::

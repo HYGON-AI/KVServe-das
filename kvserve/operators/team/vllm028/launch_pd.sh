@@ -1,4 +1,5 @@
 #!/usr/bin/env bash
+# Modified by Hygon Information Technology Co., Ltd., 2026.
 set -euo pipefail
 role=${1:?prefill or decode}
 tag=${2:?unique test tag}

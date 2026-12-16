@@ -1,4 +1,5 @@
 #!/usr/bin/env bash
+# Modified by Hygon Information Technology Co., Ltd., 2026.
 set -euo pipefail
 
 # Run only within the user's existing allocation. This starts the uncompressed

@@ -1,4 +1,5 @@
 # Copyright 2025 XunhaoLai. All rights reserved.
+# Modified by Hygon Information Technology Co., Ltd., 2026.
 
 import os
 from typing import Optional, Tuple, Union

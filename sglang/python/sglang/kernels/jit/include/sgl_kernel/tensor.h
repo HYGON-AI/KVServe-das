@@ -1,7 +1,7 @@
 /*
- * Modifications Copyright 2026 KVServe platform contributors
+ * Modifications Copyright 2026 Hygon Information Technology Co., Ltd.
  *
- * Platform modifications to this file are licensed under the Apache License,
+ * Hygon modifications to this file are licensed under the Apache License,
  * Version 2.0 (the "License"); you may not use these modifications except
  * in compliance with the License. You may obtain a copy of the License at
  *

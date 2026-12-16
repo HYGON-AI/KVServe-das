@@ -1,4 +1,5 @@
 #!/usr/bin/env bash
+# Modified by Hygon Information Technology Co., Ltd., 2026.
 # One HBM compressed residency pool + BF16 model working set, LRU only.
 set -euo pipefail
 [[ "$(hostname -s)" == f14r2n18 && "${SLURM_JOB_ID:-}" == 983290 ]]

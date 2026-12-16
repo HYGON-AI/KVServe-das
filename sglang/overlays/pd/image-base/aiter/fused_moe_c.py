@@ -1,4 +1,4 @@
-# Modified by KVServe platform contributors: quality and safety fixes.
+# Modified by Hygon Information Technology Co., Ltd.: quality and safety fixes.
 # SPDX-License-Identifier: Apache-2.0
 """Fused MoE kernel."""
 import functools

@@ -1,3 +1,5 @@
+# Modified by Hygon Information Technology Co., Ltd., 2026.
+
 """Portable GPU grouped INT8 backend for the DCU KVServe integration example.
 
 The legacy fused INT4 kernel remains separate. Both backends expose the same

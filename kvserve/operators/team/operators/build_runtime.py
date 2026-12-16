@@ -1,3 +1,5 @@
+# Modified by Hygon Information Technology Co., Ltd., 2026.
+
 """Build optional, independently validated P0/P1 HIP operators for gfx936.
 
 Run in the same HCU PyTorch 2.11 / DTK environment as vLLM 0.28.1. The output

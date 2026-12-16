@@ -1,3 +1,5 @@
+# Modified by Hygon Information Technology Co., Ltd., 2026.
+
 """Canonical store RAW launcher. No LC or added model/operator tuning."""
 from pathlib import Path
 import argparse,json,os,subprocess,hashlib

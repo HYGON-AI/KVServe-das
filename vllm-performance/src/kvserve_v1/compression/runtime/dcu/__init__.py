@@ -1,3 +1,5 @@
+# Modified by Hygon Information Technology Co., Ltd., 2026.
+
 """The gfx936 group-128 INT4 backend for KVServe's paged runtime."""
 from dataclasses import dataclass
 

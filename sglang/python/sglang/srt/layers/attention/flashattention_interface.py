@@ -1,4 +1,4 @@
-# Copyright 2026 KVServe platform contributors
+# Copyright 2026 Hygon Information Technology Co., Ltd.
 #
 # Licensed under the Apache License, Version 2.0 (the "License");
 # you may not use this file except in compliance with the License.
@@ -11,6 +11,7 @@
 # WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
 # See the License for the specific language governing permissions and
 # limitations under the License.
+# Modified by Hygon Information Technology Co., Ltd., 2026.
 
 from typing import Optional, Union
 

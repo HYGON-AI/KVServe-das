@@ -1,4 +1,5 @@
 #!/bin/bash
+# Modified by Hygon Information Technology Co., Ltd., 2026.
 set -euo pipefail
 here=$(cd -- "$(dirname -- "${BASH_SOURCE[0]}")" && pwd)
 name=sglang-0.5.18-dtk26041-sf_b075-461f8146292d.tar.gz

@@ -1,3 +1,5 @@
+# Modified by Hygon Information Technology Co., Ltd., 2026.
+
 """Portable operator selection and GPU paged INT8 integration checks."""
 import pytest
 

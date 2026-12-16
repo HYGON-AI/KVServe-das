@@ -1,4 +1,5 @@
 #!/usr/bin/env bash
+# Modified by Hygon Information Technology Co., Ltd., 2026.
 set -euo pipefail
 : "${ARM:?raw, int4, int8 or mixhq4}"
 : "${RUN_TAG:?unique tag}"

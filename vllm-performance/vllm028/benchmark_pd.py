@@ -1,3 +1,5 @@
+# Modified by Hygon Information Technology Co., Ltd., 2026.
+
 """Paired vLLM P/D measurements with real Mooncake send/restore evidence."""
 import argparse
 from concurrent.futures import ThreadPoolExecutor

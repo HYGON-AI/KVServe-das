@@ -1,3 +1,5 @@
+# Modified by Hygon Information Technology Co., Ltd., 2026.
+
 """Triton implementation of ``torch_npu.npu_dequant_swiglu_quant`` (精简版).
 
 与 cann-bench ``golden.py`` 对齐：去掉 group_index / swiglu_mode / bias /

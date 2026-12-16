@@ -1,4 +1,5 @@
 #!/bin/bash
+# Modified by Hygon Information Technology Co., Ltd., 2026.
 set -euo pipefail
 root=$(cd -- "$(dirname -- "${BASH_SOURCE[0]}")/../.." && pwd)
 # --tp 8 selects the matched 32K/C40/four-HCA preset through run.py.

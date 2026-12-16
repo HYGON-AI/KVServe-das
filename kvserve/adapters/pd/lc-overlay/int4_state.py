@@ -1,3 +1,5 @@
+# Modified by Hygon Information Technology Co., Ltd., 2026.
+
 """Experimental Qwen GDN temporal-state codec for matched Mooncake P/D workers."""
 import logging
 import math

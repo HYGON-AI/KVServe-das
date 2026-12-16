@@ -1,3 +1,5 @@
+# Modified by Hygon Information Technology Co., Ltd., 2026.
+
 """Triton implementation of grouped matmul (aligned with cann-bench golden).
 
 Semantics match ``cann-bench/tasks/level3/grouped_matmul/golden.py``::

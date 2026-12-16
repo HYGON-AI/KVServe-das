@@ -1,4 +1,5 @@
 #!/usr/bin/env bash
+# Modified by Hygon Information Technology Co., Ltd., 2026.
 # Single-budget BF16 HBM prefix-cache baseline using vLLM's own eviction.
 set -euo pipefail
 [[ "$(hostname -s)" == f14r2n18 && "${SLURM_JOB_ID:-}" == 983290 ]]

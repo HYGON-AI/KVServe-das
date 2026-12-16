@@ -1,3 +1,5 @@
+# Modified by Hygon Information Technology Co., Ltd., 2026.
+
 """Compare FP8 frames and FP8 writeback on captured Qwen3.8 pages.
 
 Run inside the release image with a materialized P/D plan at /capture.

@@ -27,3 +27,21 @@ KVServe 接入 SGLang 的 **KV 传输和缓存管理路径**，通过 Mooncake C
 - [性能评测与复现](docs/BENCHMARKS.md) · [镜像准备](images/README.md)
 - [优化经验](OPTIMIZATION_GUIDE.md) · [GLM 5.3 Flash 适配指南](GLM_5_3_FLASH_PORTING.md)
 - [模型质量评测](quality-evaluation/README.md) · [vLLM 性能评测](vllm-performance/README.md)
+
+## 上游项目与许可证（Upstream Attribution）
+
+KVServe DAS 基于 [KVServe](https://github.com/hpdss-group/KVServe) 开发，面向海光 HCU 适配 KV Cache 编解码、跨节点传输和分层缓存，并提供 SGLang 集成与 vLLM 评测工具。上游基线固定如下：
+
+- **上游项目**：KVServe
+- **上游仓库**：https://github.com/hpdss-group/KVServe.git
+- **上游分支**：`v1`
+- **上游 Commit**：[`388a7c5234de6e7a34ab10b0aa8abde718ee952f`](https://github.com/hpdss-group/KVServe/commit/388a7c5234de6e7a34ab10b0aa8abde718ee952f)
+- **上游许可证**：[Apache-2.0](./LICENSE)
+
+**Modified by Hygon Information Technology Co., Ltd.**
+
+海光信息技术股份有限公司（Hygon Information Technology Co., Ltd.）对本项目的原创贡献和适配修改采用 Apache-2.0 许可证。上游及第三方代码保留各自的版权声明和许可条款，详见 [LICENSE](./LICENSE) 和 [NOTICE](./NOTICE)。
+
+## 第三方声明（Third-Party Notices）
+
+随仓库分发的 SGLang、FlashAttention 和 LC 等组件的来源、版本、使用路径及许可证见 [第三方声明](./THIRD_PARTY_NOTICES.md)。

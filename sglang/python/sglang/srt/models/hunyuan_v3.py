@@ -1,6 +1,6 @@
 # coding=utf-8
-# Copyright (c) 2026 KVServe platform contributors
-# Modified by KVServe platform contributors, 2026.
+# Copyright (c) 2026 Hygon Information Technology Co., Ltd.
+# Modified by Hygon Information Technology Co., Ltd., 2026.
 
 # Copyright 2026 The HunYuan team.
 # Licensed under the Apache License, Version 2.0 (the "License");

@@ -1,3 +1,5 @@
+# Modified by Hygon Information Technology Co., Ltd., 2026.
+
 """Triton implementation of ``torch_npu.npu_moe_finalize_routing``.
 
 Semantics match cann-bench ``moe_finalize_routing/golden.py``::

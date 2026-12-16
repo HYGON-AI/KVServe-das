@@ -1,3 +1,5 @@
+# Modified by Hygon Information Technology Co., Ltd., 2026.
+
 """
 Grouped-head split-KV attention for speculative *verify* (topk==1).
 Following the pattern of ``python/sglang/kernels/ops/attention/verify_splitkv.py``.

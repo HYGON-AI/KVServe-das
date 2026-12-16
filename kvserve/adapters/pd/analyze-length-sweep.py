@@ -1,3 +1,5 @@
+# Modified by Hygon Information Technology Co., Ltd., 2026.
+
 """Pair actual raw and compressed sender logs with exact prompt lengths."""
 import hashlib
 import json

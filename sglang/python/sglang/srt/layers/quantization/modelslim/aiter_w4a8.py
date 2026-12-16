@@ -1,3 +1,5 @@
+# Modified by Hygon Information Technology Co., Ltd., 2026.
+
 """ModelSlim W4A8 MoE → aiter fused MoE (Plan A on HCU).
 
 AscendV1 checkpoint packs int4 along **N**; aiter MOE_C expects int4 along **K**

@@ -1,5 +1,5 @@
 # SPDX-License-Identifier: Apache-2.0
-# SPDX-FileCopyrightText: Copyright (c) 2026 KVServe platform contributors
+# SPDX-FileCopyrightText: Copyright (c) 2026 Hygon Information Technology Co., Ltd.
 """Restore TransferTopology KV-layout helpers required by HCU Mooncake.
 
 vLLM 0.28 dropped ``get_transfer_cache_regions`` /

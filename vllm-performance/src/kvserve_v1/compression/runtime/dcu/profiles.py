@@ -1,3 +1,5 @@
+# Modified by Hygon Information Technology Co., Ltd., 2026.
+
 """Startup-fixed KVServe compression profiles, independent of Mooncake I/O.
 
 This is a small extensibility example, not an online controller. Each profile

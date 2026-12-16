@@ -1,3 +1,5 @@
+# Modified by Hygon Information Technology Co., Ltd., 2026.
+
 """Composable DCU paged KV compression: [Hadamard] → MixHQ → P1 BitPack4.
 
 Uses the original P0 HIP Hadamard and MixHQ kernels and the independently
