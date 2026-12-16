@@ -18,10 +18,37 @@ def module(name,file):
 case=module('delivery_case',COMMON/'case.py')
 run=module('delivery_run',ROOT/'benchmarks/compare.py')
 verify=module('delivery_verify',ROOT/'benchmarks/verify_package.py')
+from native_artifacts import approved_external_files, check_native
 with patch.dict(os.environ,{'KVSERVE_COMPARE_OUTPUT':'/tmp/audit','KVSERVE_COMPARE_CASE_TAG':'audit'}):
     raw=module('raw_store_case',COMMON/'retained/raw_store_case.py')
 
 class DeliveryChecks(unittest.TestCase):
+    def test_native_scan_checks_embedded_urls_and_preserves_public_links(self):
+        header = b'\x7fELF\x02\x01' + bytes(10) + b'\x03\x00\x3e\x00' + bytes(44)
+        check_native('sample.so', header + b'https://example.org/toolchain\0')
+        data = header + b'https://example.org/toolchain\0' + header + b'https://127.0.0.1/project.git\0'
+        with self.assertRaisesRegex(ValueError, '1 restricted URL'):
+            check_native('sample.so', data)
+
+    def test_external_pins_reject_withdrawn_and_mismatched_artifacts(self):
+        with tempfile.TemporaryDirectory() as d:
+            root = Path(d)
+            name = 'example.so'
+            data = b'\x7fELF\x02\x01' + bytes(10) + b'\x03\x00\x3e\x00' + bytes(44)
+            (root/name).write_bytes(data)
+            lock = root/'lock.json'
+            specs = {name: {'reference_sha256': '0'*64}}
+            for pin, error in (('0'*64, 'withdrawn'), ('1'*64, 'mismatch')):
+                lock.write_text(json.dumps({'format': 1, 'arch': 'gfx936', 'version': 'test',
+                                            'sha256': {name: pin}}))
+                with self.assertRaisesRegex(ValueError, error):
+                    approved_external_files(root, lock, specs)
+            lock.write_text(json.dumps({'format': 1, 'arch': 'gfx936', 'version': 'test',
+                                        'sha256': {name: hashlib.sha256(data).hexdigest()}}))
+            files, receipt = approved_external_files(root, lock, specs)
+            self.assertEqual(files[name], data)
+            self.assertEqual(receipt['version'], 'test')
+
     def test_existing_pd_work_refuses_graph_or_topology_changes(self):
         with tempfile.TemporaryDirectory() as d:
             w=Path(d)
@@ -94,18 +121,18 @@ class DeliveryChecks(unittest.TestCase):
 
     def test_unlisted_source_and_orphan_bytecode_are_rejected(self):
         with tempfile.TemporaryDirectory() as d:
-            root=Path(d);files={}
+            root=Path(d).resolve();files={}
             for folder in ('kvserve/adapters/raw_store','sglang/raw_compat'):
                 p=root/folder/'MANIFEST.json';p.parent.mkdir(parents=True);p.write_text('{"files":{}}')
                 files[p.relative_to(root).as_posix()]=hashlib.sha256(p.read_bytes()).hexdigest()
             (root/'MANIFEST.json').write_text(json.dumps(dict(files=files,image='sha256:461f8146292d3ca327f0b44350cbe2f29650783d2fa4b1d9179b21fc8a190ec5')))
             (root/'.git').mkdir()
             (root/'.git/HEAD').write_text('ref: refs/heads/test')
-            with patch.object(verify,'ROOT',root),patch.object(sys,'argv',['verify_package.py']):
+            with patch.object(verify,'ROOT',root),patch.object(verify,'verify_native'),patch.object(sys,'argv',['verify_package.py']):
                 verify.main()
             for name in ('unexpected.py','sitecustomize.pyc'):
                 p=root/name;p.write_bytes(b'not listed')
-                with patch.object(verify,'ROOT',root),patch.object(sys,'argv',['verify_package.py']):
+                with patch.object(verify,'ROOT',root),patch.object(verify,'verify_native'),patch.object(sys,'argv',['verify_package.py']):
                     with self.assertRaisesRegex(AssertionError,'Unlisted'):verify.main()
                 p.unlink()
 

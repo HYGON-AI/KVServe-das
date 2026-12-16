@@ -38,7 +38,7 @@ def verify_device():
     require(check(['docker','image','inspect',IMAGE,'--format','{{.Id}}']).decode().strip()==IMAGE,'image mismatch')
 def materialize(c,role):
     manifest=json.loads((ROOT/'MANIFEST.json').read_bytes())
-    require('native_build' not in manifest, 'Build the runtime first: python3 benchmarks/prepare_native.py /new/runtime; run from /new/runtime')
+    require('native_build' not in manifest, 'Prepare a full runtime with the approved external libraries. See docs/NATIVE_BUILD.md.')
     folder=Path(resolve('@local@',c,role))
     folder.mkdir(mode=0o700,exist_ok=False)
     (folder/'owner').write_text(c['nonce'])
@@ -187,7 +187,7 @@ def main():
     ap.add_argument('--execute',action='store_true')
     a=ap.parse_args()
     if a.execute and 'native_build' in json.loads((ROOT/'MANIFEST.json').read_bytes()):
-        ap.error('Run python3 benchmarks/prepare_native.py /new/runtime first, then launch from /new/runtime')
+        ap.error('Prepare a full runtime with the approved external libraries. See docs/NATIVE_BUILD.md.')
     if a.execute and (os.name=='nt' or not a.job_id.isdigit() or sys.flags.optimize):
         ap.error('Use Linux with --job-id and Python checks enabled')
     if a.node==a.decode_node or any(not re.fullmatch(r'[A-Za-z0-9][\w.-]{0,48}',s) for s in (a.node,a.decode_node,a.tag)):

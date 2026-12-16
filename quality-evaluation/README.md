@@ -1,15 +1,16 @@
 # KVServe Quality Evaluation
 
-From a clean checkout, run `python3 -B benchmarks/prepare_native.py --quality-only /work/kvserve-quality` in the build image at the repository root. Use the new directory as the evaluation package. A [full runtime build](../docs/NATIVE_BUILD.md) also prepares this directory under `quality-evaluation/`.
+From a clean checkout, run `python3 -B benchmarks/prepare_native.py --legacy-dtk --quality-only /work/kvserve-quality` in the pinned build image at the repository root. Use the new directory as the evaluation package. A [full runtime build](../docs/NATIVE_BUILD.md) also prepares this directory under `quality-evaluation/`.
 
 Evaluate Qwen3.8 Flash Next W4A8 with the same HCU SGLang 0.5.18 image as the delivery package. Each run uses four HCUs on one node (TP4) and compares the fixed compression preset against a BF16 baseline on the same engine. [Delivery image setup](../images/README.md)
 
 ## Run
 
-From the repository root on a SCNet compute node in an active Slurm allocation, pass the dataset name, four idle physical HCU IDs, and a writable absolute output path. The launcher reads the Slurm job information from the environment.
+On a SCNet compute node in an active Slurm allocation, enter the prepared evaluation package and pass the dataset name, four idle physical HCU IDs, and a writable absolute output path. The launcher reads the Slurm job information from the environment.
 
 ```bash
-bash quality-evaluation/run.sh gpqa-diamond 0,1,2,3 "/srv/kvserve/$USER-sglang-quality/gpqa"
+cd /work/kvserve-quality
+bash run.sh gpqa-diamond 0,1,2,3 "/srv/kvserve/$USER-sglang-quality/gpqa"
 ```
 
 Use `aime` or `openmrcr` with a separate output directory for either of the other datasets. The full set runs by default. Use `--limit N` for the first N items, or repeat the same command with the same output path to resume. The launcher prints the container name and output path. Read `report.json` when the run finishes.
@@ -22,7 +23,7 @@ The launcher uses the SCNet defaults below. On another system, set these variabl
 | `EVAL_PROMPTS` | `/srv/kvserve/kvsearch-qwen38-v2/data` contains OpenMRCR conversations under `prompts/`. |
 | `EVAL_MODEL` | `/srv/kvserve/models/Qwen3.8-Flash-Next-w4a8-slimquant-ngram-int8-mtp` contains the model weights and tokenizer. |
 
-On the login node, run `bash quality-evaluation/run.sh openmrcr --check` to verify the package, dataset files, and model fingerprints.
+On the login node, run `bash run.sh openmrcr --check` from the prepared evaluation package to verify the package, dataset files, and model fingerprints.
 
 ## Fixed compression presets
 

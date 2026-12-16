@@ -7,6 +7,8 @@ import json
 import os
 import argparse
 
+from native_artifacts import SHA256, check_release_bytes, is_library
+
 ROOT = Path(__file__).resolve().parents[1]
 if os.name == 'nt' and not str(ROOT).startswith('\\\\?\\'):
     ROOT = Path('\\\\?\\'+str(ROOT))
@@ -21,6 +23,8 @@ def verify_native(manifest):
     recipes = json.loads((ROOT / 'kvserve/operators/pd/fp8_128k/libraries.json').read_bytes())
     assert set(recipes) == {name for name, s in plan['libraries'].items() if s['builder'] == 'fp8'}
     expected = {}
+    external = {}
+    assert not plan['libraries'].keys() & plan['external'].keys()
     for name, spec in plan['libraries'].items():
         if spec['builder'] == 'fp8':
             recipe = recipes[name]
@@ -33,17 +37,30 @@ def verify_native(manifest):
             assert rel not in expected and Path(rel).name == name, rel
             assert not Path(rel).is_absolute() and '..' not in Path(rel).parts, rel
             expected[rel] = spec['reference_sha256']
-    retained = {p for spec in plan['retained'].values() for p in spec['paths']}
-    packaged = {p for p in files if p.endswith('.so')}
-    assert packaged == (retained if source else retained | set(expected))
-    for spec in plan['retained'].values():
+    for name, spec in plan['external'].items():
+        assert SHA256.fullmatch(spec['reference_sha256']) and spec['required_exports'], name
+        assert spec['paths'], name
         for rel in spec['paths']:
-            assert files[rel] == spec['reference_sha256'], rel
+            dest = Path(rel)
+            assert not dest.is_absolute() and '..' not in dest.parts and dest.name == name, rel
+            assert rel not in expected and rel not in external, rel
+            external[rel] = None
+    all_native = expected | external
+    packaged = {p for p in files if is_library(p)}
+    assert packaged == (set() if source else set(all_native)), 'Unexpected or missing native paths'
     if source:
-        assert manifest['native_build'] == key and not expected.keys() & files.keys()
+        assert manifest['native_build'] == key
     else:
-        assert manifest['local_build']['binaries'] == {rel: files[rel] for rel in expected}
-    available = {**expected, **files}
+        receipt = manifest['local_build']
+        assert receipt['binaries'] == {rel: files[rel] for rel in all_native}
+        approved = receipt['external_libraries']
+        assert approved['version'] and SHA256.fullmatch(approved['lock_sha256'])
+        assert approved['sha256'].keys() == plan['external'].keys()
+        for name, spec in plan['external'].items():
+            pin = approved['sha256'][name]
+            assert SHA256.fullmatch(pin) and pin != spec['reference_sha256'], name
+            assert all(files[rel] == pin for rel in spec['paths']), name
+    available = all_native | files
     maps = json.loads((ROOT / 'kvserve/FILE_MAP.json').read_bytes())
     for group in maps.values():
         for rel in group.values():
@@ -63,15 +80,23 @@ def main():
         alias = ROOT / rel
         assert alias.is_symlink() and os.readlink(alias) == target and alias.resolve().is_relative_to(ROOT), rel
     for rel, sha in manifest['files'].items():
-        assert hashlib.sha256((ROOT/rel).read_bytes()).hexdigest() == sha, rel
+        path = ROOT/rel
+        assert path.is_file() and not path.is_symlink() and path.resolve().is_relative_to(ROOT), rel
+        data = path.read_bytes()
+        assert hashlib.sha256(data).hexdigest() == sha, rel
+        check_release_bytes(rel, data)
     verify_native(manifest)
-    allowed = set(manifest['files']) | set(manifest.get('external_artifacts', {})) | {'MANIFEST.json'}
+    allowed = set(manifest['files']) | set(manifest.get('symlinks', {})) | set(manifest.get('external_artifacts', {})) | {'MANIFEST.json'}
     unexpected = []
     for directory, subdirs, files in os.walk(ROOT):
-        subdirs[:] = [name for name in subdirs if name not in ('.git', '__pycache__')]
+        subdirs[:] = [name for name in subdirs if name != '.git']
+        for name in subdirs:
+            path = Path(directory)/name
+            if path.is_symlink() and path.relative_to(ROOT).as_posix() not in allowed:
+                unexpected.append(path.relative_to(ROOT).as_posix())
         for name in files:
             rel = (Path(directory) / name).relative_to(ROOT).as_posix()
-            if rel not in allowed:
+            if rel not in allowed and not (Path(rel).suffix == '.pyc' and '__pycache__' in Path(rel).parts):
                 unexpected.append(rel)
     assert not unexpected, ('Unlisted delivery files', unexpected[:20])
     for name in ('kvserve/adapters/raw_store', 'sglang/raw_compat'):
@@ -88,6 +113,8 @@ def main():
                     digest.update(chunk)
             assert digest.hexdigest() == info['sha256'], rel
     print(json.dumps(dict(passed=True, files=len(manifest['files']),
+                         mode='source' if 'native_build' in manifest else 'runtime',
+                         native_files=sum(is_library(p) for p in manifest['files']),
                          image=manifest['image'], image_archive_verified=args.images,
                          gpu_benchmark_started=False)))
 

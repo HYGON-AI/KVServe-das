@@ -12,7 +12,7 @@ def main():
     manifest=rt.read(ROOT/'MANIFEST.json')
     rt.checked([sys.executable, ROOT/'benchmarks/verify_package.py'])
     if 'native_build' in manifest:
-        raise SystemExit('Build the runtime first: python3 benchmarks/prepare_native.py /new/runtime; run from /new/runtime')
+        raise SystemExit('Prepare a full runtime with the approved external libraries. See docs/NATIVE_BUILD.md.')
     maps=rt.read(ROOT/'kvserve/FILE_MAP.json')
     for group,m in maps.items():
         for dst,src in m.items():

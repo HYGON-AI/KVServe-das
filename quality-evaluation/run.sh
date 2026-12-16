@@ -15,7 +15,7 @@ case "$dataset" in gpqa-diamond|aime|openmrcr) ;; *) usage >&2; exit 2 ;; esac
 
 package=$(cd -- "$(dirname -- "$0")" && pwd -P)
 if [[ ! -f "$package/src/lc.so" ]]; then
-    echo 'Build from the repository root: python3 benchmarks/prepare_native.py --quality-only /new/quality' >&2
+    echo 'In the pinned build image, run from the repository root: python3 -B benchmarks/prepare_native.py --legacy-dtk --quality-only /new/quality' >&2
     exit 1
 fi
 share=${KVSERVE_SHARED_DIR:-/srv/kvserve}

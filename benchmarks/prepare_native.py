@@ -6,12 +6,16 @@
 import argparse
 import hashlib
 import json
+import os
 from pathlib import Path
 import shutil
 import subprocess
 import sys
 import sysconfig
 import tempfile
+
+from native_artifacts import approved_external_files, check_exports, check_native
+from native_device_bitcode import clean_device_bitcode
 
 ROOT = Path(__file__).resolve().parents[1]
 OPS = ROOT / 'kvserve/operators'
@@ -41,7 +45,7 @@ def sha(path):
     return hashlib.sha256(path.read_bytes()).hexdigest()
 
 
-def compile_one(spec, dst):
+def compile_one(spec, dst, env):
     unit = spec['source']
     src = (ROOT if unit.startswith('kvserve/') else OPS) / unit
     argv = ['cc', '-O3', '-fPIC', '-shared', '-pthread']
@@ -58,27 +62,31 @@ def compile_one(spec, dst):
             argv.append('-std=c++17')
     elif spec['builder'] != 'cc':
         raise ValueError('Unknown build rule for ' + unit)
-    subprocess.run([*argv, src, *spec.get('flags', []), '-o', dst], check=True)
+    subprocess.run([*argv, src, *spec.get('flags', []), '-o', dst], check=True, env=env)
 
 
-def build(scratch, libraries):
+def build(scratch, libraries, legacy_dtk):
+    env = os.environ.copy()
+    flags = env.get('HIPCC_COMPILE_FLAGS_APPEND', '')
+    if legacy_dtk:
+        # Keep the pinned image intact. Use a private copy of its device bitcode.
+        device_libs = clean_device_bitcode(scratch)
+        flags += ' --rocm-device-lib-path=' + str(device_libs)
+    env['HIPCC_COMPILE_FLAGS_APPEND'] = (flags + ' -fno-ident').strip()
     # Script groups share compilation work. One artifact may have multiple mounts.
     for kind, (script, *args) in SCRIPTS.items():
         if any(spec['builder'] == kind for spec in libraries.values()):
             tool = sys.executable if script.endswith('.py') else 'bash'
-            subprocess.run([tool, OPS / script, *args, scratch / kind], check=True)
+            subprocess.run([tool, OPS / script, *args, scratch / kind], check=True, env=env)
     for name, spec in libraries.items():
         kind = spec['builder']
         path = scratch / kind / name
         if kind not in SCRIPTS:
             path.parent.mkdir(exist_ok=True)
-            compile_one(spec, path)
+            compile_one(spec, path, env)
         # The FP8 builder checks the entire dynamic export set, including C++.
         if kind != 'fp8':
-            symbols = subprocess.check_output(['nm', '-D', '--defined-only', path], text=True)
-            missing = set(spec['required_exports']) - {s.split()[-1] for s in symbols.splitlines() if s.strip()}
-            if missing:
-                raise ValueError(f'{name}: missing exports {sorted(missing)}')
+            check_exports(path, spec['required_exports'])
         yield path, spec
 
 
@@ -130,23 +138,29 @@ def bind_runtime(dest, manifest, replacements):
         manifest[section][field] = replacements[manifest[section][field]]
 
 
-def prepare(output, quality_only):
+def prepare(output, quality_only, external_libs=None, external_lock=None, legacy_dtk=False):
     if output == ROOT or ROOT in output.parents or output.exists():
         raise ValueError('Choose a new output directory outside the source tree')
     manifest = read(ROOT / 'MANIFEST.json')
     if 'native_build' not in manifest:
         raise ValueError('Run the builder in the source checkout, not in a prepared runtime')
     plan = read(ROOT / manifest['native_build'])
-    libraries = plan['libraries']
-    if quality_only:
-        libraries = {'lc.so': libraries['lc.so']}
-    elif sysconfig.get_config_var('EXT_SUFFIX') != '.cpython-310-x86_64-linux-gnu.so':
-        raise RuntimeError('Use the pinned x86_64 Linux CPython 3.10 image for the Store extension')
-    if not shutil.which('hipcc') or not shutil.which('nm'):
-        raise RuntimeError('Add DTK hipcc and binutils nm to PATH in the build image')
     source_hash = sha(ROOT / 'MANIFEST.json')
     verify = [sys.executable, '-B', ROOT / 'benchmarks/verify_package.py']
     subprocess.run(verify, check=True)
+    libraries = plan['libraries']
+    external = {}
+    external_receipt = None
+    if quality_only:
+        if external_libs is not None or external_lock is not None:
+            raise ValueError('--quality-only does not take external libraries')
+        libraries = {'lc.so': libraries['lc.so']}
+    else:
+        external, external_receipt = approved_external_files(external_libs, external_lock, plan['external'])
+        if sysconfig.get_config_var('EXT_SUFFIX') != '.cpython-310-x86_64-linux-gnu.so':
+            raise RuntimeError('Use the pinned x86_64 Linux CPython 3.10 image for the Store extension')
+    if not shutil.which('hipcc') or not shutil.which('nm'):
+        raise RuntimeError('Add DTK hipcc and binutils nm to PATH in the build image')
     output.parent.mkdir(parents=True, exist_ok=True)
     with tempfile.TemporaryDirectory(dir=output.parent, prefix='.kvserve-') as tmp:
         scratch = Path(tmp)
@@ -154,13 +168,27 @@ def prepare(output, quality_only):
         copy_sources(dest, manifest, quality_only)
         replacements = {}
         built = {}
-        for artifact, spec in build(scratch, libraries):
-            digest = sha(artifact)
+        for name, data in external.items():
+            spec = plan['external'][name]
+            sample = dest / spec['paths'][0]
+            sample.parent.mkdir(parents=True, exist_ok=True)
+            sample.write_bytes(data)
+            check_exports(sample, spec['required_exports'])
+            replacements[spec['reference_sha256']] = external_receipt['sha256'][name]
+            for rel in spec['paths']:
+                target = dest / rel
+                target.parent.mkdir(parents=True, exist_ok=True)
+                target.write_bytes(data)
+                built[rel] = external_receipt['sha256'][name]
+        for artifact, spec in build(scratch, libraries, legacy_dtk):
+            data = artifact.read_bytes()
+            check_native(artifact.name, data)
+            digest = hashlib.sha256(data).hexdigest()
             replacements[spec['reference_sha256']] = digest
             for rel in spec['paths']:
                 target = dest / rel
                 target.parent.mkdir(parents=True, exist_ok=True)
-                shutil.copy2(artifact, target)
+                target.write_bytes(data)
                 built[rel] = digest
         subprocess.run(verify, check=True)
         if source_hash != sha(ROOT / 'MANIFEST.json'):
@@ -174,6 +202,7 @@ def prepare(output, quality_only):
             write(sums.parent / 'NATIVE_BUILD.json', receipt)
             delivery = sums.parent
         else:
+            receipt['external_libraries'] = external_receipt
             manifest['files'].update(built)
             manifest['files'][QUALITY + '/SHA256SUMS'] = sha(sums)
             bind_runtime(dest, manifest, replacements)
@@ -192,5 +221,11 @@ if __name__ == '__main__':
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('output', type=Path, help='New runtime directory outside this checkout')
     parser.add_argument('--quality-only', action='store_true', help='Prepare just the standalone quality-evaluation directory')
+    parser.add_argument('--external-libs', type=Path, help='Directory with the approved external library files')
+    parser.add_argument('--external-lock', type=Path, help='Approved version and SHA-256 pins supplied with the external libraries')
+    parser.add_argument('--legacy-dtk', action='store_true', help='Regenerate device bitcode version metadata for the pinned build image')
     args = parser.parse_args()
-    prepare(args.output.resolve(), args.quality_only)
+    try:
+        prepare(args.output.resolve(), args.quality_only, args.external_libs, args.external_lock, args.legacy_dtk)
+    except (OSError, RuntimeError, ValueError, subprocess.CalledProcessError) as exc:
+        parser.exit(1, f'{exc}\n')
