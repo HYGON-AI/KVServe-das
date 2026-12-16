@@ -23,9 +23,8 @@ def verify_native(manifest):
     recipes = json.loads((ROOT / 'kvserve/operators/pd/fp8_128k/libraries.json').read_bytes())
     assert set(recipes) == {name for name, s in plan['libraries'].items() if s['builder'] == 'fp8'}
     expected = {}
-    external = {}
-    assert not plan['libraries'].keys() & plan['external'].keys()
     for name, spec in plan['libraries'].items():
+        assert SHA256.fullmatch(spec['reference_sha256']) and spec['paths'], name
         if spec['builder'] == 'fp8':
             recipe = recipes[name]
             assert spec['paths'] == [recipe['runtime']] and spec['reference_sha256'] == recipe['elf_sha256'], name
@@ -37,30 +36,14 @@ def verify_native(manifest):
             assert rel not in expected and Path(rel).name == name, rel
             assert not Path(rel).is_absolute() and '..' not in Path(rel).parts, rel
             expected[rel] = spec['reference_sha256']
-    for name, spec in plan['external'].items():
-        assert SHA256.fullmatch(spec['reference_sha256']) and spec['required_exports'], name
-        assert spec['paths'], name
-        for rel in spec['paths']:
-            dest = Path(rel)
-            assert not dest.is_absolute() and '..' not in dest.parts and dest.name == name, rel
-            assert rel not in expected and rel not in external, rel
-            external[rel] = None
-    all_native = expected | external
     packaged = {p for p in files if is_library(p)}
-    assert packaged == (set() if source else set(all_native)), 'Unexpected or missing native paths'
+    assert packaged == (set() if source else set(expected)), 'Unexpected or missing native paths'
     if source:
         assert manifest['native_build'] == key
     else:
         receipt = manifest['local_build']
-        assert receipt['binaries'] == {rel: files[rel] for rel in all_native}
-        approved = receipt['external_libraries']
-        assert approved['version'] and SHA256.fullmatch(approved['lock_sha256'])
-        assert approved['sha256'].keys() == plan['external'].keys()
-        for name, spec in plan['external'].items():
-            pin = approved['sha256'][name]
-            assert SHA256.fullmatch(pin) and pin != spec['reference_sha256'], name
-            assert all(files[rel] == pin for rel in spec['paths']), name
-    available = all_native | files
+        assert receipt['binaries'] == {rel: files[rel] for rel in expected}
+    available = expected | files
     maps = json.loads((ROOT / 'kvserve/FILE_MAP.json').read_bytes())
     for group in maps.values():
         for rel in group.values():

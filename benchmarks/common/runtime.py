@@ -58,7 +58,7 @@ def prepare(a, *, pd_profile='legacy'):
     if os.name=='nt' and not str(work).startswith('\\\\?\\'):work=Path('\\\\?\\'+str(work))
     delivery=read(ROOT/'MANIFEST.json')
     if 'native_build' in delivery:
-        raise RuntimeError('Prepare a full runtime with the approved external libraries. See docs/NATIVE_BUILD.md.')
+        raise RuntimeError('Build the runtime from source first. See docs/NATIVE_BUILD.md.')
     work.mkdir(parents=True,exist_ok=False)
     files=read(ROOT/'kvserve/FILE_MAP.json')['pd' if a.scene=='pd' else 'store']
     manifest=delivery['files']

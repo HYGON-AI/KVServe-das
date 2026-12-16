@@ -20,7 +20,7 @@ KVServe 接入 SGLang 的 **KV 传输和缓存管理路径**，通过 Mooncake C
 
 ## 从源码准备运行目录
 
-Git 源码包提供构建配方和独立质量评测入口。完整的 P/D、SSD L3 和 HBM＋CPU 运行包需要原构建方提供经验证的外部库及摘要文件。[构建与依赖说明](docs/NATIVE_BUILD.md)
+P/D、SSD L3 和 HBM＋CPU 的原生算子随仓库提供源码，可在固定镜像中构建完整运行包。质量评测也可单独构建。[构建与依赖说明](docs/NATIVE_BUILD.md)
 
 ## 实测表现
 
