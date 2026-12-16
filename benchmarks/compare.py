@@ -61,7 +61,7 @@ def parse(argv=None):
                    if store_cli else 'Default: none for P/D TP8, decode otherwise.')
     p.add_argument('--job-id', default=os.environ.get('SLURM_JOB_ID'),
                    help='Slurm allocation id. Defaults to SLURM_JOB_ID.')
-    rt.add_topology_arguments(p, pd=not store_cli, store=store_cli)
+    rt.add_topology_arguments(p, pd=not store_cli, store=scene != 'pd')
     p.add_argument('--cards', help='Store: TP8 cards 0–7, TP4 cards 4–7.'
                    if store_cli else 'Store 4,5,6,7; P/D default 6,7.')
     p.add_argument('--tp', type=int, choices=(4, 8) if store_cli else (2, 4, 8),

@@ -1,0 +1,5 @@
+INDEX_COMPONENT pages=8192 first_triton=958.567 first_hip=1.300 warm_triton=0.1029 warm_hip=0.0611 ms
+INDEX_COMPONENT pages=16384 first_triton=270.818 first_hip=0.079 warm_triton=0.1321 warm_hip=0.0652 ms
+INDEX_COMPONENT pages=4096 first_triton=275.179 first_hip=0.081 warm_triton=0.0888 warm_hip=0.0617 ms
+INDEX_COMPONENT pages=11235 first_triton=277.499 first_hip=0.111 warm_triton=0.1147 warm_hip=0.0617 ms
+PAGE_ROWS_OK 220

@@ -11,7 +11,7 @@
   "encoded_transfer_bytes": 92732016,
   "node_prefill": "node-a.example HCU5",
   "node_decode": "node-b.example HCU5",
-  "log_source": "/work/kvserve/kvserve-dcu-multiprofile-20261117/run/kvserve-mixhq-pd-1118d",
+  "log_source": "/work/kvserve/run/kvserve-mixhq-pd-1118d",
   "exit_code": 0,
   "note": "Separate from Store/SSD/HBM scenarios; verifies P/D chunk destination offsets and native Hadamard/MixHQ/BitPack4 payload frame."
 }

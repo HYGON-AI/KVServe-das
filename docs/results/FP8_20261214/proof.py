@@ -2,7 +2,7 @@
 from pathlib import Path
 from collections import Counter
 from statistics import mean, median
-import gzip, hashlib, json, math, tarfile
+import json, math
 DIR=Path(__file__).resolve().parent
 
 def check(ok, label):
@@ -19,7 +19,7 @@ def union_ns(rows):
 
 def validate(get,key,row,old,raw):
     def doc(name):return json.loads(get(key+'/'+name+'.json'))
-    def events(name):return [json.loads(l) for l in gzip.decompress(get(key+'/'+name+'.jsonl.gz')).splitlines()]
+    def events(name):return [json.loads(l) for l in get(key+'/'+name+'.jsonl').splitlines()]
     client=doc('client')
     qs=client['requests']
     proof=doc('receipt')
@@ -189,7 +189,7 @@ def pd_timing(records, requests, send):
 
 def cpu_write_summary(get, key):
     """Count growth events in the timed window and find observed host-side stalls."""
-    events=[json.loads(x)for x in gzip.decompress(get(key+'/events.jsonl.gz')).splitlines()]
+    events=[json.loads(x)for x in get(key+'/events.jsonl').splitlines()]
     s=json.loads(get(key+'/client.json'))['summary']
     b,end=s['wall_start_ns'],s['wall_end_ns']
     def rows(i,name):

@@ -1,0 +1,360 @@
+{
+  "trials": [
+    {
+      "rank": 0,
+      "enabled": false,
+      "pages": 4,
+      "size": 340046,
+      "format": "selected153-full-pd-v2",
+      "sha256": [
+        "b318cb8d0cac7b22380275e7a7108aa20cef19997098c15a19e280f913309670",
+        "e53fe505557a7abf58cfe07fba83d7ec5176ed29a7e8ba1b0c972cb32f05409f"
+      ]
+    },
+    {
+      "rank": 0,
+      "enabled": false,
+      "pages": 4,
+      "size": 340046,
+      "format": "selected153-full-pd-v2",
+      "sha256": [
+        "b318cb8d0cac7b22380275e7a7108aa20cef19997098c15a19e280f913309670",
+        "e53fe505557a7abf58cfe07fba83d7ec5176ed29a7e8ba1b0c972cb32f05409f"
+      ]
+    },
+    {
+      "rank": 0,
+      "enabled": false,
+      "pages": 16,
+      "size": 1358363,
+      "format": "selected153-full-pd-v2",
+      "sha256": [
+        "6deb76a40de716b7d7f54b18f8eb129dc0335a886dec1eb963790981b2add1d5",
+        "b25f06e2d880a914f87bbd5df8494e4bf5bbb24327c7d21270ab0ede8c7baf2e"
+      ]
+    },
+    {
+      "rank": 0,
+      "enabled": false,
+      "pages": 64,
+      "size": 5434888,
+      "format": "selected153-full-pd-v2",
+      "sha256": [
+        "ab8eb8836e1aaff0b2eb5569e0b181b7e03013e0125fa53cb2a6e2a6d8cdcdfe",
+        "589d1c969f6a72a9019a6016d65ba6fe67e843007fb4072c28cf2a96a3831cc9"
+      ]
+    },
+    {
+      "rank": 0,
+      "enabled": false,
+      "pages": 252,
+      "size": 21399683,
+      "format": "selected153-full-pd-v2",
+      "sha256": [
+        "189626e0eb7acb703d6673eb11328cea4010e6f9b75785eb7b993dedfe47ba7f",
+        "42388b640edc36b85ec11123e49e9c896a2c5c12316feceb3437f755c872bb51"
+      ]
+    },
+    {
+      "rank": 0,
+      "enabled": false,
+      "pages": 254,
+      "size": 21577016,
+      "format": "selected153-full-pd-v2",
+      "sha256": [
+        "63a36eb3cbbf75adeab9c7a172b2571fe61e0166c699e149e9f23cccd0688786",
+        "ac9669439abb32e52dc52cc1771e135dcf5aa7d6d12256c246cb86aaf9381cc9"
+      ]
+    },
+    {
+      "rank": 0,
+      "enabled": false,
+      "pages": 256,
+      "size": 21739552,
+      "format": "selected153-full-pd-v2",
+      "sha256": [
+        "f3d138513c6b05ec224ef0baf9dacc050d2bdb50ad44c7df0454bb01380c1eac",
+        "8b7c35296e805becb02d9b319cf07ea1fbd2dae70f23bf9a71362867b509fd07"
+      ]
+    },
+    {
+      "rank": 0,
+      "enabled": false,
+      "pages": 256,
+      "size": 21739552,
+      "format": "selected153-full-pd-v2",
+      "sha256": [
+        "f3d138513c6b05ec224ef0baf9dacc050d2bdb50ad44c7df0454bb01380c1eac",
+        "8b7c35296e805becb02d9b319cf07ea1fbd2dae70f23bf9a71362867b509fd07"
+      ]
+    },
+    {
+      "rank": 0,
+      "enabled": true,
+      "pages": 4,
+      "size": 242983,
+      "format": "selected153-dense-pd-v49",
+      "sha256": [
+        "b318cb8d0cac7b22380275e7a7108aa20cef19997098c15a19e280f913309670",
+        "e53fe505557a7abf58cfe07fba83d7ec5176ed29a7e8ba1b0c972cb32f05409f"
+      ]
+    },
+    {
+      "rank": 0,
+      "enabled": true,
+      "pages": 4,
+      "size": 242983,
+      "format": "selected153-dense-pd-v49",
+      "sha256": [
+        "b318cb8d0cac7b22380275e7a7108aa20cef19997098c15a19e280f913309670",
+        "e53fe505557a7abf58cfe07fba83d7ec5176ed29a7e8ba1b0c972cb32f05409f"
+      ]
+    },
+    {
+      "rank": 0,
+      "enabled": true,
+      "pages": 16,
+      "size": 1358363,
+      "format": "selected153-full-pd-v2",
+      "sha256": [
+        "6deb76a40de716b7d7f54b18f8eb129dc0335a886dec1eb963790981b2add1d5",
+        "b25f06e2d880a914f87bbd5df8494e4bf5bbb24327c7d21270ab0ede8c7baf2e"
+      ]
+    },
+    {
+      "rank": 0,
+      "enabled": true,
+      "pages": 64,
+      "size": 5434888,
+      "format": "selected153-full-pd-v2",
+      "sha256": [
+        "ab8eb8836e1aaff0b2eb5569e0b181b7e03013e0125fa53cb2a6e2a6d8cdcdfe",
+        "589d1c969f6a72a9019a6016d65ba6fe67e843007fb4072c28cf2a96a3831cc9"
+      ]
+    },
+    {
+      "rank": 0,
+      "enabled": true,
+      "pages": 252,
+      "size": 15334647,
+      "format": "selected153-dense-pd-v49",
+      "sha256": [
+        "189626e0eb7acb703d6673eb11328cea4010e6f9b75785eb7b993dedfe47ba7f",
+        "42388b640edc36b85ec11123e49e9c896a2c5c12316feceb3437f755c872bb51"
+      ]
+    },
+    {
+      "rank": 0,
+      "enabled": true,
+      "pages": 254,
+      "size": 21577016,
+      "format": "selected153-full-pd-v2",
+      "sha256": [
+        "63a36eb3cbbf75adeab9c7a172b2571fe61e0166c699e149e9f23cccd0688786",
+        "ac9669439abb32e52dc52cc1771e135dcf5aa7d6d12256c246cb86aaf9381cc9"
+      ]
+    },
+    {
+      "rank": 0,
+      "enabled": true,
+      "pages": 256,
+      "size": 15578040,
+      "format": "selected153-dense-pd-v49",
+      "sha256": [
+        "f3d138513c6b05ec224ef0baf9dacc050d2bdb50ad44c7df0454bb01380c1eac",
+        "8b7c35296e805becb02d9b319cf07ea1fbd2dae70f23bf9a71362867b509fd07"
+      ]
+    },
+    {
+      "rank": 0,
+      "enabled": true,
+      "pages": 256,
+      "size": 15578040,
+      "format": "selected153-dense-pd-v49",
+      "sha256": [
+        "f3d138513c6b05ec224ef0baf9dacc050d2bdb50ad44c7df0454bb01380c1eac",
+        "8b7c35296e805becb02d9b319cf07ea1fbd2dae70f23bf9a71362867b509fd07"
+      ]
+    },
+    {
+      "rank": 1,
+      "enabled": false,
+      "pages": 4,
+      "size": 366123,
+      "format": "selected153-full-pd-v2",
+      "sha256": [
+        "a81194159017ca9f7e8696ad58a0f99e982c1e90b7a2f9ed5b0d5e838d0e24fc",
+        "e53fe505557a7abf58cfe07fba83d7ec5176ed29a7e8ba1b0c972cb32f05409f"
+      ]
+    },
+    {
+      "rank": 1,
+      "enabled": false,
+      "pages": 4,
+      "size": 366123,
+      "format": "selected153-full-pd-v2",
+      "sha256": [
+        "a81194159017ca9f7e8696ad58a0f99e982c1e90b7a2f9ed5b0d5e838d0e24fc",
+        "e53fe505557a7abf58cfe07fba83d7ec5176ed29a7e8ba1b0c972cb32f05409f"
+      ]
+    },
+    {
+      "rank": 1,
+      "enabled": false,
+      "pages": 16,
+      "size": 1463518,
+      "format": "selected153-full-pd-v2",
+      "sha256": [
+        "6f16b09a6c2d3136d3f3865aff9f2b8fea33eba91a7b5daab8abf9f2af5c7147",
+        "b25f06e2d880a914f87bbd5df8494e4bf5bbb24327c7d21270ab0ede8c7baf2e"
+      ]
+    },
+    {
+      "rank": 1,
+      "enabled": false,
+      "pages": 64,
+      "size": 5845866,
+      "format": "selected153-full-pd-v2",
+      "sha256": [
+        "89d69c4cdba609fb850ffa535f154592286368e0bca3acb554704737542f99ba",
+        "589d1c969f6a72a9019a6016d65ba6fe67e843007fb4072c28cf2a96a3831cc9"
+      ]
+    },
+    {
+      "rank": 1,
+      "enabled": false,
+      "pages": 252,
+      "size": 23018398,
+      "format": "selected153-full-pd-v2",
+      "sha256": [
+        "665a03a09a0c650d9ee9c8310d3301d5f57831a45102e8e834c550f1eab7e085",
+        "42388b640edc36b85ec11123e49e9c896a2c5c12316feceb3437f755c872bb51"
+      ]
+    },
+    {
+      "rank": 1,
+      "enabled": false,
+      "pages": 254,
+      "size": 23208804,
+      "format": "selected153-full-pd-v2",
+      "sha256": [
+        "616e6778a44a835b1c9d358ead36f80df4d84fd37a45bf8755cdf8bce7fa1b9f",
+        "ac9669439abb32e52dc52cc1771e135dcf5aa7d6d12256c246cb86aaf9381cc9"
+      ]
+    },
+    {
+      "rank": 1,
+      "enabled": false,
+      "pages": 256,
+      "size": 23383464,
+      "format": "selected153-full-pd-v2",
+      "sha256": [
+        "0d64861bfe3dd319d72168f8b38823849d1648a835ae272ca5641435b89daa89",
+        "8b7c35296e805becb02d9b319cf07ea1fbd2dae70f23bf9a71362867b509fd07"
+      ]
+    },
+    {
+      "rank": 1,
+      "enabled": false,
+      "pages": 256,
+      "size": 23383464,
+      "format": "selected153-full-pd-v2",
+      "sha256": [
+        "0d64861bfe3dd319d72168f8b38823849d1648a835ae272ca5641435b89daa89",
+        "8b7c35296e805becb02d9b319cf07ea1fbd2dae70f23bf9a71362867b509fd07"
+      ]
+    },
+    {
+      "rank": 1,
+      "enabled": true,
+      "pages": 4,
+      "size": 254926,
+      "format": "selected153-dense-pd-v49",
+      "sha256": [
+        "a81194159017ca9f7e8696ad58a0f99e982c1e90b7a2f9ed5b0d5e838d0e24fc",
+        "e53fe505557a7abf58cfe07fba83d7ec5176ed29a7e8ba1b0c972cb32f05409f"
+      ]
+    },
+    {
+      "rank": 1,
+      "enabled": true,
+      "pages": 4,
+      "size": 254926,
+      "format": "selected153-dense-pd-v49",
+      "sha256": [
+        "a81194159017ca9f7e8696ad58a0f99e982c1e90b7a2f9ed5b0d5e838d0e24fc",
+        "e53fe505557a7abf58cfe07fba83d7ec5176ed29a7e8ba1b0c972cb32f05409f"
+      ]
+    },
+    {
+      "rank": 1,
+      "enabled": true,
+      "pages": 16,
+      "size": 1463518,
+      "format": "selected153-full-pd-v2",
+      "sha256": [
+        "6f16b09a6c2d3136d3f3865aff9f2b8fea33eba91a7b5daab8abf9f2af5c7147",
+        "b25f06e2d880a914f87bbd5df8494e4bf5bbb24327c7d21270ab0ede8c7baf2e"
+      ]
+    },
+    {
+      "rank": 1,
+      "enabled": true,
+      "pages": 64,
+      "size": 5845866,
+      "format": "selected153-full-pd-v2",
+      "sha256": [
+        "89d69c4cdba609fb850ffa535f154592286368e0bca3acb554704737542f99ba",
+        "589d1c969f6a72a9019a6016d65ba6fe67e843007fb4072c28cf2a96a3831cc9"
+      ]
+    },
+    {
+      "rank": 1,
+      "enabled": true,
+      "pages": 252,
+      "size": 16069034,
+      "format": "selected153-dense-pd-v49",
+      "sha256": [
+        "665a03a09a0c650d9ee9c8310d3301d5f57831a45102e8e834c550f1eab7e085",
+        "42388b640edc36b85ec11123e49e9c896a2c5c12316feceb3437f755c872bb51"
+      ]
+    },
+    {
+      "rank": 1,
+      "enabled": true,
+      "pages": 254,
+      "size": 23208804,
+      "format": "selected153-full-pd-v2",
+      "sha256": [
+        "616e6778a44a835b1c9d358ead36f80df4d84fd37a45bf8755cdf8bce7fa1b9f",
+        "ac9669439abb32e52dc52cc1771e135dcf5aa7d6d12256c246cb86aaf9381cc9"
+      ]
+    },
+    {
+      "rank": 1,
+      "enabled": true,
+      "pages": 256,
+      "size": 16325456,
+      "format": "selected153-dense-pd-v49",
+      "sha256": [
+        "0d64861bfe3dd319d72168f8b38823849d1648a835ae272ca5641435b89daa89",
+        "8b7c35296e805becb02d9b319cf07ea1fbd2dae70f23bf9a71362867b509fd07"
+      ]
+    },
+    {
+      "rank": 1,
+      "enabled": true,
+      "pages": 256,
+      "size": 16325456,
+      "format": "selected153-dense-pd-v49",
+      "sha256": [
+        "0d64861bfe3dd319d72168f8b38823849d1648a835ae272ca5641435b89daa89",
+        "8b7c35296e805becb02d9b319cf07ea1fbd2dae70f23bf9a71362867b509fd07"
+      ]
+    }
+  ],
+  "sources": [
+    "SOURCE_SAMPLE 0 bba17907b01c2b176e18eee3defb7f664003e0faf60255e3b59e3712cdfe14bd",
+    "SOURCE_SAMPLE 1 7cf1e660a92f238e0aeeb571f57b212f3b65ccfdb84a591cf4033cd8e125a925"
+  ]
+}

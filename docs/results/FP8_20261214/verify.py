@@ -1,5 +1,5 @@
 """Recompute the published per-request, byte and timing comparisons offline."""
-import argparse, gzip, hashlib, json, re, tarfile
+import argparse, hashlib, json, re, tarfile
 from collections import Counter
 from pathlib import Path
 from proof import validate, check, near, union_ns, pd_timing, cpu_write_summary, hbm_timings
@@ -86,7 +86,7 @@ def store_replay(get, key, reference, old, current, diff, archive, timings=None)
     latest=json.loads(get(key+'/client.json'))['summary']
     cpu=scene=='hbm_cpu_offload'
     tag='cpu_cache_read' if cpu else 'native_l3_read'
-    new=[json.loads(x) for x in gzip.decompress(get(key+'/events.jsonl.gz')).splitlines()]
+    new=[json.loads(x) for x in get(key+'/events.jsonl').splitlines()]
     with tarfile.open(archive,'r:gz') as src:
         for arm,base,field in [('lc',old,'archived_kvserve_bytes'),('raw',reference,'archived_raw_bytes')]:
             run=f'c29a-{scene}-c{n}-{arm}'
@@ -206,86 +206,86 @@ def main():
         check(digest((ref/rel).read_bytes())==val,'archive changed '+rel)
     check(len(result['results'])==5 and result['accuracy_verified'] is False and result['new_raw_runs']==0,'scope')
     total=0
-    with tarfile.open(DIR/'evidence.tar.gz','r:gz') as tf:
-        check(all(m.isfile()for m in tf.getmembers()) and len(tf.getnames())==len(set(tf.getnames())),'file archive')
-        get=lambda name:tf.extractfile(name).read()
-        check(set(tf.getnames())==set(result['evidence_sha256']),'evidence set')
-        for k,h in result['evidence_sha256'].items():check(digest(get(k))==h,k)
-        component_proof(get)
-        for scene,ns in [('pd',[20]),('ssd_l3',[8,16]),('hbm_cpu_offload',[8,16])]:
-            for n in ns:
-                key='pd' if scene=='pd' else scene+'/c'+str(n)
-                row=one(result['results'],scene,n,'kvserve')
-                old=one(baseline,scene,n,'kvserve')
-                raw=one(baseline,scene,n,'raw')
-                cfg=runtime_files(get,key,scene,md,live,ref)
-                count=validate(get,key,row,old,raw)
-                total+=count
-                dif=result['changes'][key]
-                near(row['output_token_s']/old['output_token_s']-1,dif['output_gain'],'throughput')
-                near(1-row['ttft_mean_s']/old['ttft_mean_s'],dif['ttft_reduction'],'ttft')
-                a,b=old['read_or_send_api_s'],row['read_or_send_api_s']
-                near(a-b,dif['api_saved_s'],'API')
-                if a>0 and b>0:near(a/b,dif['api_speedup'],'speedup')
-                else:check(dif['api_speedup'] is None,'zero API')
-                if scene=='pd':
-                    x=raw_replay(json.loads(get(key+'/client.json'))['requests'],raw,old,dif,archive)
-                    check(json.loads(get('pd/receipt.json'))['kind_bytes']==dif['current_by_type'],'current KVServe classes')
-                    marks=json.loads(get('pd/decode_times.json'))
-                    traffic=[json.loads(q)for q in gzip.decompress(get('pd/send.jsonl.gz')).splitlines()]
-                    ticks=pd_timing(marks,json.loads(get('pd/client.json'))['requests'],traffic)
-                    check(len(ticks)==len(dif['wave_timing'])==4,'all waves')
-                    check(dif['current_bytes']==row['transmitted_payload_bytes'] and dif['archived_raw_bytes']==x,'P/D bytes')
-                    for a1,b1 in zip(ticks,dif['wave_timing']):
-                        for k,v in a1.items():near(v,b1[k],'P/D clock '+k)
-                    near(x/row['transmitted_payload_bytes'],dif['compression_vs_archived_raw'],'P/D ratio')
-                else:
-                    store_replay(get,key,raw,old,row,dif,archive,result['hbm16_client'])
-                print(key,count,'requests, TTFT %.6f s, output %.6f token/s' %(row['ttft_mean_s'],row['output_token_s']))
-        records=[json.loads(l)for l in gzip.decompress(get('hbm_cpu_offload/c16/events.jsonl.gz')).splitlines()]
-        starts=[[v for v in records if v['event']=='model_host_forward' and v['mode'].endswith('EXTEND') and v['rank']==i]for i in range(4)]
-        check(all([r['batch_size']for r in x]==[12,4]*4 for x in starts),'16-session forward groups')
-        check(len(result['hbm16_start_gaps'])==4,'HBM16 timing coverage')
-        for ix,z in enumerate(result['hbm16_start_gaps']):
-            times=[q[ix*2]for q in starts]
-            check(z['wave']==ix+1 and z['last_rank']==max(times,key=lambda q:q['start_ns'])['rank'],'last rank')
-            for field in ('start','end'):
-                marks=[t[field+'_ns']for t in times]
-                near((max(marks)-min(marks))/1e6,z[field+'_gap_ms'],'HBM16 forward timestamps')
-        diag=result['hbm16_diagnostics']
-        check(set(diag)==set(['diagnostic/pm01', 'diagnostic/pm02', 'diagnostic/storej', 'diagnostic/storek', 'diagnostic/storel', 'hbm_cpu_offload/c16']),'screening records')
-        for key,entry in diag.items():
-            check(entry['stats']==cpu_write_summary(get,key),'CPU write counters')
-            if key.startswith('diagnostic/'):
-                before=one(baseline,'hbm_cpu_offload',16,'kvserve')
-                ref=one(baseline,'hbm_cpu_offload',16,'raw')
-                check(validate(get,key,entry['record'],before,ref)==64,'independent screening')
+    evidence=DIR/'evidence'
+    get=lambda name:(evidence/name).read_bytes()
+    files={p.relative_to(evidence).as_posix() for p in evidence.rglob('*') if p.is_file()}
+    check(files==set(result['evidence_sha256']),'evidence set')
+    for k,h in result['evidence_sha256'].items():check(digest(get(k))==h,k)
+    component_proof(get)
+    for scene,ns in [('pd',[20]),('ssd_l3',[8,16]),('hbm_cpu_offload',[8,16])]:
+        for n in ns:
+            key='pd' if scene=='pd' else scene+'/c'+str(n)
+            row=one(result['results'],scene,n,'kvserve')
+            old=one(baseline,scene,n,'kvserve')
+            raw=one(baseline,scene,n,'raw')
+            cfg=runtime_files(get,key,scene,md,live,ref)
+            count=validate(get,key,row,old,raw)
+            total+=count
+            dif=result['changes'][key]
+            near(row['output_token_s']/old['output_token_s']-1,dif['output_gain'],'throughput')
+            near(1-row['ttft_mean_s']/old['ttft_mean_s'],dif['ttft_reduction'],'ttft')
+            a,b=old['read_or_send_api_s'],row['read_or_send_api_s']
+            near(a-b,dif['api_saved_s'],'API')
+            if a>0 and b>0:near(a/b,dif['api_speedup'],'speedup')
+            else:check(dif['api_speedup'] is None,'zero API')
+            if scene=='pd':
+                x=raw_replay(json.loads(get(key+'/client.json'))['requests'],raw,old,dif,archive)
+                check(json.loads(get('pd/receipt.json'))['kind_bytes']==dif['current_by_type'],'current KVServe classes')
+                marks=json.loads(get('pd/decode_times.json'))
+                traffic=[json.loads(q)for q in get('pd/send.jsonl').splitlines()]
+                ticks=pd_timing(marks,json.loads(get('pd/client.json'))['requests'],traffic)
+                check(len(ticks)==len(dif['wave_timing'])==4,'all waves')
+                check(dif['current_bytes']==row['transmitted_payload_bytes'] and dif['archived_raw_bytes']==x,'P/D bytes')
+                for a1,b1 in zip(ticks,dif['wave_timing']):
+                    for k,v in a1.items():near(v,b1[k],'P/D clock '+k)
+                near(x/row['transmitted_payload_bytes'],dif['compression_vs_archived_raw'],'P/D ratio')
             else:
-                check(entry['record']==one(result['results'],'hbm_cpu_offload',16,'kvserve'),'reported CPU case')
-        page_rows=[json.loads(x)for x in gzip.decompress(get('components/hbm16/timed_page_returns.jsonl.gz')).splitlines()]
-        nested=json.loads(get('components/hbm16/pm02-nested-events.json'))
-        check(len(nested)==16 and [x['minflt']for a in nested if a['rank']==2 and a['wave']==3 for x in a['calls'] if x['name']=='_drain_device_frees' and x['duration_ms']==13.435]==[1231],'rank 2 trace')
-        wall16=json.loads(get('hbm_cpu_offload/c16/client.json'))['summary']
-        for i,lst in enumerate(starts):
-            bound=[r for r in page_rows if r['rank']==i and r['event']=='kv16_page_handler']
-            hits=[r for r in page_rows if r['rank']==i and r['event']=='kv16_page_return']
-            check(len(bound)==1 and bound[0]['policy']=='bounded_full_page_mask','page binding')
-            check(all(wall16['wall_start_ns']<=r['start_ns']<=r['end_ns']<=wall16['wall_end_ns'] for r in hits),'page time scope')
-            third=[r for r in hits if lst[3]['end_ns']<=r['start_ns']<lst[4]['start_ns']]
-            check(sum(r['handled']for r in third)==4 and sum(r['handled']for r in hits)==20 and not any(r['fallback'] for r in hits),'observed page releases')
-            if i==2:
-                check(round(sum(r['end_ns']-r['start_ns'] for r in third)/1e6,4)==1.4734 and sum(r['minflt']for r in third)==0,'rank 2 page timing')
-            check(all(r['capacity']>0 and r['handled']+r['fallback']>0 for r in hits),'page event')
-        old_c16=diag['diagnostic/storel']['record']
-        target_c16=diag['hbm_cpu_offload/c16']['record']
-        initial_c16=one(baseline,'hbm_cpu_offload',16,'kvserve')
-        check(target_c16['ttft_p50_s']<=initial_c16['ttft_p50_s'],'P50 versus original')
-        check(target_c16['ttft_mean_s']<=old_c16['ttft_mean_s'],'mean versus previous')
-        check(target_c16['output_token_s']>=old_c16['output_token_s'],'throughput versus previous')
-        prior16=[json.loads(q)for q in gzip.decompress(get('diagnostic/storel/events.jsonl.gz')).splitlines()]
-        spans=[[v['start_ns']for v in prior16 if v['event']=='model_host_forward' and v['mode'].endswith('EXTEND') and v['rank']==i and v['batch_size']==12] for i in range(4)]
-        wave3=[u[2] for u in spans]
-        check(max(wave3)-min(wave3)==709341657 and wave3.index(max(wave3))==2,'preserved third wave')
+                store_replay(get,key,raw,old,row,dif,archive,result['hbm16_client'])
+            print(key,count,'requests, TTFT %.6f s, output %.6f token/s' %(row['ttft_mean_s'],row['output_token_s']))
+    records=[json.loads(l)for l in get('hbm_cpu_offload/c16/events.jsonl').splitlines()]
+    starts=[[v for v in records if v['event']=='model_host_forward' and v['mode'].endswith('EXTEND') and v['rank']==i]for i in range(4)]
+    check(all([r['batch_size']for r in x]==[12,4]*4 for x in starts),'16-session forward groups')
+    check(len(result['hbm16_start_gaps'])==4,'HBM16 timing coverage')
+    for ix,z in enumerate(result['hbm16_start_gaps']):
+        times=[q[ix*2]for q in starts]
+        check(z['wave']==ix+1 and z['last_rank']==max(times,key=lambda q:q['start_ns'])['rank'],'last rank')
+        for field in ('start','end'):
+            marks=[t[field+'_ns']for t in times]
+            near((max(marks)-min(marks))/1e6,z[field+'_gap_ms'],'HBM16 forward timestamps')
+    diag=result['hbm16_diagnostics']
+    check(set(diag)==set(['diagnostic/pm01', 'diagnostic/pm02', 'diagnostic/storej', 'diagnostic/storek', 'diagnostic/storel', 'hbm_cpu_offload/c16']),'screening records')
+    for key,entry in diag.items():
+        check(entry['stats']==cpu_write_summary(get,key),'CPU write counters')
+        if key.startswith('diagnostic/'):
+            before=one(baseline,'hbm_cpu_offload',16,'kvserve')
+            ref=one(baseline,'hbm_cpu_offload',16,'raw')
+            check(validate(get,key,entry['record'],before,ref)==64,'independent screening')
+        else:
+            check(entry['record']==one(result['results'],'hbm_cpu_offload',16,'kvserve'),'reported CPU case')
+    page_rows=[json.loads(x)for x in get('components/hbm16/timed_page_returns.jsonl').splitlines()]
+    nested=json.loads(get('components/hbm16/pm02-nested-events.json'))
+    check(len(nested)==16 and [x['minflt']for a in nested if a['rank']==2 and a['wave']==3 for x in a['calls'] if x['name']=='_drain_device_frees' and x['duration_ms']==13.435]==[1231],'rank 2 trace')
+    wall16=json.loads(get('hbm_cpu_offload/c16/client.json'))['summary']
+    for i,lst in enumerate(starts):
+        bound=[r for r in page_rows if r['rank']==i and r['event']=='kv16_page_handler']
+        hits=[r for r in page_rows if r['rank']==i and r['event']=='kv16_page_return']
+        check(len(bound)==1 and bound[0]['policy']=='bounded_full_page_mask','page binding')
+        check(all(wall16['wall_start_ns']<=r['start_ns']<=r['end_ns']<=wall16['wall_end_ns'] for r in hits),'page time scope')
+        third=[r for r in hits if lst[3]['end_ns']<=r['start_ns']<lst[4]['start_ns']]
+        check(sum(r['handled']for r in third)==4 and sum(r['handled']for r in hits)==20 and not any(r['fallback'] for r in hits),'observed page releases')
+        if i==2:
+            check(round(sum(r['end_ns']-r['start_ns'] for r in third)/1e6,4)==1.4734 and sum(r['minflt']for r in third)==0,'rank 2 page timing')
+        check(all(r['capacity']>0 and r['handled']+r['fallback']>0 for r in hits),'page event')
+    old_c16=diag['diagnostic/storel']['record']
+    target_c16=diag['hbm_cpu_offload/c16']['record']
+    initial_c16=one(baseline,'hbm_cpu_offload',16,'kvserve')
+    check(target_c16['ttft_p50_s']<=initial_c16['ttft_p50_s'],'P50 versus original')
+    check(target_c16['ttft_mean_s']<=old_c16['ttft_mean_s'],'mean versus previous')
+    check(target_c16['output_token_s']>=old_c16['output_token_s'],'throughput versus previous')
+    prior16=[json.loads(q)for q in get('diagnostic/storel/events.jsonl').splitlines()]
+    spans=[[v['start_ns']for v in prior16 if v['event']=='model_host_forward' and v['mode'].endswith('EXTEND') and v['rank']==i and v['batch_size']==12] for i in range(4)]
+    wave3=[u[2] for u in spans]
+    check(max(wave3)-min(wave3)==709341657 and wave3.index(max(wave3))==2,'preserved third wave')
     check(total==result['requests']==272,'total requests')
     print('PASS: 272 timed requests. Performance and execution audit only.')
 if __name__=='__main__':main()

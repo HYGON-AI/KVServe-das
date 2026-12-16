@@ -1,0 +1,6 @@
+COMPONENT {"b": 4, "L": 66036, "reference_ms": 3.5780761390924454, "candidate_ms": 0.39907777681946754, "faster": 10, "trials": 10, "speedup": 8.965861661375031, "byte_equal": true}
+COMPONENT {"b": 8, "L": 66036, "reference_ms": 6.772324442863464, "candidate_ms": 0.6760596297681332, "faster": 10, "trials": 10, "speedup": 10.01734779694826, "byte_equal": true}
+COMPONENT {"b": 12, "L": 66036, "reference_ms": 10.070165153592825, "candidate_ms": 0.9591118432581425, "faster": 10, "trials": 10, "speedup": 10.499469091512893, "byte_equal": true}
+COMPONENT {"b": 20, "L": 65536, "reference_ms": 16.38770569115877, "candidate_ms": 1.4977464452385902, "faster": 10, "trials": 10, "speedup": 10.941575420363103, "byte_equal": true}
+COMPONENT {"b": 20, "L": 65536, "reference_ms": 16.324596013873816, "candidate_ms": 1.4770608395338058, "faster": 10, "trials": 10, "speedup": 11.052080982003579, "byte_equal": true}
+FP8_GATHER_OK 69

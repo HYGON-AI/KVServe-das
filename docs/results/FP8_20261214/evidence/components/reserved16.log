@@ -1,0 +1,5 @@
+CPU_FIRST_WRITE_OK 640
+PIN_PREFIX_OK boundaries=11 reserve=3221225472 occupancy=0
+PIN_FIRST_WRITE bounds=ok blocks=13 allocated=3489660928
+CPU_BLOCKS_OK entries=130 bytes=17179869184
+RES1_COMPONENT_OK
