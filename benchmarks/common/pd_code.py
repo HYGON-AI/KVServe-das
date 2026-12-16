@@ -1,3 +1,5 @@
+# Modified by Hygon Information Technology Co., Ltd., 2026.
+
 """Build identical Python mounts for Prefill and Decode from one release."""
 import hashlib
 import json
@@ -13,7 +15,7 @@ ADDED_MODULES = frozenset({
     'sglang/kernels/ops/attention/fla/gdn_kkt_filled.py',
     'sglang/kernels/ops/attention/fla/gdn_kkt_grouped.py',
     'sglang/srt/layers/attention/kvserve_fp8_history.py',
-    'sglang/srt/layers/attention/qsa_decode_dcu.py',
+    'sglang/srt/layers/attention/qsa_decode_hcu.py',
     'sglang/srt/layers/hc_adjacent.py',
     'sglang/srt/layers/hc_folded.py',
     'sglang/srt/layers/hc_packed.py',

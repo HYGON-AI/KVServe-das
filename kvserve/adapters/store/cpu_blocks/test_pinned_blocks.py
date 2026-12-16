@@ -1,3 +1,5 @@
+# Modified by Hygon Information Technology Co., Ltd., 2026.
+
 """Check byte identity, row straddling, bounds, and the live pinned path."""
 import argparse,random,sys,time
 from pathlib import Path
@@ -32,10 +34,10 @@ def trial(cap,width,cuda):
         raise RuntimeError('Range validation failed')
     print('PIN_OK',cap,width,len(b.blocks),'alloc_s',round(alloc,4),flush=True)
 if __name__=='__main__':
-    a=argparse.ArgumentParser();a.add_argument('--dcu',action='store_true');a.add_argument('--full',action='store_true')
+    a=argparse.ArgumentParser();a.add_argument('--hcu',action='store_true');a.add_argument('--full',action='store_true')
     args=a.parse_args()
     torch.set_num_threads(2)
-    if args.dcu:torch.cuda.set_device(0)
+    if args.hcu:torch.cuda.set_device(0)
     for n in (4096,65536,1<<20):
-        trial(4*n+4095,n,args.dcu)
-    if args.full:trial(16<<30,256<<20,args.dcu)
+        trial(4*n+4095,n,args.hcu)
+    if args.full:trial(16<<30,256<<20,args.hcu)

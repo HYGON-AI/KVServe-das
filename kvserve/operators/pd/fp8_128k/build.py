@@ -1,4 +1,5 @@
 #!/usr/bin/env python3
+# Modified by Hygon Information Technology Co., Ltd., 2026.
 """Rebuild the FP8 TP8/DP8 additions in the pinned image, in an empty output directory."""
 import argparse
 import hashlib
@@ -69,15 +70,15 @@ def build(output, names, canonical):
             report[lib] = {'compiler_rc':code}
             print('ERROR',lib,(output/(lib+'.log')).read_text(errors='replace')[-500:],flush=True)
         else:
-            ref = PKG/rec['runtime']
-            if not ref.exists() or sha(ref)!=rec['elf_sha256']:
-                raise ValueError('Wrong reference: '+str(ref))
-            missing = sorted(exported(ref)-exported(dst))
-            report[lib] = dict(compiler_rc=0, sha256=sha(dst), byte_identical=sha(dst)==sha(ref),
-                               missing_exports=missing)
-            print('COMPILED',lib,'byte_identical='+str(sha(dst)==sha(ref)),'missing_exports='+str(len(missing)),flush=True)
+            # The reference shared objects are not distributed in the source tree.
+            names_blob = ('\n'.join(sorted(exported(dst))) + '\n').encode()
+            matches = hashlib.sha256(names_blob).hexdigest() == rec['exports_sha256']
+            digest = sha(dst)
+            report[lib] = dict(compiler_rc=0, sha256=digest, byte_identical=digest == rec['elf_sha256'],
+                               exports_match=matches)
+            print('COMPILED', lib, 'byte_identical=', digest == rec['elf_sha256'], 'exports_match=', matches, flush=True)
         (output/'report.json').write_text(json.dumps(report,indent=2))
-    if any(item.get('compiler_rc') or item.get('missing_exports') for item in report.values()):
+    if any(item.get('compiler_rc') or not item.get('exports_match') for item in report.values()):
         raise SystemExit(1)
 
 

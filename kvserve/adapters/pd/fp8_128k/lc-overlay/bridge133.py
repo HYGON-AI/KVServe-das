@@ -1,3 +1,5 @@
+# Modified by Hygon Information Technology Co., Ltd., 2026.
+
 """P/D adapter to the qualified 12-layer R132 kernels. One DP reader, a fresh
 slot allocated by the real SGLang pool on every step. Shared C and D math.
 No replaced graph runner, decoder scheduling, output ids, or input metadata.
@@ -10,7 +12,7 @@ import math129 as tiles
 log=logging.getLogger(__name__)
 compact=os.getenv('KV133_LAYOUT')=='compact'
 if os.getenv('KV133_LAYOUT')not in ('compact','expanded'):raise RuntimeError('explicit KV133 layout required')
-root=Path(os.environ['KVSERVE_DCU_NATIVE_DIR'])
+root=Path(os.environ['KVSERVE_HCU_NATIVE_DIR'])
 P=C.c_void_p;I=C.c_int;F=C.c_float
 _current=None
 

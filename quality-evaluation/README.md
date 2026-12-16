@@ -1,6 +1,8 @@
 # KVServe Quality Evaluation
 
-Evaluate Qwen3.8 Flash Next W4A8 with the same HCU SGLang 0.5.18 image as the delivery package. Each run uses four DCUs on one node (TP4) and compares the fixed compression preset against a BF16 baseline on the same engine. [Delivery image setup](../images/README.md)
+From a clean checkout, run `python3 -B benchmarks/prepare_native.py --quality-only /work/kvserve-quality` in the build image at the repository root. Use the new directory as the evaluation package. A [full runtime build](../docs/NATIVE_BUILD.md) also prepares this directory under `quality-evaluation/`.
+
+Evaluate Qwen3.8 Flash Next W4A8 with the same HCU SGLang 0.5.18 image as the delivery package. Each run uses four HCUs on one node (TP4) and compares the fixed compression preset against a BF16 baseline on the same engine. [Delivery image setup](../images/README.md)
 
 ## Run
 

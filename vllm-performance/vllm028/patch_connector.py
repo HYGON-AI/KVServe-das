@@ -1,3 +1,5 @@
+# Modified by Hygon Information Technology Co., Ltd., 2026.
+
 """Apply the small P/D adapter to the exact SCNet base. Write to an overlay."""
 import hashlib
 from pathlib import Path
@@ -35,7 +37,7 @@ def patch(source):
                     or self.num_sender_workers != 1):
                 raise ValueError("invalid KVServe P/D role or capacity")
             self.kvserve = PagedTransfer(self, kv_caches, capacity, profile=profile)
-            kvserve_logger.info("KVServe P/D compression active: %s pages=%d", self.kvserve.profile, capacity)
+            kvserve_logger.info("KVServe P/D compression active: %s pages=%d", self.kvserve.display_profile, capacity)
 """)
     replace("        local_regions = self._get_transfer_regions(\n            self.kv_caches_base_addr,",
             """        local_profile = self.kvserve.profile if self.kvserve else ""

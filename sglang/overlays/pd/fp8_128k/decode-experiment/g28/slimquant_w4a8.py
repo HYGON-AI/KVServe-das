@@ -653,7 +653,7 @@ def _row28(x,w,u,v):
     cap=torch.cuda.is_current_stream_capturing()
     if cap not in _log28_seen:
         _log28_seen.add(cap)
-        print("MODEL_DCU_PROJ28 ran device=%s capture=%d weight=16384x2560 method=1 scale=2"%(x.device,cap),flush=True)
+        print("MODEL_HCU_PROJ28 ran device=%s capture=%d weight=16384x2560 method=1 scale=2"%(x.device,cap),flush=True)
     return y
 
 _qualified44={(160, 2560): (2, 2), (2560, 80): (3, 2)}
@@ -678,7 +678,7 @@ def _batch44(x,w,u,v):
     marker=(n,k,cap)
     if marker not in _log28_seen:
         _log28_seen.add(marker)
-        print("MODEL_DCU_PROJ44 ran device=%s capture=%d weight=%dx%d method=%d scale=%d"%(x.device,cap,n,k,tuning,scale),flush=True)
+        print("MODEL_HCU_PROJ44 ran device=%s capture=%d weight=%dx%d method=%d scale=%d"%(x.device,cap,n,k,tuning,scale),flush=True)
     return y
 
 _tune46,_mode46=(1, 0)
@@ -701,5 +701,5 @@ def _batch46(x,w,s):
     marker=('v46',cap)
     if marker not in _log28_seen:
         _log28_seen.add(marker)
-        print('MODEL_DCU_PROJ46 ran device=%s capture=%d weight=2560x80 tune=%d mode=%d'%(x.device,cap,_tune46,_mode46),flush=True)
+        print('MODEL_HCU_PROJ46 ran device=%s capture=%d weight=2560x80 tune=%d mode=%d'%(x.device,cap,_tune46,_mode46),flush=True)
     return y

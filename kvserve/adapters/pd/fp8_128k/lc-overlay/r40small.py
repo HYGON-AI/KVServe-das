@@ -1,3 +1,5 @@
+# Modified by Hygon Information Technology Co., Ltd., 2026.
+
 """Versioned FP8 pair-index tables. Only station zero owns this wire format."""
 import ctypes as C
 import os
@@ -14,7 +16,7 @@ class Lookup:
         from fp8_headmix_base127 import QuantPart
         if signature()!=SIG:
             raise RuntimeError('Rank 0 E5M2 dictionary signature mismatch')
-        root=Path(os.environ['KVSERVE_DCU_NATIVE_DIR'])
+        root=Path(os.environ['KVSERVE_HCU_NATIVE_DIR'])
         self.send=send
         lower,index,decode=table()
         buf=lower+index+decode if send else decode+bytes(len(decode))

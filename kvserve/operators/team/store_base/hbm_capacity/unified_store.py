@@ -1,3 +1,5 @@
+# Modified by Hygon Information Technology Co., Ltd., 2026.
+
 """Single logical HBM KV-residency experiment with a strict byte budget.
 
 Unlike the legacy GPU-L2 prototype, this Store adapter is the *only* external
@@ -6,7 +8,7 @@ other resident KV pages are stored in its same-budget compressed HBM index.
 There is no CPU/SSD tier, no additional GPU L2 cache, and no reject-on-full
 policy. Unleased resident objects are evicted by genuine recency-order LRU.
 
-The compression layer is the same configurable KVServe DCU runtime used by
+The compression layer is the same configurable KVServe HCU runtime used by
 P/D and the SSD Store scenario. It owns only encoding/decoding and GPU events.
 """
 from __future__ import annotations
@@ -22,7 +24,7 @@ import torch
 
 from leases import RequestLeases
 from hooks import HBMRequestHooks
-from kvserve_v1.compression.runtime.dcu import resolve_profile, create_paged_runtime
+from kvserve_v1.compression.runtime.hcu import resolve_profile, create_paged_runtime
 
 NOT_FOUND = -704
 PINNED = -200

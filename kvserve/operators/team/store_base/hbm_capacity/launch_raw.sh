@@ -6,7 +6,7 @@ set -euo pipefail
 : "${RUN_TAG:?fresh unique tag}"
 [[ "$RUN_TAG" =~ ^[a-z0-9-]+$ ]]
 work=$(cd "$(dirname "$0")/.." && pwd -P)
-image=kvserve-dcu:0.28.1-gfx936-sdp-native-20261103-v23
+image=${KVSERVE_VLLM_IMAGE:-sha256:58279db9e5bb9fe6c0e5c682c7be4c1987eca3102081e82f6c3a241a7c702e6f}
 model=/srv/kvserve/models/Qwen3-8B
 port=${PORT:-18460}
 name="kvserve-hbm-raw-$RUN_TAG-983290"

@@ -1,3 +1,5 @@
+# Modified by Hygon Information Technology Co., Ltd., 2026.
+
 """Isolated KVServe reader experiment. One rank-0 DP request with no prefix reuse.
 An R67 receiver reserves the destination. All its original byte, ticket and ACK
 checks stay in force. A lease may have one reader stream and no overlapping reuse.
@@ -10,12 +12,14 @@ from count86 import Unpack
 P=C.c_void_p
 I=C.c_int
 WIRE='selected153-dense-pd-v49'
+# The adapter is mounted from mooncake-package; the other Python files come
+# from lc-overlay in the FP8 128K runtime map.
 _PINS={
-'fp8_headmix_base127.py':'183152464b055ea94ebc183a20ae7b690fa046ad19fe383715032c29db60f5bd',
-'r40meta.py':'ab06e0234c98456cb3692c4672d324c4aee4e262966d1dc58e81e1c6ff3503d2',
-'hetero_tp8.py':'ab49466722c431ed44f7dd4e9bedb32533f46b0600e6b5d83fd22443449efe9e',
-'qwen_packet127.py':'faddfe232ff07416de4532f03c61e810b2d96f77c33a091280abe10c86f6b640',
-'kvserve.py':'638210b99add3cb929dbd26f1d9cee6cf34c2bbb4d5fee6041636da0f5eaa03b',
+'fp8_headmix_base127.py':'8e14e27f9176816c10fd65d8c711a77a7178d933133cff2123caefa9f5d6a4d2',
+'r40meta.py':'eedcf89b7fea64c0b529f08d880328db883e4f656bdee4e95c52a75a624f04a7',
+'hetero_tp8.py':'294c23b919815dea4e44f08db0c96a490f3449b239704f6fd218ec78f8c1f8a2',
+'qwen_packet127.py':'f99d3ad75fcbcd10db4c110494c6014531e6ad1f6bae309cdb4da4329d724f60',
+'kvserve.py':'96075b3ad5886e46e805e29cbb654c8d708e368b65d50cc11538086dc8e9f7e9',
 'r64m49h2.so':'bdf66ad51e9773ac60cc73193b8b1e3559153893470cffafc4098edf446aac36',
 'early2.so':'bb3cc338a79fb621d3131dc1c49aba96f0a07f1fd41477672c36e6551074eaa6',
 'resident87.so':'43526f454b751562b3159807977a0318d2b079946220a03c3936f665aee52191',
@@ -60,7 +64,7 @@ class Resident:
         self.state='idle'
         self.key=None
         self.captures=0
-        root=Path(os.environ['KVSERVE_DCU_NATIVE_DIR'])
+        root=Path(os.environ['KVSERVE_HCU_NATIVE_DIR'])
         pin(root/'resident87.so')
         pin(root/'read86.so')
         self.lib=C.CDLL(str(root/'resident87.so'))

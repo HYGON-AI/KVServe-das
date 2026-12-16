@@ -1800,18 +1800,22 @@
       "modified": false
     },
     {
-      "path": "kvserve/native/store/kvserve_dcu_p0_hip_ops.so",
-      "source": "CPUOffload_20261126/native/build_p0/kvserve_dcu_p0_hip_ops.so",
+      "path": "kvserve/native/store/kvserve_hcu_p0_hip_ops.so",
+      "source": "CPUOffload_20261126",
       "source_sha256": "d6c0be602d6e98e1df401762b74d8ec8ef324a82c6ec3ea5981734e20eace139",
-      "sha256": "d6c0be602d6e98e1df401762b74d8ec8ef324a82c6ec3ea5981734e20eace139",
-      "modified": false
+      "modified": false,
+      "original_source_ref": "HYGON-AI/KVServe-das@c0b7f9c5ad702ce95d19738b986074545d02e994:docs/SOURCE_MAP.json#/files/257/source",
+      "delivery": "local_build",
+      "reference_sha256": "d6c0be602d6e98e1df401762b74d8ec8ef324a82c6ec3ea5981734e20eace139"
     },
     {
-      "path": "kvserve/native/store/kvserve_dcu_p0_hip_ops.so",
-      "source": "CPUOffload_20261126/native/kvserve_dcu_p0_hip_ops.so",
+      "path": "kvserve/native/store/kvserve_hcu_p0_hip_ops.so",
+      "source": "CPUOffload_20261126",
       "source_sha256": "d6c0be602d6e98e1df401762b74d8ec8ef324a82c6ec3ea5981734e20eace139",
-      "sha256": "d6c0be602d6e98e1df401762b74d8ec8ef324a82c6ec3ea5981734e20eace139",
-      "modified": false
+      "modified": false,
+      "original_source_ref": "HYGON-AI/KVServe-das@c0b7f9c5ad702ce95d19738b986074545d02e994:docs/SOURCE_MAP.json#/files/258/source",
+      "delivery": "local_build",
+      "reference_sha256": "d6c0be602d6e98e1df401762b74d8ec8ef324a82c6ec3ea5981734e20eace139"
     },
     {
       "path": "kvserve/native/store/kvserve_uring_io.c",
@@ -1821,39 +1825,45 @@
       "modified": false
     },
     {
-      "path": "kvserve/native/store/libkvserve_dcu_p1_bitpack4.so",
-      "source": "CPUOffload_20261126/native/libkvserve_dcu_p1_bitpack4.so",
+      "path": "kvserve/native/store/libkvserve_hcu_p1_bitpack4.so",
+      "source": "CPUOffload_20261126",
       "source_sha256": "329d1d1c79a31fdd9ab70f6b14ac42b768b0bb2607754817cd388d9b37af2c76",
-      "sha256": "329d1d1c79a31fdd9ab70f6b14ac42b768b0bb2607754817cd388d9b37af2c76",
-      "modified": false
+      "modified": false,
+      "original_source_ref": "HYGON-AI/KVServe-das@c0b7f9c5ad702ce95d19738b986074545d02e994:docs/SOURCE_MAP.json#/files/260/source",
+      "delivery": "local_build",
+      "reference_sha256": "329d1d1c79a31fdd9ab70f6b14ac42b768b0bb2607754817cd388d9b37af2c76"
     },
     {
       "path": "kvserve/native/store/libkvserve_uring_io.so",
       "source": "CPUOffload_20261126/native/libkvserve_uring_io.so",
       "source_sha256": "8d933b012a2af718026c39e7e886e604c7dc1d677c4a458a90fadd0d1e93aef9",
-      "sha256": "8d933b012a2af718026c39e7e886e604c7dc1d677c4a458a90fadd0d1e93aef9",
-      "modified": false
+      "modified": false,
+      "delivery": "local_build",
+      "reference_sha256": "8d933b012a2af718026c39e7e886e604c7dc1d677c4a458a90fadd0d1e93aef9"
     },
     {
       "path": "kvserve/native/store/liblc67-control.so",
       "source": "CPUOffload_20261126/native/liblc67-control.so",
       "source_sha256": "1b17f502882fd44d27835c9663e13f421644466ab1406e9c145af559186c5e9f",
-      "sha256": "1b17f502882fd44d27835c9663e13f421644466ab1406e9c145af559186c5e9f",
-      "modified": false
+      "modified": false,
+      "delivery": "local_build",
+      "reference_sha256": "1b17f502882fd44d27835c9663e13f421644466ab1406e9c145af559186c5e9f"
     },
     {
       "path": "kvserve/native/store/liblc67-encode.so",
       "source": "CPUOffload_20261126/native/liblc67-encode.so",
       "source_sha256": "720d4bdec70e5bfa80281cf1712a1dd50195de2ad5d618de1fec6639ea6976e8",
-      "sha256": "720d4bdec70e5bfa80281cf1712a1dd50195de2ad5d618de1fec6639ea6976e8",
-      "modified": false
+      "modified": false,
+      "delivery": "local_build",
+      "reference_sha256": "720d4bdec70e5bfa80281cf1712a1dd50195de2ad5d618de1fec6639ea6976e8"
     },
     {
       "path": "kvserve/native/store/liblc67-restore.so",
       "source": "CPUOffload_20261126/native/liblc67-restore.so",
       "source_sha256": "1b9835231401cf5162a09f06e39553879e6c2970a32968f4fb5c6e8e4de940cb",
-      "sha256": "5c8b6304429a47d4ae577a007dd4a7a7e518a280a38cf902f52f26c8bcdc9bbb",
-      "modified": true
+      "modified": true,
+      "delivery": "local_build",
+      "reference_sha256": "5c8b6304429a47d4ae577a007dd4a7a7e518a280a38cf902f52f26c8bcdc9bbb"
     },
     {
       "path": "kvserve/native/store/scnet_native_submit.c",
@@ -2027,7 +2037,7 @@
       "path": "kvserve/adapters/store/lc67_codec.py",
       "source": "CPUOffload_20261126/overlay/lc67_codec.py",
       "source_sha256": "e9dd9a55a35782b4c31a2a3f5583963c760cba2e9908b6aca7f48ca4aa18d201",
-      "sha256": "4ce7f07feb9563554883da866028692f010856fe3347644d4c5c107112ac34ce",
+      "sha256": "801305fbf3892f487065d042a11540e29ea9aa001e4f17f3abd0714a078cb089",
       "modified": true
     },
     {
@@ -2083,8 +2093,8 @@
       "path": "kvserve/adapters/store/native_operators.py",
       "source": "CPUOffload_20261126/overlay/native_operators.py",
       "source_sha256": "8b2ebb375649c826ae801d6d6d4821c1cb98c65d8c1bc8c41a06b56c3aa5f1e3",
-      "sha256": "8b2ebb375649c826ae801d6d6d4821c1cb98c65d8c1bc8c41a06b56c3aa5f1e3",
-      "modified": false
+      "sha256": "cc1287f2e52b8ddcc92af422477eac2c56ee4f88d0cda50a96edf6e9cb9b165c",
+      "modified": true
     },
     {
       "path": "kvserve/adapters/store/native_restore_pipeline.py",
@@ -2118,8 +2128,8 @@
       "path": "kvserve/adapters/store/paged_encode.py",
       "source": "CPUOffload_20261126/overlay/paged_encode.py",
       "source_sha256": "f553065777a82f546f85ae439026323979cb406c0cad5a30b98a6bfe0460bb66",
-      "sha256": "f553065777a82f546f85ae439026323979cb406c0cad5a30b98a6bfe0460bb66",
-      "modified": false
+      "sha256": "80833291769ae3ceabe5e04ba9533516b7e3da97016478f86351647e7a65b0af",
+      "modified": true
     },
     {
       "path": "kvserve/adapters/store/paged_restore.py",
@@ -2223,15 +2233,16 @@
       "path": "kvserve/adapters/store/scnet_native_submit.cpython-310-x86_64-linux-gnu.so",
       "source": "CPUOffload_20261126/overlay/scnet_native_submit.cpython-310-x86_64-linux-gnu.so",
       "source_sha256": "5a4b9fa86e482ed24cd4f0ef7c1d4431970ac15f17cec45d34f934f6295f17bf",
-      "sha256": "5a4b9fa86e482ed24cd4f0ef7c1d4431970ac15f17cec45d34f934f6295f17bf",
-      "modified": false
+      "modified": false,
+      "delivery": "local_build",
+      "reference_sha256": "5a4b9fa86e482ed24cd4f0ef7c1d4431970ac15f17cec45d34f934f6295f17bf"
     },
     {
       "path": "kvserve/adapters/store/source_profiles.py",
       "source": "CPUOffload_20261126/overlay/source_profiles.py",
       "source_sha256": "77e558fec03a3cfad18a9843d3cecc04b21b47a3e2e021faa3fd1c7713da7708",
-      "sha256": "77e558fec03a3cfad18a9843d3cecc04b21b47a3e2e021faa3fd1c7713da7708",
-      "modified": false
+      "sha256": "8123f62dd5c6ca82d905bb74a24af3f6e8eb80f41791892c62730e627b9ebf70",
+      "modified": true
     },
     {
       "path": "kvserve/adapters/store/ssd_io.py",
@@ -2300,8 +2311,8 @@
       "path": "kvserve/adapters/store/uring_io.py",
       "source": "CPUOffload_20261126/overlay/uring_io.py",
       "source_sha256": "8c566f9494c56e7e5d45838152e36b48f388934c73e302c05c90fa8d46d22044",
-      "sha256": "8c566f9494c56e7e5d45838152e36b48f388934c73e302c05c90fa8d46d22044",
-      "modified": false
+      "sha256": "fc82d4d6474c828bdb60ad1bf7dc2abb1bb9e98cde1470b811eecc0ca0712f08",
+      "modified": true
     },
     {
       "path": "kvserve/adapters/store/variable_hbm_copy.py",
@@ -2489,8 +2500,8 @@
       "path": "kvserve/operators/team/operators/build_runtime.py",
       "source": "shared source.git@a5a42c367937cffc3838aa4a8e22e6dafc1abc69/operators/build_runtime.py",
       "source_sha256": "fac1da7dc39a69b8e208c18ae43f97c36ba1c96342abff7ce4e83d2ae3f42d32",
-      "sha256": "fac1da7dc39a69b8e208c18ae43f97c36ba1c96342abff7ce4e83d2ae3f42d32",
-      "modified": false
+      "sha256": "dd5854f7d50974f2ffe8e81949eea7ba1d7545f35851025aed009e8660999421",
+      "modified": true
     },
     {
       "path": "kvserve/operators/team/operators/mixhq_lc_d128/chunk-frame-wide-load.hip",
@@ -2601,99 +2612,109 @@
       "path": "kvserve/operators/team/README.md",
       "source": "shared source.git@a5a42c367937cffc3838aa4a8e22e6dafc1abc69/README.md",
       "source_sha256": "6bd0f57d224c99e33c7ad469e963846ae42b110f00fc1b5812ecd66be7eb3752",
-      "sha256": "6bd0f57d224c99e33c7ad469e963846ae42b110f00fc1b5812ecd66be7eb3752",
-      "modified": false
+      "sha256": "59e3e6ff6d0cd61c67140d835fef3718296f6937252dc21c0899cc7193db6fc9",
+      "modified": true
     },
     {
       "path": "kvserve/operators/team/src/kvserve_v1/__init__.py",
       "source": "shared source.git@a5a42c367937cffc3838aa4a8e22e6dafc1abc69/src/kvserve_v1/__init__.py",
       "source_sha256": "4745919ce311198d006327b0620ba22e938c13696a591f2cb3f9250485631298",
-      "sha256": "4745919ce311198d006327b0620ba22e938c13696a591f2cb3f9250485631298",
-      "modified": false
+      "sha256": "3dd02d2fa08faffb5b2eea5b1df52b197dcaa5690d7f3d092376da244bc265d4",
+      "modified": true
     },
     {
       "path": "kvserve/operators/team/src/kvserve_v1/compression/__init__.py",
       "source": "shared source.git@a5a42c367937cffc3838aa4a8e22e6dafc1abc69/src/kvserve_v1/compression/__init__.py",
       "source_sha256": "4745919ce311198d006327b0620ba22e938c13696a591f2cb3f9250485631298",
-      "sha256": "4745919ce311198d006327b0620ba22e938c13696a591f2cb3f9250485631298",
-      "modified": false
+      "sha256": "3dd02d2fa08faffb5b2eea5b1df52b197dcaa5690d7f3d092376da244bc265d4",
+      "modified": true
     },
     {
       "path": "kvserve/operators/team/src/kvserve_v1/compression/runtime/__init__.py",
       "source": "shared source.git@a5a42c367937cffc3838aa4a8e22e6dafc1abc69/src/kvserve_v1/compression/runtime/__init__.py",
       "source_sha256": "4745919ce311198d006327b0620ba22e938c13696a591f2cb3f9250485631298",
-      "sha256": "4745919ce311198d006327b0620ba22e938c13696a591f2cb3f9250485631298",
-      "modified": false
+      "sha256": "3dd02d2fa08faffb5b2eea5b1df52b197dcaa5690d7f3d092376da244bc265d4",
+      "modified": true
     },
     {
-      "path": "kvserve/operators/team/src/kvserve_v1/compression/runtime/dcu/__init__.py",
-      "source": "shared source.git@a5a42c367937cffc3838aa4a8e22e6dafc1abc69/src/kvserve_v1/compression/runtime/dcu/__init__.py",
+      "path": "kvserve/operators/team/src/kvserve_v1/compression/runtime/hcu/__init__.py",
+      "source": "shared source.git@a5a42c367937cffc3838aa4a8e22e6dafc1abc69",
       "source_sha256": "36dc77af49fccac181b148eb019de646b93e3ace30eb9c05090bfd67cc77e731",
-      "sha256": "36dc77af49fccac181b148eb019de646b93e3ace30eb9c05090bfd67cc77e731",
-      "modified": false
+      "sha256": "9b092b9682833cc46f9c9f452d566d2bc8965d4a2ff7b69b5c19623dc7b3ebda",
+      "modified": true,
+      "original_source_ref": "HYGON-AI/KVServe-das@c0b7f9c5ad702ce95d19738b986074545d02e994:docs/SOURCE_MAP.json#/files/375/source"
     },
     {
-      "path": "kvserve/operators/team/src/kvserve_v1/compression/runtime/dcu/int8_runtime.py",
-      "source": "shared source.git@a5a42c367937cffc3838aa4a8e22e6dafc1abc69/src/kvserve_v1/compression/runtime/dcu/int8_runtime.py",
+      "path": "kvserve/operators/team/src/kvserve_v1/compression/runtime/hcu/int8_runtime.py",
+      "source": "shared source.git@a5a42c367937cffc3838aa4a8e22e6dafc1abc69",
       "source_sha256": "1e1ef8326501b40660617ff504d457f5116ce2c2861f7eee4817ac619e319701",
-      "sha256": "1e1ef8326501b40660617ff504d457f5116ce2c2861f7eee4817ac619e319701",
-      "modified": false
+      "sha256": "e1fa81b8ca73748cf986a2431506fb22ca67ceee9226bf61c62b5431e904db1e",
+      "modified": true,
+      "original_source_ref": "HYGON-AI/KVServe-das@c0b7f9c5ad702ce95d19738b986074545d02e994:docs/SOURCE_MAP.json#/files/376/source"
     },
     {
-      "path": "kvserve/operators/team/src/kvserve_v1/compression/runtime/dcu/mixhq_pipeline.py",
-      "source": "shared source.git@a5a42c367937cffc3838aa4a8e22e6dafc1abc69/src/kvserve_v1/compression/runtime/dcu/mixhq_pipeline.py",
+      "path": "kvserve/operators/team/src/kvserve_v1/compression/runtime/hcu/mixhq_pipeline.py",
+      "source": "shared source.git@a5a42c367937cffc3838aa4a8e22e6dafc1abc69",
       "source_sha256": "482e8fb6de41c7bbea5a3e7e2c949759f20b33b72183c6bca0cd154cf8ff1546",
-      "sha256": "482e8fb6de41c7bbea5a3e7e2c949759f20b33b72183c6bca0cd154cf8ff1546",
-      "modified": false
+      "sha256": "68e6ea462590d09b1860d1e72cdf9c01950a8ee653b8b87f5843f666332ed598",
+      "modified": true,
+      "original_source_ref": "HYGON-AI/KVServe-das@c0b7f9c5ad702ce95d19738b986074545d02e994:docs/SOURCE_MAP.json#/files/377/source"
     },
     {
-      "path": "kvserve/operators/team/src/kvserve_v1/compression/runtime/dcu/native_operators.py",
-      "source": "shared source.git@a5a42c367937cffc3838aa4a8e22e6dafc1abc69/src/kvserve_v1/compression/runtime/dcu/native_operators.py",
+      "path": "kvserve/operators/team/src/kvserve_v1/compression/runtime/hcu/native_operators.py",
+      "source": "shared source.git@a5a42c367937cffc3838aa4a8e22e6dafc1abc69",
       "source_sha256": "8b2ebb375649c826ae801d6d6d4821c1cb98c65d8c1bc8c41a06b56c3aa5f1e3",
-      "sha256": "8b2ebb375649c826ae801d6d6d4821c1cb98c65d8c1bc8c41a06b56c3aa5f1e3",
-      "modified": false
+      "sha256": "ecd64233f0a669911b9163f685891bc54de42c191286d086a4803d0ba51ca240",
+      "modified": true,
+      "original_source_ref": "HYGON-AI/KVServe-das@c0b7f9c5ad702ce95d19738b986074545d02e994:docs/SOURCE_MAP.json#/files/378/source"
     },
     {
-      "path": "kvserve/operators/team/src/kvserve_v1/compression/runtime/dcu/operators/__init__.py",
-      "source": "shared source.git@a5a42c367937cffc3838aa4a8e22e6dafc1abc69/src/kvserve_v1/compression/runtime/dcu/operators/__init__.py",
+      "path": "kvserve/operators/team/src/kvserve_v1/compression/runtime/hcu/operators/__init__.py",
+      "source": "shared source.git@a5a42c367937cffc3838aa4a8e22e6dafc1abc69",
       "source_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
       "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
-      "modified": false
+      "modified": false,
+      "original_source_ref": "HYGON-AI/KVServe-das@c0b7f9c5ad702ce95d19738b986074545d02e994:docs/SOURCE_MAP.json#/files/379/source"
     },
     {
-      "path": "kvserve/operators/team/src/kvserve_v1/compression/runtime/dcu/operators/paged_encode.py",
-      "source": "shared source.git@a5a42c367937cffc3838aa4a8e22e6dafc1abc69/src/kvserve_v1/compression/runtime/dcu/operators/paged_encode.py",
+      "path": "kvserve/operators/team/src/kvserve_v1/compression/runtime/hcu/operators/paged_encode.py",
+      "source": "shared source.git@a5a42c367937cffc3838aa4a8e22e6dafc1abc69",
       "source_sha256": "be4dbc5c72ee6269b87f150628319d23b40621a922f749a0722c7e4998dbfc02",
-      "sha256": "be4dbc5c72ee6269b87f150628319d23b40621a922f749a0722c7e4998dbfc02",
-      "modified": false
+      "sha256": "bdc0ac1a3099035612a52a446aa8a34458e7e30205364bdbb71d4c97bd4e736b",
+      "modified": true,
+      "original_source_ref": "HYGON-AI/KVServe-das@c0b7f9c5ad702ce95d19738b986074545d02e994:docs/SOURCE_MAP.json#/files/380/source"
     },
     {
-      "path": "kvserve/operators/team/src/kvserve_v1/compression/runtime/dcu/operators/paged_restore.py",
-      "source": "shared source.git@a5a42c367937cffc3838aa4a8e22e6dafc1abc69/src/kvserve_v1/compression/runtime/dcu/operators/paged_restore.py",
+      "path": "kvserve/operators/team/src/kvserve_v1/compression/runtime/hcu/operators/paged_restore.py",
+      "source": "shared source.git@a5a42c367937cffc3838aa4a8e22e6dafc1abc69",
       "source_sha256": "f597e3f087bf0c318a649061776aa8d3cb18adacf395a035e8f0347ea911c8f4",
       "sha256": "f597e3f087bf0c318a649061776aa8d3cb18adacf395a035e8f0347ea911c8f4",
-      "modified": false
+      "modified": false,
+      "original_source_ref": "HYGON-AI/KVServe-das@c0b7f9c5ad702ce95d19738b986074545d02e994:docs/SOURCE_MAP.json#/files/381/source"
     },
     {
-      "path": "kvserve/operators/team/src/kvserve_v1/compression/runtime/dcu/operators/scnet_native_submit.c",
-      "source": "shared source.git@a5a42c367937cffc3838aa4a8e22e6dafc1abc69/src/kvserve_v1/compression/runtime/dcu/operators/scnet_native_submit.c",
+      "path": "kvserve/operators/team/src/kvserve_v1/compression/runtime/hcu/operators/scnet_native_submit.c",
+      "source": "shared source.git@a5a42c367937cffc3838aa4a8e22e6dafc1abc69",
       "source_sha256": "1a21fca97578ede9b37754838aa0fe25b5bd00162b2172e5bd3038fef889a79e",
       "sha256": "1a21fca97578ede9b37754838aa0fe25b5bd00162b2172e5bd3038fef889a79e",
-      "modified": false
+      "modified": false,
+      "original_source_ref": "HYGON-AI/KVServe-das@c0b7f9c5ad702ce95d19738b986074545d02e994:docs/SOURCE_MAP.json#/files/382/source"
     },
     {
-      "path": "kvserve/operators/team/src/kvserve_v1/compression/runtime/dcu/operators/setup.py",
-      "source": "shared source.git@a5a42c367937cffc3838aa4a8e22e6dafc1abc69/src/kvserve_v1/compression/runtime/dcu/operators/setup.py",
+      "path": "kvserve/operators/team/src/kvserve_v1/compression/runtime/hcu/operators/setup.py",
+      "source": "shared source.git@a5a42c367937cffc3838aa4a8e22e6dafc1abc69",
       "source_sha256": "39d6ad44e70d40addf264e1dba3d66aeba0bb6615eec6cc295eb099cfb9a7461",
       "sha256": "39d6ad44e70d40addf264e1dba3d66aeba0bb6615eec6cc295eb099cfb9a7461",
-      "modified": false
+      "modified": false,
+      "original_source_ref": "HYGON-AI/KVServe-das@c0b7f9c5ad702ce95d19738b986074545d02e994:docs/SOURCE_MAP.json#/files/383/source"
     },
     {
-      "path": "kvserve/operators/team/src/kvserve_v1/compression/runtime/dcu/profiles.py",
-      "source": "shared source.git@a5a42c367937cffc3838aa4a8e22e6dafc1abc69/src/kvserve_v1/compression/runtime/dcu/profiles.py",
+      "path": "kvserve/operators/team/src/kvserve_v1/compression/runtime/hcu/profiles.py",
+      "source": "shared source.git@a5a42c367937cffc3838aa4a8e22e6dafc1abc69",
       "source_sha256": "77e558fec03a3cfad18a9843d3cecc04b21b47a3e2e021faa3fd1c7713da7708",
-      "sha256": "77e558fec03a3cfad18a9843d3cecc04b21b47a3e2e021faa3fd1c7713da7708",
-      "modified": false
+      "sha256": "42f325af504aae66fa646acc42a15975b733e6cfff3d0c10b07048bd33d03675",
+      "modified": true,
+      "original_source_ref": "HYGON-AI/KVServe-das@c0b7f9c5ad702ce95d19738b986074545d02e994:docs/SOURCE_MAP.json#/files/384/source"
     },
     {
       "path": "kvserve/operators/team/store_base/gpu_l2/analyze_events.py",
@@ -2734,8 +2755,8 @@
       "path": "kvserve/operators/team/store_base/gpu_l2/launch_compressed.sh",
       "source": "shared source.git@a5a42c367937cffc3838aa4a8e22e6dafc1abc69/store_base/gpu_l2/launch_compressed.sh",
       "source_sha256": "f96a2b9ffbd8235820f8ee83de4f55268b823c8d3a3b0ec9f197a62d987bf9fa",
-      "sha256": "f96a2b9ffbd8235820f8ee83de4f55268b823c8d3a3b0ec9f197a62d987bf9fa",
-      "modified": false
+      "sha256": "bdeeb36fd15305757ce82ce793fab67ca9318ef46419d2379a698fb4b63ae2d9",
+      "modified": true
     },
     {
       "path": "kvserve/operators/team/store_base/gpu_l2/leases.py",
@@ -2783,15 +2804,15 @@
       "path": "kvserve/operators/team/store_base/hbm_capacity/launch_compressed.sh",
       "source": "shared source.git@a5a42c367937cffc3838aa4a8e22e6dafc1abc69/store_base/hbm_capacity/launch_compressed.sh",
       "source_sha256": "52a39b1f43bf6e9168669db8fc454a5fea821ba40f1c9f6c37a0c202c42f86be",
-      "sha256": "52a39b1f43bf6e9168669db8fc454a5fea821ba40f1c9f6c37a0c202c42f86be",
-      "modified": false
+      "sha256": "11d63e8949a4bed1cf3fa207882c9f41becdc6bcb024c066573ecfae6133feb0",
+      "modified": true
     },
     {
       "path": "kvserve/operators/team/store_base/hbm_capacity/launch_raw.sh",
       "source": "shared source.git@a5a42c367937cffc3838aa4a8e22e6dafc1abc69/store_base/hbm_capacity/launch_raw.sh",
       "source_sha256": "1759ba3a315df7eb6deee543c3424a330ee0468201dc392ef7b1df68b111fbd9",
-      "sha256": "1759ba3a315df7eb6deee543c3424a330ee0468201dc392ef7b1df68b111fbd9",
-      "modified": false
+      "sha256": "6cfdecf59ed29745d5606b30e86099a372f7c68ca3fb86e077e52e155dcb37c4",
+      "modified": true
     },
     {
       "path": "kvserve/operators/team/store_base/hbm_capacity/leases.py",
@@ -2818,8 +2839,8 @@
       "path": "kvserve/operators/team/store_base/hbm_capacity/unified_store.py",
       "source": "shared source.git@a5a42c367937cffc3838aa4a8e22e6dafc1abc69/store_base/hbm_capacity/unified_store.py",
       "source_sha256": "f945da24b40e407d65d20d28cb3c88f1dbaf14f76075c9b1c83d2b2fb286ded2",
-      "sha256": "f945da24b40e407d65d20d28cb3c88f1dbaf14f76075c9b1c83d2b2fb286ded2",
-      "modified": false
+      "sha256": "5a8c7abb6054da69ddb39517c20ca020164ae83d8cb7301d871d49d14f0afae1",
+      "modified": true
     },
     {
       "path": "kvserve/operators/team/store_base/legacy/old_run.sh",
@@ -2832,8 +2853,8 @@
       "path": "kvserve/operators/team/store_base/legacy/old_run_concurrent.sh",
       "source": "shared source.git@a5a42c367937cffc3838aa4a8e22e6dafc1abc69/store_base/legacy/old_run_concurrent.sh",
       "source_sha256": "469eb796b8d4914bef80630bfe7b56a5a9071c6d23474c653ddb3a8cc851bd07",
-      "sha256": "469eb796b8d4914bef80630bfe7b56a5a9071c6d23474c653ddb3a8cc851bd07",
-      "modified": false
+      "sha256": "a6e6f50b6b2a3decec583fdfe97f06c7bf297394ef4405f02750b81a5483bf10",
+      "modified": true
     },
     {
       "path": "kvserve/operators/team/store_base/local_ssd/__init__.py",
@@ -2888,8 +2909,8 @@
       "path": "kvserve/operators/team/store_base/mooncake_adapter/launch.sh",
       "source": "shared source.git@a5a42c367937cffc3838aa4a8e22e6dafc1abc69/store_base/mooncake_adapter/launch.sh",
       "source_sha256": "abb828760f756ffa5a22a46ad62d56469b2cbad4747a3c0410e9b0245e7f9a86",
-      "sha256": "abb828760f756ffa5a22a46ad62d56469b2cbad4747a3c0410e9b0245e7f9a86",
-      "modified": false
+      "sha256": "be08aa520bb74a831a20c62e385c1699f8dc3e22192278190096cbb6157acd62",
+      "modified": true
     },
     {
       "path": "kvserve/operators/team/store_base/mooncake_adapter/mooncake_client.json",
@@ -2909,8 +2930,8 @@
       "path": "kvserve/operators/team/store_base/mooncake_adapter/store_adapter.py",
       "source": "shared source.git@a5a42c367937cffc3838aa4a8e22e6dafc1abc69/store_base/mooncake_adapter/store_adapter.py",
       "source_sha256": "989038ce60cf27d02ce0d1b7074741e9692a51e5050f9eeee69e766d78724c58",
-      "sha256": "989038ce60cf27d02ce0d1b7074741e9692a51e5050f9eeee69e766d78724c58",
-      "modified": false
+      "sha256": "cc38c9c9cf41908bce34c41fc331edb494cd0872663ec45174f99a2a07dd03f6",
+      "modified": true
     },
     {
       "path": "kvserve/operators/team/store_base/mooncake_adapter/test_cpu.py",
@@ -2930,15 +2951,15 @@
       "path": "kvserve/operators/team/store_base/runner/launch_baseline.sh",
       "source": "shared source.git@a5a42c367937cffc3838aa4a8e22e6dafc1abc69/store_base/runner/launch_baseline.sh",
       "source_sha256": "11648bfa5a71182955ea0f1c1341cf63317329e034699edd3b66672426a6c47a",
-      "sha256": "11648bfa5a71182955ea0f1c1341cf63317329e034699edd3b66672426a6c47a",
-      "modified": false
+      "sha256": "030a7cdc03079791b47552a740e791484720a5f93f0251094f3de5d46175adcf",
+      "modified": true
     },
     {
       "path": "kvserve/operators/team/store_base/runner/launch_master.sh",
       "source": "shared source.git@a5a42c367937cffc3838aa4a8e22e6dafc1abc69/store_base/runner/launch_master.sh",
       "source_sha256": "8b8a35f86f6ccf2229918a203f803f32e35ffbbfb0222edab2dda86e3aaa6f02",
-      "sha256": "8b8a35f86f6ccf2229918a203f803f32e35ffbbfb0222edab2dda86e3aaa6f02",
-      "modified": false
+      "sha256": "3fda19b2fe881e5d3ef90064c42bc77e5c35b1d9cc2c77a63607992dd7823a38",
+      "modified": true
     },
     {
       "path": "kvserve/operators/team/store_base/runner/run_concurrent.sh",
@@ -2958,8 +2979,8 @@
       "path": "kvserve/operators/team/store_base/runner/run_ssd.sh",
       "source": "shared source.git@a5a42c367937cffc3838aa4a8e22e6dafc1abc69/store_base/runner/run_ssd.sh",
       "source_sha256": "2ed44023864aa0cfe318fe42689cddf58320056aff5f04888c6b6a7cf7fb2857",
-      "sha256": "2ed44023864aa0cfe318fe42689cddf58320056aff5f04888c6b6a7cf7fb2857",
-      "modified": false
+      "sha256": "cdc46c8738db5a421be4b412c63bc6499ea358dc5ea663c85f44c0d8a4bf0aa3",
+      "modified": true
     },
     {
       "path": "kvserve/operators/team/store_base/vllm_compat/adapter.py",
@@ -3018,11 +3039,12 @@
       "modified": false
     },
     {
-      "path": "kvserve/operators/team/tests/test_dcu_profiles.py",
-      "source": "shared source.git@a5a42c367937cffc3838aa4a8e22e6dafc1abc69/tests/test_dcu_profiles.py",
+      "path": "kvserve/operators/team/tests/test_hcu_profiles.py",
+      "source": "shared source.git@a5a42c367937cffc3838aa4a8e22e6dafc1abc69",
       "source_sha256": "b906343608ca2502ac504171e3d10c4b9e7feb06042a0e9b4b2d2bdfccfa8279",
-      "sha256": "b906343608ca2502ac504171e3d10c4b9e7feb06042a0e9b4b2d2bdfccfa8279",
-      "modified": false
+      "sha256": "9ea58882697142d533425b8572435fc36fafae5d9a4cdd08f2af473f490a5aed",
+      "modified": true,
+      "original_source_ref": "HYGON-AI/KVServe-das@c0b7f9c5ad702ce95d19738b986074545d02e994:docs/SOURCE_MAP.json#/files/431/source"
     },
     {
       "path": "kvserve/operators/team/tests/test_hbm_lru.py",
@@ -3091,36 +3113,36 @@
       "path": "kvserve/operators/team/vllm028/launch_pd.sh",
       "source": "shared source.git@a5a42c367937cffc3838aa4a8e22e6dafc1abc69/vllm028/launch_pd.sh",
       "source_sha256": "4275a50ddf8306f77b393e2c2a1d1b2b409add6e3522e50533eeb448b707ee2b",
-      "sha256": "4275a50ddf8306f77b393e2c2a1d1b2b409add6e3522e50533eeb448b707ee2b",
-      "modified": false
+      "sha256": "aa802b55320d974ae9de6b9ee4c5346059f4d495579463d84e34c0c016d51aeb",
+      "modified": true
     },
     {
       "path": "kvserve/operators/team/vllm028/patch_connector.py",
       "source": "shared source.git@a5a42c367937cffc3838aa4a8e22e6dafc1abc69/vllm028/patch_connector.py",
       "source_sha256": "5bc89ab66508002d615f225f7e9037802c9193ecd7cb098292a1d2d3bc6f52dc",
-      "sha256": "5bc89ab66508002d615f225f7e9037802c9193ecd7cb098292a1d2d3bc6f52dc",
-      "modified": false
+      "sha256": "b9d83c0e25ab81696915aea50e76c1c062e6356b14611ca32650f301d98f9c6c",
+      "modified": true
     },
     {
       "path": "kvserve/operators/team/vllm028/patch_store.py",
       "source": "shared source.git@a5a42c367937cffc3838aa4a8e22e6dafc1abc69/vllm028/patch_store.py",
       "source_sha256": "7bc8ed3d40ee7412802956a364d42417e61f508323788bf96ab143d1d1ce9763",
-      "sha256": "7bc8ed3d40ee7412802956a364d42417e61f508323788bf96ab143d1d1ce9763",
-      "modified": false
+      "sha256": "ed931891ce93dee705dd698bb161f347d3910b45d4efd38dbfbf8c29abaae66f",
+      "modified": true
     },
     {
       "path": "kvserve/operators/team/vllm028/pd.py",
       "source": "shared source.git@a5a42c367937cffc3838aa4a8e22e6dafc1abc69/vllm028/pd.py",
       "source_sha256": "e81262190ad473f4cd4b0acdf799efce1b01e63227bf44793bcffc727a2e0ba6",
-      "sha256": "e81262190ad473f4cd4b0acdf799efce1b01e63227bf44793bcffc727a2e0ba6",
-      "modified": false
+      "sha256": "19080dc3aebe0a14407a36e3c851ebfdf529c8eecc39a5f892ec4f5b9670b8fc",
+      "modified": true
     },
     {
       "path": "kvserve/operators/team/vllm028/prepare.sh",
       "source": "shared source.git@a5a42c367937cffc3838aa4a8e22e6dafc1abc69/vllm028/prepare.sh",
       "source_sha256": "25729671b170e3ce5f1fba116b83f094e4747f72848e881bd619fbad7c313fbe",
-      "sha256": "25729671b170e3ce5f1fba116b83f094e4747f72848e881bd619fbad7c313fbe",
-      "modified": false
+      "sha256": "ae214f69d9a4a236fbab7804bc710e8056865732fe7d80d3611906a02f451ab6",
+      "modified": true
     },
     {
       "path": "kvserve/operators/team/vllm028/verify_native_pd.py",
@@ -3133,22 +3155,22 @@
       "path": "kvserve/operators/team/vllm028/verify_pd_logs.py",
       "source": "shared source.git@a5a42c367937cffc3838aa4a8e22e6dafc1abc69/vllm028/verify_pd_logs.py",
       "source_sha256": "1fc3b5b82f03878a9211843e16d07957ed40f18a8c6f60697f3b8ecb481a1a2d",
-      "sha256": "1fc3b5b82f03878a9211843e16d07957ed40f18a8c6f60697f3b8ecb481a1a2d",
-      "modified": false
+      "sha256": "86d7345cb4f0c7e24278fce4e9d76902ceca0a3035f3d0762f88cdf02e11817c",
+      "modified": true
     },
     {
       "path": "kvserve/operators/team/交接.md",
       "source": "shared source.git@a5a42c367937cffc3838aa4a8e22e6dafc1abc69/交接.md",
       "source_sha256": "fb8b68f396a93fd3237038b7bd31dac1d155eb627aeb621ec02be7db8fb6f524",
-      "sha256": "fb8b68f396a93fd3237038b7bd31dac1d155eb627aeb621ec02be7db8fb6f524",
-      "modified": false
+      "sha256": "ab162f6cff55b8706a12c5d65f937f16e362b1738a51fe89683f3baa09befe18",
+      "modified": true
     },
     {
       "path": "kvserve/operators/team/算子入口.md",
       "source": "shared source.git@a5a42c367937cffc3838aa4a8e22e6dafc1abc69/算子入口.md",
       "source_sha256": "7a71fbe54355b9bee662a8bce49637eb78e762297c8f7ff1e3eb102da11ae43e",
-      "sha256": "7a71fbe54355b9bee662a8bce49637eb78e762297c8f7ff1e3eb102da11ae43e",
-      "modified": false
+      "sha256": "b9880864c7c1c9c8d38ea23af334383ddcd678da928198b2f5a2d7f1c40cd15c",
+      "modified": true
     },
     {
       "path": "kvserve/adapters/pd/analyze-length-sweep.py",
@@ -3224,8 +3246,8 @@
       "path": "sglang/overlays/pd/hc-kernels/fused_moe_c_wave.py",
       "source": "qkl2-length-sweep_20261116/hc-kernels/fused_moe_c_wave.py",
       "source_sha256": "e83f4d4267451d9feb746847541c489239daad567f38e599d4beb84edb558f0c",
-      "sha256": "e83f4d4267451d9feb746847541c489239daad567f38e599d4beb84edb558f0c",
-      "modified": false
+      "sha256": "86474892290e87a242e0c8d756d3f810e9e5e48a3ddf695fc66e876b64392298",
+      "modified": true
     },
     {
       "path": "sglang/overlays/pd/hc-kernels/hc_adjacent.py",
@@ -3406,8 +3428,8 @@
       "path": "kvserve/adapters/pd/lc-overlay/kvserve.py",
       "source": "qkl2-length-sweep_20261116/lc-overlay/kvserve.py",
       "source_sha256": "1f860abdcc26fb1e917416bc3905d47dbe2f8b673f7d5d8e62625f126b913261",
-      "sha256": "1f860abdcc26fb1e917416bc3905d47dbe2f8b673f7d5d8e62625f126b913261",
-      "modified": false
+      "sha256": "c8806ee35a1fa6690102813643977149ece7fbfdc48377a5347db354f5a5369d",
+      "modified": true
     },
     {
       "path": "kvserve/adapters/pd/lc-overlay/prefill.py",
@@ -3602,7 +3624,7 @@
       "path": "kvserve/adapters/pd/mooncake-package/kvserve.py",
       "source": "qkl2-length-sweep_20261116/mooncake-package/kvserve.py",
       "source_sha256": "f2cd3ac9702c1f9163c6ed8ed39c88dcc6b26f1ac178e16dab4e51f4a733e59c",
-      "sha256": "5bc699c5f79a0d87ce26347d3ae18c0aeda630b8ee52542d1792d030a37bfa80",
+      "sha256": "ab5acd75253e6e8063d2b265f40a744bd181f619ae44f96b2798a511ca9d171a",
       "modified": true
     },
     {
@@ -3972,182 +3994,185 @@
     },
     {
       "path": "README.md",
-      "source": "KVServe DCU Release integration",
+      "source": "KVServe HCU Release integration",
       "source_sha256": "90b5defebe5bc24360fd03a83a28a578e90a662c032a7e87314b9891c7bc185b",
-      "sha256": "4044a71bf1044f4f42113af76c1d5acaa207e6fbeda3d16bf013cc7a74eb3150",
+      "sha256": "f1f54aeec659816b318ab69ea28a529fc50974a3ab6d97d6a9fad45b101346d9",
       "modified": true
     },
     {
       "path": "benchmarks/common/analyze.py",
-      "source": "KVServe DCU Release integration",
+      "source": "KVServe HCU Release integration",
       "source_sha256": "7b83c2c06f0b99cc18c38151de6e266a51438298648cece1cafe9ae862781f48",
       "sha256": "b97b54e32af454f0474490440bf561248e297166815d3701dbe0c16caad61c16",
       "modified": true
     },
     {
       "path": "benchmarks/common/qualify.py",
-      "source": "KVServe DCU Release integration",
+      "source": "KVServe HCU Release integration",
       "source_sha256": "7dcd95b6b9e67fceb9b244875a9b08a0a7b46df4269d76128468f314fdba650c",
       "sha256": "8d5c6c39dcd07b09139e2201f00d9dd4e730dc3fd0866656df82c03e75b6ffe0",
       "modified": true
     },
     {
       "path": "benchmarks/common/runtime.py",
-      "source": "KVServe DCU Release integration",
+      "source": "KVServe HCU Release integration",
       "source_sha256": "72e6246f36462bdd01bb2825af64663ae5e981a709a5abb8ac119333ef65fedd",
-      "sha256": "af60631accb2c25dfe84f61395182f5b78a275d421411d5949bf36a12222f47f",
+      "sha256": "62020ec040cbf021dedc0591d0cd8c8352a9b478686b055bd8e016e0e22c9882",
       "modified": true
     },
     {
       "path": "benchmarks/pd/coalesced_client.py",
-      "source": "KVServe DCU Release integration",
+      "source": "KVServe HCU Release integration",
       "source_sha256": "c26c4d10a86094c511ba0f48add9ce546471789b6708d3e8cbc05f7343d7f0a6",
       "sha256": "2635e88114af5d98c1b784f6be56bc373cddcb42e5d8faa5ad887feb54edffcf",
       "modified": true
     },
     {
       "path": "benchmarks/pd/launch_worker.sh",
-      "source": "KVServe DCU Release integration",
+      "source": "KVServe HCU Release integration",
       "source_sha256": "2ffda125ddc985bd3c363afad6c2fc3ea8b887f08a5535cdffe70bbd7713326e",
-      "sha256": "a98e26b7e37a33a49d638fda90d32fc08872db4af8652a88e10f443bead66385",
+      "sha256": "20b3e0ca8b1eae877545369715c48ddc95240f85a239ebb941b17e35e9b3d32a",
       "modified": true
     },
     {
       "path": "benchmarks/run.py",
-      "source": "KVServe DCU Release integration",
+      "source": "KVServe HCU Release integration",
       "source_sha256": "8274b2d0bfc0b151de4890e255f5840e12f956a1a5d9f1da15bd2e67beb384af",
       "sha256": "9cd12db8304618c1b908a496af8cc68acbf750ff3afbc30815379357ec6401fd",
       "modified": true
     },
     {
       "path": "benchmarks/verify_release.py",
-      "source": "KVServe DCU Release integration",
+      "source": "KVServe HCU Release integration",
       "source_sha256": "9ba6ddc93fae2afcb36239be39b7184e0f004132b33a371b2794d681361cbdac",
-      "sha256": "9d32dce090718b40c92f6550c0bccc807be9990dc92a2c3cdb3bcc0cc74b8b33",
+      "sha256": "cb71ebc916bbb7401b9d3f26569ef9edf71eb6d778884897f52344dcb51da044",
       "modified": true
     },
     {
       "path": "docs/ACTIVE_PATHS.md",
-      "source": "KVServe DCU Release integration",
+      "source": "KVServe HCU Release integration",
       "source_sha256": "f5b36ab409813d509a15e858205886e24c162385cb497805c41738c498d446c7",
-      "sha256": "eab0a2ea2cdc29db7ce0add78a61ca9394d3a3122ab323fc492a1cd594da8da8",
+      "sha256": "577dd6b86f8613ac3d6cbf710fe2c48acf8594e06a4a4492ad2f4b6636719857",
       "modified": true
     },
     {
       "path": "docs/INTEGRATION.md",
-      "source": "KVServe DCU Release integration",
+      "source": "KVServe HCU Release integration",
       "source_sha256": "94376d8aed17ae0906333db7016e10033824d435bcc9912a5c63f2e809c970b1",
       "sha256": "d1b885888a4637b2a7d47d76108c6081887e301e4a9bc05acb9473d9d4278120",
       "modified": true
     },
     {
       "path": "docs/results/pd_coalesced_32k_reference.json",
-      "source": "KVServe DCU Release integration",
+      "source": "KVServe HCU Release integration",
       "source_sha256": "100c9ddf3ee7f6016463cdd9d605e3f1a2810d08013d03d8d05b02d5acf804a3",
       "sha256": "100c9ddf3ee7f6016463cdd9d605e3f1a2810d08013d03d8d05b02d5acf804a3",
       "modified": true
     },
     {
       "path": "docs/results/pd_coalesced_long_reference.json",
-      "source": "KVServe DCU Release integration",
+      "source": "KVServe HCU Release integration",
       "source_sha256": "d515b90d8e0fe0e8d73277cd040f97a5c6aaaf9d4ca95ae96d8dc5d8f7fa6738",
       "sha256": "d515b90d8e0fe0e8d73277cd040f97a5c6aaaf9d4ca95ae96d8dc5d8f7fa6738",
       "modified": true
     },
     {
       "path": "docs/results/pd_coalesced_reference.md",
-      "source": "KVServe DCU Release integration",
+      "source": "KVServe HCU Release integration",
       "source_sha256": "5840f80aaadd63db238a2c4558fcbe6527856cfaf554203d45657e6042e8ca0a",
       "sha256": "5840f80aaadd63db238a2c4558fcbe6527856cfaf554203d45657e6042e8ca0a",
       "modified": true
     },
     {
       "path": "kvserve/FILE_MAP.json",
-      "source": "KVServe DCU Release integration",
+      "source": "KVServe HCU Release integration",
       "source_sha256": "f831c8fccf5dc43aae4469141f0bb56798709fc713c701b94029bd159a61e747",
-      "sha256": "6cc18c972eba1103d5b4cb69c1c6925f836c414727a74248d020d705b856c5da",
+      "sha256": "82f6c0b02b89aab9154da23127be1a75f22c8cfbe1947ab4ebc3b5c0e35d3778",
       "modified": true
     },
     {
       "path": "kvserve/adapters/pd/lc-overlay/qwen_d256_service.py",
-      "source": "KVServe DCU Release integration",
+      "source": "KVServe HCU Release integration",
       "source_sha256": "88193e62a557f457808e21aef57531231570778603ec0131980d81d0555ddbfd",
       "sha256": "c55e6fbfbf63a2b4f5e857b59338726e1be390e9349ab59b97ede735dfe5a637",
       "modified": true
     },
     {
       "path": "kvserve/adapters/pd/lc-overlay/qwen_gdn_early.py",
-      "source": "KVServe DCU Release integration",
+      "source": "KVServe HCU Release integration",
       "source_sha256": "2fbec014a3714c87f7aab62185980ba3c107f8c217d1e97d57880d7edcc081b4",
       "sha256": "2fbec014a3714c87f7aab62185980ba3c107f8c217d1e97d57880d7edcc081b4",
       "modified": true
     },
     {
       "path": "kvserve/adapters/pd/lc-overlay/qwen_kv_ready.py",
-      "source": "KVServe DCU Release integration",
+      "source": "KVServe HCU Release integration",
       "source_sha256": "3823a271833c787541da476a543a84300ff1bf2d07130eb841e5c6003a3a9b2b",
       "sha256": "3823a271833c787541da476a543a84300ff1bf2d07130eb841e5c6003a3a9b2b",
       "modified": true
     },
     {
       "path": "kvserve/adapters/pd/lc-overlay/qwen_kv_tune.py",
-      "source": "KVServe DCU Release integration",
+      "source": "KVServe HCU Release integration",
       "source_sha256": "b8eb16dbe5f75a592d0bd3d706a604bd29b9d4f3ace7bd4dd4a2a4641e2f08c4",
       "sha256": "b8eb16dbe5f75a592d0bd3d706a604bd29b9d4f3ace7bd4dd4a2a4641e2f08c4",
       "modified": true
     },
     {
       "path": "kvserve/native/pd/d256/libqwen-fused-page-base.so",
-      "source": "KVServe DCU Release integration",
+      "source": "KVServe HCU Release integration",
       "source_sha256": "062b734339c7a477cdbb9413c05a2dee40092dc620d03f1222c11c9d50a26975",
-      "sha256": "0d5bad2c7a5256e847fc730fdcbf1a98e806907b9b52b607c917794660624e4e",
-      "modified": true
+      "modified": true,
+      "delivery": "local_build",
+      "reference_sha256": "0d5bad2c7a5256e847fc730fdcbf1a98e806907b9b52b607c917794660624e4e"
     },
     {
       "path": "kvserve/native/pd/d256/libqwen-pair.so",
-      "source": "KVServe DCU Release integration",
+      "source": "KVServe HCU Release integration",
       "source_sha256": "189c6fc81b306ae3339c53f56c6d5a845f53c959ce610669a3845786007fd534",
-      "sha256": "189c6fc81b306ae3339c53f56c6d5a845f53c959ce610669a3845786007fd534",
-      "modified": true
+      "modified": true,
+      "delivery": "local_build",
+      "reference_sha256": "189c6fc81b306ae3339c53f56c6d5a845f53c959ce610669a3845786007fd534"
     },
     {
       "path": "kvserve/native/pd/d256/libqwen-restore.so",
-      "source": "KVServe DCU Release integration",
+      "source": "KVServe HCU Release integration",
       "source_sha256": "69cded3edd22b978c5105583c2673aec185d031765a8373437bbeac30d091dda",
-      "sha256": "f45d4a60e1252f9c870b6cdb1043834a30cfe991a126e7e723fee771b17565e4",
-      "modified": true
+      "modified": true,
+      "delivery": "local_build",
+      "reference_sha256": "f45d4a60e1252f9c870b6cdb1043834a30cfe991a126e7e723fee771b17565e4"
     },
     {
       "path": "kvserve/operators/pd/d256/PROVENANCE.json",
-      "source": "KVServe DCU Release integration",
+      "source": "KVServe HCU Release integration",
       "source_sha256": "570420c4b0ef750a6c8c2d80fda8f2361631244972d706a7153c46f74b2f50d1",
       "sha256": "91d1c4d52cc5b5bf353286fbf5af1b48bdb28ddb11c10422c768c3063a1c9e33",
       "modified": true
     },
     {
       "path": "kvserve/operators/pd/d256/build.sh",
-      "source": "KVServe DCU Release integration",
+      "source": "KVServe HCU Release integration",
       "source_sha256": "278b6155eed8d058c304387a07630cd9375c4e8d1192a51d54b5b539c5c8ef04",
       "sha256": "278b6155eed8d058c304387a07630cd9375c4e8d1192a51d54b5b539c5c8ef04",
       "modified": true
     },
     {
       "path": "kvserve/operators/pd/d256/encode.hip",
-      "source": "KVServe DCU Release integration",
+      "source": "KVServe HCU Release integration",
       "source_sha256": "385aaadd422b9182f81f23420d60b2744cee8d099aa9ea63ef21a9748bf3cdc4",
       "sha256": "385aaadd422b9182f81f23420d60b2744cee8d099aa9ea63ef21a9748bf3cdc4",
       "modified": true
     },
     {
       "path": "kvserve/operators/pd/d256/fused-page-base.hip",
-      "source": "KVServe DCU Release integration",
+      "source": "KVServe HCU Release integration",
       "source_sha256": "41da22fe521023d30eeae25247ef8815710fd87608f5715f73331c4f456f0342",
       "sha256": "85272d2f1f3882178e01a9ef700bff1ac497b53519c6c4a4e7f9905322d47b4a",
       "modified": true
     },
     {
       "path": "kvserve/operators/pd/d256/restore.hip",
-      "source": "KVServe DCU Release integration",
+      "source": "KVServe HCU Release integration",
       "source_sha256": "5254a27ad3a3e9c89a3b31cc9678e7319df0c1a28408f37a50a344585bbeb212",
       "sha256": "039fdd01a8a6f0f11fe821c75ce950640ba42c969e23b31e3341989ea87dd927",
       "modified": true

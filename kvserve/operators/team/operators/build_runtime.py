@@ -24,7 +24,7 @@ def build(source: Path, output: Path) -> None:
     os.environ.setdefault("MAX_JOBS", "2")
     ops = source / "p0_hip"
     module = load_inline(
-        name="kvserve_dcu_p0_hip_ops",
+        name="kvserve_hcu_p0_hip_ops",
         cpp_sources=(ops / "bindings.cpp").read_text(),
         cuda_sources=[(ops / name).read_text()
                       for name in ("block_io.cu", "hadamard.cu", "mixhq.cu")],
@@ -40,7 +40,7 @@ def build(source: Path, output: Path) -> None:
     hipcc = shutil.which("hipcc")
     if not hipcc:
         raise RuntimeError("Cannot find hipcc in the HCU runtime image")
-    p1 = output / "libkvserve_dcu_p1_bitpack4.so"
+    p1 = output / "libkvserve_hcu_p1_bitpack4.so"
     subprocess.run([
         hipcc, "-O3", "-shared", "-fPIC", "--offload-arch=gfx936",
         str(source / "p1/bitpack/bitpack4.hip"),

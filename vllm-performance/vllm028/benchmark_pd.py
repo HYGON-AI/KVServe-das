@@ -102,7 +102,7 @@ def check_transfers(arm, rows, prefill, decode):
         if not keys <= seen:
             raise RuntimeError("Raw arm lacks transport evidence")
         return sum(int(size) for size, _ in records)
-    profile = r"KVServe P/D compression active: (dcu-hadamard-mixhq4-bitpack4-v1-[a-f0-9]+) pages="
+    profile = r"KVServe P/D compression active: (?:hcu|dcu)-(hadamard-mixhq4-bitpack4-v1-[a-f0-9]+) pages="
     p_profile, d_profile = re.search(profile, prefill), re.search(profile, decode)
     if not p_profile or not d_profile or p_profile[1] != d_profile[1]:
         raise RuntimeError("MixHQ profile mismatched between prefill and decode")

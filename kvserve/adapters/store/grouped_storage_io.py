@@ -1,3 +1,5 @@
+# Modified by Hygon Information Technology Co., Ltd., 2026.
+
 """Atomic four-page objects for selected153; shared metadata is never orphaned.
 
 Only indices are host-resident. Native SSD uses Mooncake GPU-pointer GET/PUT;
@@ -26,7 +28,7 @@ def grouped_backend(Base):
         self.executor=self.base.executor;self.device=self.base.device
         self.backends=dict(self.base.backends)
         self.backends['kv']=SimpleNamespace(lock=self.lock,index=OrderedDict())
-        self.lib=C.CDLL(str(Path(os.environ['KVSERVE_DCU_NATIVE_DIR'])/'libstorage-group153.so'))
+        self.lib=C.CDLL(str(Path(os.environ['KVSERVE_HCU_NATIVE_DIR'])/'libstorage-group153.so'))
         self.pack=self.lib.storage_pack;self.pack.argtypes=[C.c_void_p]*3+[C.c_int,C.c_void_p];self.pack.restype=C.c_int
         self.unpack=self.lib.storage_unpack;self.unpack.argtypes=[C.c_void_p]*3+[C.c_int,C.c_int64,C.c_void_p,C.c_void_p];self.unpack.restype=C.c_int
         self.put_stream=torch.cuda.Stream();self.put_wire=torch.empty((8,BUNDLE),device='cuda',dtype=torch.uint8)

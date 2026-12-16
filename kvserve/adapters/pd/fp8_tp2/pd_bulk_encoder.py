@@ -1,3 +1,5 @@
+# Modified by Hygon Information Technology Co., Ltd., 2026.
+
 """Batch the existing selected153 32-page kernels without changing packet math.
 
 One graph encodes an entire P/D frame, compacts its packet bytes, then publishes
@@ -17,7 +19,7 @@ class BulkEncoder:
  def __init__(self,codec,max_pages,elide_qsa=False,source_rank=None):
   assert 1<=max_pages<=512
   self.codec=codec;self.stream=codec.stream;self.limit=max_pages;self.chunk=getattr(codec,"encoder_pages",32)
-  root=Path(os.environ['KVSERVE_DCU_NATIVE_DIR'])
+  root=Path(os.environ['KVSERVE_HCU_NATIVE_DIR'])
   self.lib=C.CDLL(str(root/'libpd-bulk-control.so'))
   self.ops=C.CDLL(str(root/'libpd-bulk-packet.so'))
   self.create=self.lib.lc67_control_create;self.create.argtypes=[];self.create.restype=P

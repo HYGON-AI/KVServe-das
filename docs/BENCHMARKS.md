@@ -2,6 +2,8 @@
 
 本页说明如何运行 SGLang 的 Raw／KVServe 三场景配对测试。模型质量测试和 vLLM 性能测试分别见 [质量评测](../quality-evaluation/README.md) 和 [vLLM 性能评测](../vllm-performance/README.md)。
 
+从 Git 检出后，先按[原生库构建说明](NATIVE_BUILD.md)生成运行目录。本页命令以该运行目录为根目录。
+
 ## 64K 默认配置
 
 | 场景 | 默认配置 | 旧版配置选项 |

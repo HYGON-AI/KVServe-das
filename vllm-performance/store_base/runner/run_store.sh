@@ -1,4 +1,5 @@
 #!/usr/bin/env bash
+# Modified by Hygon Information Technology Co., Ltd., 2026.
 # Store pairs for local NVMe and a real Mooncake CPU memory tier.
 set -euo pipefail
 root=$(cd "$(dirname "$0")/.." && pwd -P)
@@ -98,7 +99,7 @@ for arm in "${arms[@]}"; do
   tag="$suite-${scenario//_/-}-$arm"
   current="codex-realstore-$arm-$tag-$KVSERVE_RUN_ID"
   if [[ "$backend" == local_ssd ]]; then
-    current_volume="kvserve-dcu-ssd-$tag-$KVSERVE_RUN_ID"
+    current_volume="kvserve-hcu-ssd-$tag-$KVSERVE_RUN_ID"
   fi
   mark "launching $scenario $arm"
   STORAGE_BACKEND="$backend" ARM="$arm" RUN_TAG="$tag" PROOF_OBJECTS=0 TRACE_REQUESTS=1 \

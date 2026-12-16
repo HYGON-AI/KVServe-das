@@ -1,4 +1,5 @@
 # SPDX-License-Identifier: Apache-2.0
+# Modified by Hygon Information Technology Co., Ltd., 2026.
 
 from __future__ import annotations
 
@@ -532,7 +533,7 @@ class QuarkW4A4MXFp4MoE(QuarkMoEScheme):
             if dynamic_mxfp4_quant is None:
                 if _is_hcu:
                     raise NotImplementedError(
-                        "Online MXFP4 quantization for MoE is only supported on HCU devices."
+                        "Online MXFP4 quantization for MoE is unavailable on this HCU device."
                     )
                 raise NotImplementedError(
                     "Online MXFP4 quantization for MoE is only supported on AMD GPUs."
@@ -703,7 +704,9 @@ class QuarkW4A4MXFp4MoE(QuarkMoEScheme):
                 if layer._fp8_loaded_numel == total_target_numel:
                     if dynamic_mxfp4_quant is None:
                         raise NotImplementedError(
-                            "MXFP4 quantization for MoE is only supported on AMD GPUs."
+                            "MXFP4 quantization for MoE is unavailable on this HCU device."
+                            if _is_hcu
+                            else "MXFP4 quantization for MoE is only supported on AMD GPUs."
                         )
 
                     assert layer.w13_weight.device.type == "cuda"

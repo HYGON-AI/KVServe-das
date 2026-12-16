@@ -1,4 +1,4 @@
-# KVServe DCU：vLLM 0.28.1 + Mooncake Connector / Store + 可组合压缩算子
+# KVServe HCU：vLLM 0.28.1 + Mooncake Connector / Store + 可组合压缩算子
 
 基于 `current/source.git` 最新 `main`。**请克隆 Git，不要使用 2026-11-17 的旧 INT4 tar 包作为当前代码**。本样例保留 vLLM 原生 P/D/Store 的 key、页生命周期与调度；KVServe 独立负责可配置的 GPU 编码/解码。当前 HCU gfx936/Qwen3-8B/TP1 的四个固定 profile：
 
@@ -9,7 +9,7 @@
 | `mixhq4-bitpack4` | P0 MixHQ → P1 BitPack4 | 约 3.97× |
 | `hadamard-mixhq4-bitpack4` | **P0 Hadamard → P0 MixHQ → P1 BitPack4** | 约 3.97× |
 
-`src/kvserve_v1/compression/runtime/dcu/profiles.py`、`mixhq_pipeline.py` 和 `native_operators.py` 提供与 Mooncake 无关的固定算子工厂及编码/恢复事件接口。`operators/p0_hip/`、`operators/p1/` 保留真实 HIP kernel 源码，由 `operators/build_runtime.py` 在 HCU 运行镜像中编译。未知 profile 或 wire 不兼容会明确失败；不包含在线动态选择器。
+`src/kvserve_v1/compression/runtime/hcu/profiles.py`、`mixhq_pipeline.py` 和 `native_operators.py` 提供与 Mooncake 无关的固定算子工厂及编码/恢复事件接口。`operators/p0_hip/`、`operators/p1/` 保留真实 HIP kernel 源码，由 `operators/build_runtime.py` 在 HCU 运行镜像中编译。未知 profile 或 wire 不兼容会明确失败；不包含在线动态选择器。
 
 ## 当前仅有两个实验场景
 
@@ -64,7 +64,7 @@ bash tests/run_pd_smoke.sh mixhq4 pd-mixhq-01
 
 ## 历史 INT4 专项交付记录（保留）
 
-旧版 `KVServeMooncakeConnector` 接 P/D，`store_adapter.py` 接 Store。两者各自管理页生命周期、传输和缓冲区，把页号或经过校验的页地址交给 `kvserve_v1.compression.runtime.dcu.PagedRuntime`。历史 runtime 调用同一套 GPU 融合 INT4 算子，编码返回完成事件、payload 地址和长度，解码直接写回 BF16 KV 页。P/D 沿用 Mooncake 的握手、发送与确认，等写回完成才向调度器报告。Store 沿用 key、批量 PUT/GET 和缺块处理。
+旧版 `KVServeMooncakeConnector` 接 P/D，`store_adapter.py` 接 Store。两者各自管理页生命周期、传输和缓冲区，把页号或经过校验的页地址交给 `kvserve_v1.compression.runtime.hcu.PagedRuntime`。历史 runtime 调用同一套 GPU 融合 INT4 算子，编码返回完成事件、payload 地址和长度，解码直接写回 BF16 KV 页。P/D 沿用 Mooncake 的握手、发送与确认，等写回完成才向调度器报告。Store 沿用 key、批量 PUT/GET 和缺块处理。
 
 ## 代码增量
 
@@ -76,7 +76,7 @@ bash tests/run_pd_smoke.sh mixhq4 pd-mixhq-01
 | `vllm028/pd.py` | 新增 75 行，负责格式握手校验、压缩缓冲注册、发送和恢复。 |
 | `store/mooncake_adapter/store_adapter.py` | `+26/-73`，净减 47 行。启动器另有一行 `PYTHONPATH` 替换。 |
 | `vllm028/patch_connector.py`、`patch_store.py` | 分别 159、53 行，供构建时生成上述接入代码。 |
-| `src/kvserve_v1/compression/runtime/dcu/` | 共用接口 123 行。底下的分页编码、分页恢复、原生提交及构建脚本共 560 行，复用原 INT4 实现。 |
+| `src/kvserve_v1/compression/runtime/hcu/` | 共用接口 123 行。底下的分页编码、分页恢复、原生提交及构建脚本共 560 行，复用原 INT4 实现。 |
 | `vllm028/hcu_compat/` | 沿用 3 个旧版 HCU 插件兼容文件，共 443 行。通过挂载加载，含针对 `TransferTopology` 的运行时兼容钩子。 |
 
 上游 `vllm/` 核心源码的文件变更为 **0**。模型、attention、scheduler、KV cache manager 文件均原样使用。P/D 通过外部 connector 入口启用，HCU 兼容钩子只在测试进程内加载。
@@ -85,8 +85,8 @@ bash tests/run_pd_smoke.sh mixhq4 pd-mixhq-01
 
 | 路径 | 源码入口 | 适用范围 |
 |---|---|---|
-| 融合 INT4（runtime profile=`int4-g128`） | `src/kvserve_v1/compression/runtime/dcu/` | 本次两端测使用。BF16 页直接编码到 INT4，读回时融合反量化和分页写回。gfx936、Qwen3-8B 的 36 层全注意力固定页，TP1，64 token/页。 |
-| 分组 INT8（runtime profile=`int8-g128`） | `src/kvserve_v1/compression/runtime/dcu/int8_runtime.py` | 同页布局、分组 INT8，GPU 完成事件；目前是正确性样例，未做 HIP 融合或性能归因。 |
+| 融合 INT4（runtime profile=`int4-g128`） | `src/kvserve_v1/compression/runtime/hcu/` | 本次两端测使用。BF16 页直接编码到 INT4，读回时融合反量化和分页写回。gfx936、Qwen3-8B 的 36 层全注意力固定页，TP1，64 token/页。 |
+| 分组 INT8（runtime profile=`int8-g128`） | `src/kvserve_v1/compression/runtime/hcu/int8_runtime.py` | 同页布局、分组 INT8，GPU 完成事件；目前是正确性样例，未做 HIP 融合或性能归因。 |
 | MixHQ＋LC D128 | `operators/mixhq_lc_d128/` | 同事实测完整 16 MiB 往返 65.41 GB/s，包含联合 K/V 前端、LC 编解码及融合恢复。对应 `evidence/mixhq-lc-d128.json` 的 `ingress-scan-broadcast-tail`。 |
 | MixHQ＋LC D256 | `operators/mixhq_lc_d256/` | 同事实测真实 Qwen3.8 BF16 子集，16 MiB、8 层、1 本地 KV head，九轮 67.29 GB/s。包含 V 页基址优化、LC 编码、融合恢复和原生提交。对应 `evidence/mixhq-lc-d256.json`。 |
 | P1 独立算子 | `operators/p1/` | 当前独立入口为 BitPack、BitUnpack 及 Cascaded 的已验收方向。DCT/Haar、码本和旧基础路径在备用档案中。 |
@@ -119,7 +119,7 @@ python3 vllm028/check_pd.py http://f14r2n18:18660 http://f14r2n19:18661 \
   http://f14r2n18:19660 run/test-pd-01/results.json
 ```
 
-保存两端 Docker 日志到 P/D 运行目录后，运行 `verify_pd_logs.py results.json prefill.log decode.log`，逐请求核对压缩发送与恢复。结束时只停止 `codex-kvsruntime-<tag>-prefill/decode` 这两个测试容器，保留 Slurm 作业。`prepare.sh` 会校验 `archive/20261117/` 中的 Store 交接包并在工作副本生成适配器。该包提供已有的 Store 和复测脚本，实际压缩从当前版本的 `src/` 加载。模型和镜像使用 SCNet 已有版本。
+保存两端 Docker 日志到 P/D 运行目录后，运行 `verify_pd_logs.py results.json prefill.log decode.log`，逐请求核对压缩发送与恢复。结束时只停止 `codex-kvsruntime-<tag>-prefill/decode` 这两个测试容器，保留 Slurm 作业。`prepare.sh` 会校验 `KVSERVE_STORE_HANDOFF_DIR` 中的 Store 交接包（默认为 `${KVSERVE_SHARED_DIR:-/srv/kvserve}/vllm-performance-dependencies`）并在工作副本生成适配器。该包提供已有的 Store 和复测脚本，实际压缩从当前版本的 `src/` 加载。模型和镜像使用 SCNet 已有版本。
 
 ## 验证
 

@@ -6,7 +6,7 @@ set -euo pipefail
 : "${RUN_TAG:?fresh unique tag}"
 [[ "$RUN_TAG" =~ ^[a-z0-9-]+$ ]]
 work=$(cd "$(dirname "$0")/.." && pwd -P)
-image=kvserve-dcu:0.28.1-gfx936-sdp-native-20261103-v23
+image=${KVSERVE_VLLM_IMAGE:-sha256:58279db9e5bb9fe6c0e5c682c7be4c1987eca3102081e82f6c3a241a7c702e6f}
 model=/srv/kvserve/models/Qwen3-8B
 profile=${KVSERVE_PROFILE:-int4-g128}
 case "$profile" in
@@ -20,10 +20,10 @@ active=${ACTIVE_KV_BYTES:-12884901888}
 batch=${HBM_BATCH_SIZE:-8}
 [[ "$budget" =~ ^[0-9]+$ && "$active" =~ ^[0-9]+$ && "$batch" =~ ^[0-9]+$ ]]
 [[ "$active" -lt "$budget" && "$batch" -ge 1 && "$batch" -le 16 ]] || exit 2
-[[ -r "$model/config.json" && -r "$work/hbm_capacity/unified_store.py" && -r "$work/kvserve_v1/compression/runtime/dcu/profiles.py" ]]
+[[ -r "$model/config.json" && -r "$work/hbm_capacity/unified_store.py" && -r "$work/kvserve_v1/compression/runtime/hcu/profiles.py" ]]
 if [[ "$profile" == *mixhq* ]]; then
-  compgen -G "$work/native/kvserve_dcu_p0_hip_ops*.so" >/dev/null || exit 2
-  [[ -r "$work/native/libkvserve_dcu_p1_bitpack4.so" ]] || exit 2
+  compgen -G "$work/native/kvserve_hcu_p0_hip_ops*.so" >/dev/null || exit 2
+  [[ -r "$work/native/libkvserve_hcu_p1_bitpack4.so" ]] || exit 2
 fi
 if docker inspect "$name" >/dev/null 2>&1; then
   echo "container already exists: $name" >&2; exit 2

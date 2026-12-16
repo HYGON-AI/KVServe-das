@@ -1,3 +1,5 @@
+# Modified by Hygon Information Technology Co., Ltd., 2026.
+
 """Sparse-attention backend for Qwen4-Exp models with an indexer.
 
 The backend is installed as the full-attention side of Qwen4-Exp's hybrid backend;
@@ -2031,7 +2033,7 @@ class QwenSparseAttnBackend(AttentionBackend):
                 and valid_counts.is_contiguous()
                 and getattr(torch.cuda.get_device_properties(q.device), "gcnArchName", "").split(":")[0] == "gfx936")
         if packed_decode_ok and batch == 1 and _qsa_os.getenv("QWEN_QSA_SINGLE_COUNT") == "1":
-            from sglang.srt.layers.attention.qsa_decode_dcu import one_row_counts
+            from sglang.srt.layers.attention.qsa_decode_hcu import one_row_counts
             one_row_counts(sequence_lens, topk_indices, valid_counts, cu_seqlens_k)
         else:
             qwen_sparse_fa2_cu_seqlens_triton(
@@ -2064,7 +2066,7 @@ class QwenSparseAttnBackend(AttentionBackend):
             k_buffer.device,
         )
         if packed_decode_ok and packed_k.is_contiguous() and packed_v.is_contiguous():
-            from sglang.srt.layers.attention.qsa_decode_dcu import packed_decode
+            from sglang.srt.layers.attention.qsa_decode_hcu import packed_decode
             if not globals().get("_store14_seen",False):
                 globals()["_store14_seen"]=True
                 print("STORE_MODEL_HIT QSA",flush=True)

@@ -1,4 +1,5 @@
 #!/bin/bash
+# Modified by Hygon Information Technology Co., Ltd., 2026.
 set -euo pipefail
 here=$(cd -- "$(dirname -- "${BASH_SOURCE[0]}")" && pwd)
 ops=$(cd -- "$here/.." && pwd)
@@ -14,6 +15,6 @@ done
 restore=(-DPACKET_MODE=1 -DLUT_KEY=1 -DLUT_VALUE=1 -DREGISTER_VALUE=1
   -DFRAME_SCAN=1 -DINGRESS_MODE=1 -DLC_LAYOUT=1 -DRESTORE_ORDER=2 -DREGISTER_KEY=1 -DRESTORE_OCC=3)
 "$hipcc" "${common[@]}" "${restore[@]}" "$here/compact140.hip" -o "$out/libmain140-compact3.so" > "$out/restore.build.log" 2>&1
-"$hipcc" "${common[@]}" "$here/qpack133.hip" -o "$out/libtransfer133-qpack.so" > "$out/qpack.build.log" 2>&1
+"$hipcc" "${common[@]}" -DPACKET_MODE=1 "$here/qpack133.hip" -o "$out/libtransfer133-qpack.so" > "$out/qpack.build.log" 2>&1
 (cd -- "$out" && sha256sum *.so > SHA256SUMS)
-echo 'Built private candidates only. Published measured libraries were not replaced; GPU validation is still required.'
+echo 'Built private candidates only. GPU validation is still required.'

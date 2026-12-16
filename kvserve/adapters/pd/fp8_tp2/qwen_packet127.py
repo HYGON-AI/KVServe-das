@@ -1,3 +1,5 @@
+# Modified by Hygon Information Technology Co., Ltd., 2026.
+
 """P/D framing for the verified 12-layer FP8 main-KV + QSA codec.
 
 The codec math and packet contents are unchanged from v127. This adapter only
@@ -53,33 +55,33 @@ class PacketFrames:
         self.desc=mapped_pointer(self.host)
         self.desc_numpy=self.host.numpy()
         self.values=(C.c_int64*(self.max_pages*2)).from_address(self.host.data_ptr())
-        self.lib=C.CDLL(str(Path(os.environ['KVSERVE_DCU_NATIVE_DIR'])/('libpd-packet-copy-bulk.so' if os.environ.get('KVSERVE_PD_BULK_ENCODE')=='1' or self.max_pages==512 else 'libpd-packet-copy.so')))
+        self.lib=C.CDLL(str(Path(os.environ['KVSERVE_HCU_NATIVE_DIR'])/('libpd-packet-copy-bulk.so' if os.environ.get('KVSERVE_PD_BULK_ENCODE')=='1' or self.max_pages==512 else 'libpd-packet-copy.so')))
         self.copy=bind(self.lib,'pd_copy_packets',[P,P,P,I,I,I,I,P])
         self.profile=[FORMAT,layers,levels,self.max_pages,CAPACITY]
         self.rows=rows
         self.elide_qsa=os.environ.get('KVSERVE_HETERO_QSA_ELIDE')=='1' and rank==4
         if self.elide_qsa:
-            self.qsa_elide_lib=C.CDLL(str(Path(os.environ['KVSERVE_DCU_NATIVE_DIR'])/'libpd-qsa-elide.so'))
+            self.qsa_elide_lib=C.CDLL(str(Path(os.environ['KVSERVE_HCU_NATIVE_DIR'])/'libpd-qsa-elide.so'))
             self.qsa_copy=bind(self.qsa_elide_lib,'pd_copy_without_qsa',[P,P,P,I,I,I,I,P])
             self.qsa_elide_wire=torch.empty_like(runtime.wire)
         self.unpack_t16_enabled=os.getenv('KVSERVE_PD_UNPACK_T16')=='1'
         self.unpack_large=None
         if self.unpack_t16_enabled:
-            self.unpack_lib=C.CDLL(str(Path(os.environ['KVSERVE_DCU_NATIVE_DIR'])/'libpd-unpack-tiles.so'))
+            self.unpack_lib=C.CDLL(str(Path(os.environ['KVSERVE_HCU_NATIVE_DIR'])/'libpd-unpack-tiles.so'))
             self.unpack_t16=bind(self.unpack_lib,'pd_unpack_t16',[P,P,P,I,I,I,I,I,P])
             if os.getenv('KVSERVE_PD_UNPACK_STRIDE')=='1':
-                self.unpack_large_lib=C.CDLL(str(Path(os.environ['KVSERVE_DCU_NATIVE_DIR'])/'libpd-unpack-flow.so'))
+                self.unpack_large_lib=C.CDLL(str(Path(os.environ['KVSERVE_HCU_NATIVE_DIR'])/'libpd-unpack-flow.so'))
                 self.unpack_large=bind(self.unpack_large_lib,'pd_unpack_stride',[P,P,P,I,I,I,I,I,P])
         self.frameprep = None
         if self.unpack_t16_enabled and os.getenv('KVSERVE_PD_FRAMEPREP') == '1':
-            self.frameprep_lib = C.PyDLL(str(Path(os.environ['KVSERVE_DCU_NATIVE_DIR'])/'libpd-frameprep.so'))
+            self.frameprep_lib = C.PyDLL(str(Path(os.environ['KVSERVE_HCU_NATIVE_DIR'])/'libpd-frameprep.so'))
             self.frameprep = bind(self.frameprep_lib, 'kvserve_prepare_frame', [C.py_object,P,I,I,I,C.c_int64])
         self.serial_restore_slots=os.getenv('KVSERVE_PD_RESTORE_SERIAL_SLOT')=='1'
         self.pairprep=None
         from fp8_headmix_base127 import OPTIONS
         if (os.getenv('KVSERVE_PD_PAIRPREP')=='1' and self.serial_restore_slots
                 and {'mapped','restore_async','hostfast'}.issubset(OPTIONS) and 'graph' not in OPTIONS):
-            self.pairprep_lib=C.PyDLL(str(Path(os.environ['KVSERVE_DCU_NATIVE_DIR'])/'libpd-pairprep.so'))
+            self.pairprep_lib=C.PyDLL(str(Path(os.environ['KVSERVE_HCU_NATIVE_DIR'])/'libpd-pairprep.so'))
             self.pairprep=bind(self.pairprep_lib,'kvserve_prepare_pairs',[C.py_object,P,I,C.c_int64,C.c_int64])
         self.bulk=None
         if os.environ.get('KVSERVE_PD_BULK_ENCODE')=='1':

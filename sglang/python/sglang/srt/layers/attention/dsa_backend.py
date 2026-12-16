@@ -1,3 +1,5 @@
+# Modified by Hygon Information Technology Co., Ltd., 2026.
+
 from __future__ import annotations
 
 import inspect
@@ -199,7 +201,9 @@ if _is_hip:
         from aiter.mla import mla_decode_fwd, mla_prefill_fwd  # noqa: F401
     except ImportError:
         print(
-            "aiter is AMD specific kernel library. Please make sure aiter is installed on your AMD device."
+            "Please make sure aiter is installed on your HCU device."
+            if _is_hcu
+            else "aiter is AMD specific kernel library. Please make sure aiter is installed on your AMD device."
         )
 elif _is_hcu:
     from sglang.srt.layers.attention.flashattention_interface import (

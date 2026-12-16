@@ -1,3 +1,5 @@
+# Modified by Hygon Information Technology Co., Ltd., 2026.
+
 """Optional D-side KVServe adapter for the fixed FP8 128K request.
 Bind once, before receiving the nine frames. Acquire only at the original
 handoff after the two main owners finish. Do not release ordinary state gates
@@ -22,7 +24,7 @@ class SelectedHistory:
                 raise ValueError('independent owner destinations')
         for name,want in (('read93.so','263b72443ceb9b0dc3818fbc1351309e9eccbae2bc2c1a0f7884aab0427d8947'),
                           ('read95.so','8a41c260926558ab377fc06a9c7084aa9c380697583f4a4d00a4bd89484b7b7d')):
-            if hashlib.sha256((Path(os.environ['KVSERVE_DCU_NATIVE_DIR'])/name).read_bytes()).hexdigest()!=want:
+            if hashlib.sha256((Path(os.environ['KVSERVE_HCU_NATIVE_DIR'])/name).read_bytes()).hexdigest()!=want:
                 raise ValueError('unverified '+name)
         self.peer=owner4
         self.expand=Expand95()

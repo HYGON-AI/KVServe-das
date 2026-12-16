@@ -1,3 +1,5 @@
+# Modified by Hygon Information Technology Co., Ltd., 2026.
+
 """Private submission-path candidate; identical GPU graph and completion semantics."""
 from fp8_headmix_base127 import *
 import fp8_headmix_base127 as B
@@ -32,7 +34,7 @@ class LC67Codec(FastCodec):
     group_metadata=True
     def __init__(self,groups,stream,head_levels=None):
         super().__init__(groups,stream,head_levels)
-        root=Path(os.environ['KVSERVE_DCU_NATIVE_DIR'])
+        root=Path(os.environ['KVSERVE_HCU_NATIVE_DIR'])
         self.packet127=C.CDLL(str(root/os.environ.get('TRANSFER_PACKET_LIB','libgroup127-packet.so')))
         self.finish_packet=bind(self.packet127,'headmix_finish_packetfast',[P]*10+[I,I,P])
     def restore_resident(self,*args):raise NotImplementedError('Grouped four-page wire format is private; storage adapter not integrated')

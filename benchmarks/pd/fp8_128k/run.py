@@ -1,3 +1,4 @@
+# Modified by Hygon Information Technology Co., Ltd., 2026.
 """Reproduce the qualified FP8/v49 D workload directly from this delivery."""
 from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
@@ -36,10 +37,11 @@ def verify_device():
     require('No KFD PIDs currently running!' in txt,'TP8 requires eight free cards: '+txt[-570:])
     require(check(['docker','image','inspect',IMAGE,'--format','{{.Id}}']).decode().strip()==IMAGE,'image mismatch')
 def materialize(c,role):
+    manifest=json.loads((ROOT/'MANIFEST.json').read_bytes())
+    require('native_build' not in manifest, 'Build the runtime first: python3 benchmarks/prepare_native.py /new/runtime; run from /new/runtime')
     folder=Path(resolve('@local@',c,role))
     folder.mkdir(mode=0o700,exist_ok=False)
     (folder/'owner').write_text(c['nonce'])
-    manifest=json.loads((ROOT/'MANIFEST.json').read_bytes())
     require(sha(ROOT/'MANIFEST.json')==c['source_manifest_sha256'],'source changed')
     mapping=json.loads((ROOT/'kvserve/FILE_MAP.json').read_bytes())['pd_fp8_128k']
     require(set(mapping)==set(CONFIG['runtime']),'runtime map mismatch')
@@ -184,6 +186,8 @@ def main():
     ap.add_argument('--tp',type=int,choices=[8],default=8)
     ap.add_argument('--execute',action='store_true')
     a=ap.parse_args()
+    if a.execute and 'native_build' in json.loads((ROOT/'MANIFEST.json').read_bytes()):
+        ap.error('Run python3 benchmarks/prepare_native.py /new/runtime first, then launch from /new/runtime')
     if a.execute and (os.name=='nt' or not a.job_id.isdigit() or sys.flags.optimize):
         ap.error('Use Linux with --job-id and Python checks enabled')
     if a.node==a.decode_node or any(not re.fullmatch(r'[A-Za-z0-9][\w.-]{0,48}',s) for s in (a.node,a.decode_node,a.tag)):

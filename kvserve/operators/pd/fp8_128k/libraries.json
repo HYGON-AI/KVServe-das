@@ -11,7 +11,8 @@
     ],
     "sha256": "c7282fa1335d27233781f12b2c416700370a2d598dc6f9f277158955e66e2019",
     "runtime": "kvserve/native/pd/fp8_128k/packet127-native/active105.so",
-    "elf_sha256": "c6575878ccc63ec552004880d90dafe6184690a4f1db8b518194ebf2a0d49582"
+    "elf_sha256": "c6575878ccc63ec552004880d90dafe6184690a4f1db8b518194ebf2a0d49582",
+    "exports_sha256": "4b78eabc86d253fe67b510edfc14b263691e58f54c295cef37c96310148bb20b"
   },
   "cemit.so": {
     "source": "cemit.hip",
@@ -25,7 +26,8 @@
     ],
     "sha256": "4fc69a2e9cd64d6ac6425950d0bfdc3faf85d55ecd82fdbfa62b519877563ab0",
     "runtime": "kvserve/native/pd/fp8_128k/packet127-native/cemit.so",
-    "elf_sha256": "e3bcd87f52637b716f7b418c98631790b0ba83f36a772a5c0daeb73d46c91254"
+    "elf_sha256": "e3bcd87f52637b716f7b418c98631790b0ba83f36a772a5c0daeb73d46c91254",
+    "exports_sha256": "804cd043a86c7bc1443bb52b573b330a691bbf045a49aa8bc773ea1bf1b985c6"
   },
   "early1.so": {
     "source": "early1.hip",
@@ -39,7 +41,8 @@
     ],
     "sha256": "f77214647ec61c00631fd06fb85db9a6f8d89f5e83f8b9ded7545acbecabfa94",
     "runtime": "kvserve/native/pd/fp8_128k/packet127-native/early1.so",
-    "elf_sha256": "9377ed8f5fb541d6c342912fb75cd19a7400824c26c950b52bc9e13718b2ecdd"
+    "elf_sha256": "9377ed8f5fb541d6c342912fb75cd19a7400824c26c950b52bc9e13718b2ecdd",
+    "exports_sha256": "76b70a1b96a721ed1ed32941977137d0b7f87dfd48e16e991fbec2762aaf4ac4"
   },
   "early2.so": {
     "source": "early2.hip",
@@ -53,7 +56,8 @@
     ],
     "sha256": "ff379dad02409d80df0ed5dd9aa6117c60a01075b6099adb57d05f9f4a0c4ceb",
     "runtime": "kvserve/native/pd/fp8_128k/packet127-native/early2.so",
-    "elf_sha256": "bb3cc338a79fb621d3131dc1c49aba96f0a07f1fd41477672c36e6551074eaa6"
+    "elf_sha256": "bb3cc338a79fb621d3131dc1c49aba96f0a07f1fd41477672c36e6551074eaa6",
+    "exports_sha256": "76b70a1b96a721ed1ed32941977137d0b7f87dfd48e16e991fbec2762aaf4ac4"
   },
   "expand89.so": {
     "source": "expand89.hip",
@@ -67,7 +71,8 @@
     ],
     "sha256": "1e167fbcf6a30669104811acf383863d8277d0724c982105e1b89fe9e91f9268",
     "runtime": "kvserve/native/pd/fp8_128k/packet127-native/expand89.so",
-    "elf_sha256": "8fa7cb08232c82289135c320da92ad802310118f64691c30e759e617d496f8a2"
+    "elf_sha256": "8fa7cb08232c82289135c320da92ad802310118f64691c30e759e617d496f8a2",
+    "exports_sha256": "a8d87d5178ac8ab7024246bcf67549bcc5ccd5e08d98ad05a0c89dd5f5b0599e"
   },
   "fetch100.so": {
     "source": "fetch100.hip",
@@ -79,9 +84,10 @@
       "-shared",
       "--offload-arch=gfx936"
     ],
-    "sha256": "6eb690d9a4498f2a6251303f7023ffdb79bdb5d32fffa087fb3d165fbd7d5aa4",
+    "sha256": "2d13ad686e559decb22bfa3dbb0bddf0dea9731d7d8d95ba80927632bad29b4e",
     "runtime": "kvserve/native/pd/fp8_128k/packet127-native/fetch100.so",
-    "elf_sha256": "dc7a354b4fe8f34a50aa8f0134757f6f6bd4c822c751a9952007a194c7e69b20"
+    "elf_sha256": "dc7a354b4fe8f34a50aa8f0134757f6f6bd4c822c751a9952007a194c7e69b20",
+    "exports_sha256": "5f33290fc8066477e43de6c831c43f3d78e1ade3481725a54acfaafc9121dd3b"
   },
   "flat.so": {
     "source": "flat.hip",
@@ -95,7 +101,8 @@
     ],
     "sha256": "551c98ab80b9c10935664dfc250d4a5f151bf9933d84049508c33eff19b110e0",
     "runtime": "kvserve/native/pd/fp8_128k/packet127-native/flat.so",
-    "elf_sha256": "9da6d9617fff366b43b8fb672a0abab451fcdbcc967a8440d332615f19b9b467"
+    "elf_sha256": "9da6d9617fff366b43b8fb672a0abab451fcdbcc967a8440d332615f19b9b467",
+    "exports_sha256": "82f4c72b551e090fbc5e486275dc74518228d39378f3b9f4bb7cd2c6b7dd96a4"
   },
   "libpd-direct-restore.so": {
     "source": "direct_restore.hip",
@@ -119,7 +126,8 @@
     ],
     "sha256": "014b6725e3162234b188eb8162d34d2507a14d6c344e5b387f5b98694024077a",
     "runtime": "kvserve/native/pd/fp8_128k/packet127-native/libpd-direct-restore.so",
-    "elf_sha256": "79aeb3024610a5df46194e313c597f3a4353d65288f8c9a1f66de4b5f9eb344b"
+    "elf_sha256": "79aeb3024610a5df46194e313c597f3a4353d65288f8c9a1f66de4b5f9eb344b",
+    "exports_sha256": "7a7d7794ba797dc25b8ccd1d610425d0e2b6f42fd9c54a935cd025554dc03f68"
   },
   "libpd-frameprep.so": {
     "source": "frame_descriptor.cpp",
@@ -132,7 +140,8 @@
     ],
     "sha256": "d2b811ad6d3dfff17c6813cffe826b6cb0df4f45ee4f206136450d85a325e420",
     "runtime": "kvserve/native/pd/fp8_128k/packet127-native/libpd-frameprep.so",
-    "elf_sha256": "5fe9ed6210600ccf74c9d13528612d66c6bb03afdcd57d40144aa9757ce674ea"
+    "elf_sha256": "5fe9ed6210600ccf74c9d13528612d66c6bb03afdcd57d40144aa9757ce674ea",
+    "exports_sha256": "c303a4b6a0a488cd314991ca456b0a39e0b84f2e58c67ff4b5c244931f87397c"
   },
   "libpd-gdn-fused.so": {
     "source": "gdn_fused.hip",
@@ -146,7 +155,8 @@
     ],
     "sha256": "5d9d0adf01306d0ea3f1a3a995a29ffdf4934241dfdd9cfd809111101c480b3c",
     "runtime": "kvserve/native/pd/fp8_128k/packet127-native/libpd-gdn-fused.so",
-    "elf_sha256": "a002b4ec3fdf2b59443521c7980e4b7302ce8eadac3f42561c0149359173ef9b"
+    "elf_sha256": "a002b4ec3fdf2b59443521c7980e4b7302ce8eadac3f42561c0149359173ef9b",
+    "exports_sha256": "4aca77a85f73efd8ced295f6a48a24502543961978f5c8c89ae0911e0996944c"
   },
   "libpd-lcwrite-restore.so": {
     "source": "key_swizzled_restore.hip",
@@ -171,7 +181,8 @@
     ],
     "sha256": "0d976895ca3a6fc19b2b8c63a7377cc268b3e9eff483066308f3705493c03e2c",
     "runtime": "kvserve/native/pd/fp8_128k/packet127-native/libpd-lcwrite-restore.so",
-    "elf_sha256": "bffdc2ca54885156fe50b40edb2adc4da17259d6acfc2aaf0c68b1589c707a8a"
+    "elf_sha256": "bffdc2ca54885156fe50b40edb2adc4da17259d6acfc2aaf0c68b1589c707a8a",
+    "exports_sha256": "a8086d05a6aad52d800e89d5be0fe722c275e3ae903496baa885d5bd45364e36"
   },
   "libpd-pack-stripe.so": {
     "source": "pack_stripe.hip",
@@ -184,7 +195,8 @@
     ],
     "sha256": "280fc58a5a64b70e694e708917c6b8a37f03e20cefd67527c0055b7c5c95362f",
     "runtime": "kvserve/native/pd/fp8_128k/packet127-native/libpd-pack-stripe.so",
-    "elf_sha256": "affa6a7013601cbb9fd714729b80e2f57b23319b630697f822b14b1d953f4ebc"
+    "elf_sha256": "affa6a7013601cbb9fd714729b80e2f57b23319b630697f822b14b1d953f4ebc",
+    "exports_sha256": "21ecb49333e40c124099ace9413fda968cbc7809ee34abc9b7a1c08e2b32055d"
   },
   "libpd-pairprep.so": {
     "source": "page_pairs.cpp",
@@ -197,7 +209,8 @@
     ],
     "sha256": "188038cd37a4ce5e0eea9fcbb928856ab1d3a353f8f3d43d4547726271425a7b",
     "runtime": "kvserve/native/pd/fp8_128k/packet127-native/libpd-pairprep.so",
-    "elf_sha256": "11c914275116ecc4e27d3341ada7f81066c62873f9fb5703af2a21185be9b8d2"
+    "elf_sha256": "11c914275116ecc4e27d3341ada7f81066c62873f9fb5703af2a21185be9b8d2",
+    "exports_sha256": "ed05bd30deafc79593c7fd2c8ee4b8fea777799fda507ff7872198585e201eee"
   },
   "libpd-qsa-elide.so": {
     "source": "qsa_elide.hip",
@@ -211,7 +224,8 @@
     ],
     "sha256": "43ceef1d053210fda59dfae7f97bdae0476205eb3f343e89d2113a44d8079feb",
     "runtime": "kvserve/native/pd/fp8_128k/packet127-native/libpd-qsa-elide.so",
-    "elf_sha256": "cd8a49e32520d77f348619cacf852de3881f0e9aad6b457ac10ef2f54c6d0907"
+    "elf_sha256": "cd8a49e32520d77f348619cacf852de3881f0e9aad6b457ac10ef2f54c6d0907",
+    "exports_sha256": "78ae0c0088781e3f8046596906ba196e8c83c408ead980ac21151153355c486e"
   },
   "libpd-sendprep.so": {
     "source": "sendprep.cpp",
@@ -224,7 +238,8 @@
     ],
     "sha256": "7c11b30638b00de8069340d10022e7bd660b638fccac49225cbabea6a74cc8bc",
     "runtime": "kvserve/native/pd/fp8_128k/packet127-native/libpd-sendprep.so",
-    "elf_sha256": "aa1a7293bd2c675e002dd47bbaf5312dac49706a49c8dba9d1cb65d303e5aa03"
+    "elf_sha256": "aa1a7293bd2c675e002dd47bbaf5312dac49706a49c8dba9d1cb65d303e5aa03",
+    "exports_sha256": "3ce9a8b6c06c0b7424f174e76bb8ddb82cb19a6a7ef53c69c8fc2f685f354070"
   },
   "libpd-unpack-flow.so": {
     "source": "unpack_flow.hip",
@@ -237,7 +252,8 @@
     ],
     "sha256": "1554cd9d9af4f148cfdc0efc6ce885dea57981591cc7c65011222701aff71d98",
     "runtime": "kvserve/native/pd/fp8_128k/packet127-native/libpd-unpack-flow.so",
-    "elf_sha256": "815184e17a9dda3621c734f7eb7e76eb84eb03548db9decc5890343086de4f21"
+    "elf_sha256": "815184e17a9dda3621c734f7eb7e76eb84eb03548db9decc5890343086de4f21",
+    "exports_sha256": "4d11bf64077367883c401f09b491fc771a771bee333d0652463f09e4eb0df051"
   },
   "libpd-unpack-tiles.so": {
     "source": "unpack_tiles.hip",
@@ -251,7 +267,8 @@
     ],
     "sha256": "fdae56daee73b1cea3130b5ef7878b13c118ccd5caa7733f94cb60d2b8f89264",
     "runtime": "kvserve/native/pd/fp8_128k/packet127-native/libpd-unpack-tiles.so",
-    "elf_sha256": "ea24f96354f41640a565ba0508670fc6b0d46cb70459a3d770467324169027cc"
+    "elf_sha256": "ea24f96354f41640a565ba0508670fc6b0d46cb70459a3d770467324169027cc",
+    "exports_sha256": "d85d475dad19992ef51ee07c23decf4bb3cfcd0d7d5dc0eb0061dd91b57a2233"
   },
   "libpd-wide-key.so": {
     "source": "key.hip",
@@ -265,7 +282,8 @@
     ],
     "sha256": "78378d8fda1d1d16661fd42c4ac588e4166e0c22ba6a1b3d8bb86898dddf7163",
     "runtime": "kvserve/native/pd/fp8_128k/packet127-native/libpd-wide-key.so",
-    "elf_sha256": "4c55482ede4eec086e2ce9aed7c83d69d1e35fb5cf9b31cab8981d8623842f60"
+    "elf_sha256": "4c55482ede4eec086e2ce9aed7c83d69d1e35fb5cf9b31cab8981d8623842f60",
+    "exports_sha256": "52147e7e7bfed0f542b9b71e05d145a30fcef787a564e4f09bdd1eae510edf5f"
   },
   "libpd-wide-mixed.so": {
     "source": "mixed.hip",
@@ -279,7 +297,8 @@
     ],
     "sha256": "77159d963df9358e28d2817373b7f1adfc5fbfc3cd2e30b2385997b8aae38b36",
     "runtime": "kvserve/native/pd/fp8_128k/packet127-native/libpd-wide-mixed.so",
-    "elf_sha256": "7f112e83457f7023fe9f620de6cff163bea6d0b4c31346875491585c039de8e4"
+    "elf_sha256": "7f112e83457f7023fe9f620de6cff163bea6d0b4c31346875491585c039de8e4",
+    "exports_sha256": "376f3e0128f0a3ddf98e9ec1ea2e3ff5da4bc2fa14f5ae3bda5ee11b8d55a0df"
   },
   "libpd-wide-packet.so": {
     "source": "packet.hip",
@@ -294,7 +313,8 @@
     ],
     "sha256": "60e14ad6fc640497d160683a1f807c845226f989ff61e826f24d45f989bfd07a",
     "runtime": "kvserve/native/pd/fp8_128k/packet127-native/libpd-wide-packet.so",
-    "elf_sha256": "b01e4f7f0c9031c52dc80870bacbf340454c4247739cb18edb3bb596a8099877"
+    "elf_sha256": "b01e4f7f0c9031c52dc80870bacbf340454c4247739cb18edb3bb596a8099877",
+    "exports_sha256": "fd037426cbdca79f0024644203314d27f95d2dce11d710709b7ffebc1814e8a2"
   },
   "p65m49.so": {
     "source": "p65m49.hip",
@@ -308,7 +328,8 @@
     ],
     "sha256": "a47ecd9b095d8e30f7c69a40d8f7a592e625b9021ef6ab143759b41acbe5a4e5",
     "runtime": "kvserve/native/pd/fp8_128k/packet127-native/p65m49.so",
-    "elf_sha256": "8029a075879672f85cd8917cd09e71666d67c56669cc344a73deb61c9229b733"
+    "elf_sha256": "8029a075879672f85cd8917cd09e71666d67c56669cc344a73deb61c9229b733",
+    "exports_sha256": "9ac6d0307c91660498d68c033da06bd23b28d0aa83fc1920c08cad300ca22f0a"
   },
   "pkvs.so": {
     "source": "pkvs.hip",
@@ -322,7 +343,8 @@
     ],
     "sha256": "db34dc6f25aacd1ecba68a00bc5027f40b6e31ece281ffd5b8cbb96463ad2d3c",
     "runtime": "kvserve/native/pd/fp8_128k/packet127-native/pkvs.so",
-    "elf_sha256": "c5711263a62e56d8fae2dc4b36fa10d951526c035d4dfaaa831bffb27b117931"
+    "elf_sha256": "c5711263a62e56d8fae2dc4b36fa10d951526c035d4dfaaa831bffb27b117931",
+    "exports_sha256": "970c708d99c2e2638c4bb088de1fdd3fadb275eb3d695172db14c38e41fcb685"
   },
   "post14v4.so": {
     "source": "post14v4.hip",
@@ -336,7 +358,8 @@
     ],
     "sha256": "67ea093dffcd1a7c371cbbb778d885db47b23d904e1e670cfe7882f7f8e6bcf5",
     "runtime": "kvserve/native/pd/fp8_128k/packet127-native/post14v4.so",
-    "elf_sha256": "725e9ff9fcd93b9afe0d2125a5742da7148ce3373021a473daec8d06c6d39c67"
+    "elf_sha256": "725e9ff9fcd93b9afe0d2125a5742da7148ce3373021a473daec8d06c6d39c67",
+    "exports_sha256": "3b54d96af3aa41dc1969f9cafb4d3f3c71aaea30eb8c9630a6cc23ab083a153c"
   },
   "q12emit.so": {
     "source": "q12safe.hip",
@@ -350,7 +373,8 @@
     ],
     "sha256": "93d3f6e3a26ad6c7cd4d03b5ecbc1f90ddd4a89fd1080499082002c248accc62",
     "runtime": "kvserve/native/pd/fp8_128k/packet127-native/q12emit.so",
-    "elf_sha256": "2ed44a40e89ba323e39d6dedfcc38914dea268b78ac145ea5e0ec1f7082161d2"
+    "elf_sha256": "2ed44a40e89ba323e39d6dedfcc38914dea268b78ac145ea5e0ec1f7082161d2",
+    "exports_sha256": "50fb8a73f834885bacfe5effc7d4fb27a62398a4429e67858c2a82559a3913e1"
   },
   "q12one.so": {
     "source": "q12one.hip",
@@ -364,7 +388,8 @@
     ],
     "sha256": "a592b9c6c509b405b015285fa24ca3c3d03ac08f675270160c625969c5aadd70",
     "runtime": "kvserve/native/pd/fp8_128k/packet127-native/q12one.so",
-    "elf_sha256": "57e2ac43ab4eb9dd39b6cc428b701081bd1c6e32f76129f3decf5a7a42c29f91"
+    "elf_sha256": "57e2ac43ab4eb9dd39b6cc428b701081bd1c6e32f76129f3decf5a7a42c29f91",
+    "exports_sha256": "76b70a1b96a721ed1ed32941977137d0b7f87dfd48e16e991fbec2762aaf4ac4"
   },
   "q12two.so": {
     "source": "q12two.hip",
@@ -378,7 +403,8 @@
     ],
     "sha256": "b0d7011b73f01603c20d827faba7a38b40edc944532515b9aebeffcd7d72114a",
     "runtime": "kvserve/native/pd/fp8_128k/packet127-native/q12two.so",
-    "elf_sha256": "e65d61cf66f23324e475240aac66f44f649f32ea6d578e521eddd98f89eff105"
+    "elf_sha256": "e65d61cf66f23324e475240aac66f44f649f32ea6d578e521eddd98f89eff105",
+    "exports_sha256": "76b70a1b96a721ed1ed32941977137d0b7f87dfd48e16e991fbec2762aaf4ac4"
   },
   "r39map.so": {
     "source": "r39map.hip",
@@ -392,7 +418,8 @@
     ],
     "sha256": "3ae040c05742fd9f960d194e156f742ecf3ed644afd5ceb158cac4a909eb1b12",
     "runtime": "kvserve/native/pd/fp8_128k/packet127-native/r39map.so",
-    "elf_sha256": "7f1745d09cf02185f68b0f5809a1dd07478c4ababbd23f242432105da60d940b"
+    "elf_sha256": "7f1745d09cf02185f68b0f5809a1dd07478c4ababbd23f242432105da60d940b",
+    "exports_sha256": "a307aab9c4dd3c55f006c13ef7a48431fcd92fff4b581707ae18e207146b9d09"
   },
   "r40bulk.so": {
     "source": "r40bulk.hip",
@@ -406,7 +433,8 @@
     ],
     "sha256": "8c6febb80809e3c622c0cbeaa61ea058cd50d15887b7da6f6de0ace777478b96",
     "runtime": "kvserve/native/pd/fp8_128k/packet127-native/r40bulk.so",
-    "elf_sha256": "910351c570a751c5b0f95efd596f3d9852f772ba083c531ce35a5be0b9fe8cc5"
+    "elf_sha256": "910351c570a751c5b0f95efd596f3d9852f772ba083c531ce35a5be0b9fe8cc5",
+    "exports_sha256": "3eb11ee686657b7762e2bfe50bd152ab4704066d49c64f77401f75a7be1139e8"
   },
   "r40tail.so": {
     "source": "r40tail.hip",
@@ -420,7 +448,8 @@
     ],
     "sha256": "8eebb9b621e494e0399fec381d2c9990e44d7bac9655eb928b8f29809e915a18",
     "runtime": "kvserve/native/pd/fp8_128k/packet127-native/r40tail.so",
-    "elf_sha256": "d39548c5f0fed589680ee08ec4ea5581cea301d538609af091dd7c04b12975a8"
+    "elf_sha256": "d39548c5f0fed589680ee08ec4ea5581cea301d538609af091dd7c04b12975a8",
+    "exports_sha256": "3eb11ee686657b7762e2bfe50bd152ab4704066d49c64f77401f75a7be1139e8"
   },
   "r64m49h2.so": {
     "source": "r64m49h2.hip",
@@ -434,7 +463,8 @@
     ],
     "sha256": "ce1400c358098cba3918c5174521c33684b07455bd630db21b81c5432e6b15d2",
     "runtime": "kvserve/native/pd/fp8_128k/packet127-native/r64m49h2.so",
-    "elf_sha256": "bdf66ad51e9773ac60cc73193b8b1e3559153893470cffafc4098edf446aac36"
+    "elf_sha256": "bdf66ad51e9773ac60cc73193b8b1e3559153893470cffafc4098edf446aac36",
+    "exports_sha256": "f772c3920cfca627bcaf6d56809da53ab4846a93ecdd369f89e0e0aca601f560"
   },
   "read129b.so": {
     "source": "read129b.hip",
@@ -446,9 +476,10 @@
       "-shared",
       "--offload-arch=gfx936"
     ],
-    "sha256": "fcfa4dc3b7aa6e07af10ce2dc47556945467d9f52f49fc36434bd7e6232c987a",
+    "sha256": "4e40a5c4800502a958bf101e585aee5cbd8d3aa0a0005264e9ceaa31cf973853",
     "runtime": "kvserve/native/pd/fp8_128k/packet127-native/read129b.so",
-    "elf_sha256": "ef2f7a8285c83146a2e9376a8db77f93f02efcaa64b3077fbfa448f765f016a1"
+    "elf_sha256": "ef2f7a8285c83146a2e9376a8db77f93f02efcaa64b3077fbfa448f765f016a1",
+    "exports_sha256": "ec33eeec6ef3de37813906fc520e9e08714a8990335cfdce723c9a3d90e15364"
   },
   "read86.so": {
     "source": "read86.hip",
@@ -462,7 +493,8 @@
     ],
     "sha256": "385d342da6912565afbdbcd13201dc512a26fc9b4b971095725004fca8c6a2a2",
     "runtime": "kvserve/native/pd/fp8_128k/packet127-native/read86.so",
-    "elf_sha256": "c79ab3676c2f4d9651e67e44fd4243cc740d419164dd029e10b5ca5195714b92"
+    "elf_sha256": "c79ab3676c2f4d9651e67e44fd4243cc740d419164dd029e10b5ca5195714b92",
+    "exports_sha256": "0be776fd80e1cca078d4af2d9812838b92d44fdca26435a9f7fce6f3a212ff0f"
   },
   "read93.so": {
     "source": "read93.hip",
@@ -474,9 +506,10 @@
       "-shared",
       "--offload-arch=gfx936"
     ],
-    "sha256": "62e8189fefbd801a699ee61bdb413088044910db127e5a50c1289c110ae48820",
+    "sha256": "4ac290a812af4e76fa9ae3c6f94a27156c6988546051d3410f5da865161b039a",
     "runtime": "kvserve/native/pd/fp8_128k/packet127-native/read93.so",
-    "elf_sha256": "263b72443ceb9b0dc3818fbc1351309e9eccbae2bc2c1a0f7884aab0427d8947"
+    "elf_sha256": "263b72443ceb9b0dc3818fbc1351309e9eccbae2bc2c1a0f7884aab0427d8947",
+    "exports_sha256": "a0597b4c04c1010ac6a5b058099004b7573bbed202bc8ea2ef64bafd32537998"
   },
   "read95.so": {
     "source": "read95.hip",
@@ -488,9 +521,10 @@
       "-shared",
       "--offload-arch=gfx936"
     ],
-    "sha256": "8bfd9c16fef6cca6ecc8d49285289a53d1f8802be8df2bbc228725a5a7029fd1",
+    "sha256": "63ba2ac7f55be5036c0a0f0971200cfcde26f8fb50e75165a246e7f29230a043",
     "runtime": "kvserve/native/pd/fp8_128k/packet127-native/read95.so",
-    "elf_sha256": "8a41c260926558ab377fc06a9c7084aa9c380697583f4a4d00a4bd89484b7b7d"
+    "elf_sha256": "8a41c260926558ab377fc06a9c7084aa9c380697583f4a4d00a4bd89484b7b7d",
+    "exports_sha256": "06b5ba52dbe6db41d61d6387b7cdf1e62490c70c99ca3d4bffda918021388166"
   },
   "resident87.so": {
     "source": "resident87.hip",
@@ -504,7 +538,8 @@
     ],
     "sha256": "73057b820678e48d4e0922f5bebc1cda8a27a8349c4742719ed088848d1ba240",
     "runtime": "kvserve/native/pd/fp8_128k/packet127-native/resident87.so",
-    "elf_sha256": "43526f454b751562b3159807977a0318d2b079946220a03c3936f665aee52191"
+    "elf_sha256": "43526f454b751562b3159807977a0318d2b079946220a03c3936f665aee52191",
+    "exports_sha256": "6330216262f8b8a818ff871f25363a2b004ae6d8d21a3f08ee3748c0d6b2cdbd"
   },
   "scale32.so": {
     "source": "scale32.hip",
@@ -518,7 +553,8 @@
     ],
     "sha256": "b342a54a7ef069ef65d41fe04debab6befc62abd53af659fd0f2e32d87615d8d",
     "runtime": "kvserve/native/pd/fp8_128k/packet127-native/scale32.so",
-    "elf_sha256": "c1084121ec3435b54e4bcb890f508f31cb8eceefe777f22e2e89b32cb4e694b8"
+    "elf_sha256": "c1084121ec3435b54e4bcb890f508f31cb8eceefe777f22e2e89b32cb4e694b8",
+    "exports_sha256": "0c2544ebd21bec6123f46011a47016e27c24b4764d56c9b7aee718aedc156fe7"
   },
   "g44.so": {
     "source": "g44.hip",
@@ -532,7 +568,8 @@
     ],
     "sha256": "bfb95b7092f7f71751b6a53414339b16b31f2036d45d162e4bf07b411f691a6e",
     "runtime": "kvserve/native/pd/fp8_128k/decode-experiment/g28/g44.so",
-    "elf_sha256": "aaffc857cce629633d64494c5ff033e610e92f2a7a1b14a7a324a1e2935f13f4"
+    "elf_sha256": "aaffc857cce629633d64494c5ff033e610e92f2a7a1b14a7a324a1e2935f13f4",
+    "exports_sha256": "9b871a63a4e88bf287e7cf865319b1b2844ff321747d496121de8ac5c67020c1"
   },
   "g46.so": {
     "source": "g46.hip",
@@ -546,7 +583,8 @@
     ],
     "sha256": "ffac6649f58b0acfacb2b1ed600666d2d4f311dc76e69af3e56c55ae2fbc3dec",
     "runtime": "kvserve/native/pd/fp8_128k/decode-experiment/g28/g46.so",
-    "elf_sha256": "ecb6e26abde32df9b6155b6598bdbcd4f788af71d8364bf5a77edfaef9ac7799"
+    "elf_sha256": "ecb6e26abde32df9b6155b6598bdbcd4f788af71d8364bf5a77edfaef9ac7799",
+    "exports_sha256": "1c108bd560f1cd1a557f93a703b502b7fb23fbdbf0673aec564d1ae0f5f7b23f"
   },
   "gemv28.so": {
     "source": "gemv28.hip",
@@ -560,7 +598,8 @@
     ],
     "sha256": "33c9ee0ba930fc83601e57cdc9a06afe8721ea9a63e90fbca9d77bbee34b42e3",
     "runtime": "kvserve/native/pd/fp8_128k/decode-experiment/g28/gemv28.so",
-    "elf_sha256": "fedf72b933afc8bb34b2dd69c7afc47ba64fc01b89844446c86c307f7d71d67a"
+    "elf_sha256": "fedf72b933afc8bb34b2dd69c7afc47ba64fc01b89844446c86c307f7d71d67a",
+    "exports_sha256": "a5046f60d789ed921316c044aba66d20780bc3f6d0cbbb52ab664dcf94da5cd2"
   },
   "r64m49h1.so": {
     "source": "r64m49h1.hip",
@@ -574,6 +613,7 @@
     ],
     "sha256": "2813becac49ae32d5124781661c59ef8e051e53491861129958cd59c3fb48374",
     "runtime": "kvserve/native/pd/fp8_tp2/r64m49h1.so",
-    "elf_sha256": "510d55a1068c882fd8c3178510918baeddd87e67eb268601097fa01a5655cad2"
+    "elf_sha256": "510d55a1068c882fd8c3178510918baeddd87e67eb268601097fa01a5655cad2",
+    "exports_sha256": "f772c3920cfca627bcaf6d56809da53ab4846a93ecdd369f89e0e0aca601f560"
   }
 }

@@ -1,3 +1,5 @@
+# Modified by Hygon Information Technology Co., Ltd., 2026.
+
 """Single-reader mirror and escape using only occupied pages at the handoff."""
 from pathlib import Path
 from count86 import I,P
@@ -5,7 +7,7 @@ import ctypes as C,hashlib,os,torch
 class Occupied:
     def __init__(self,lease,mode=2):
         if mode not in (1,2):raise ValueError('invalid mode')
-        root=Path(os.environ['KVSERVE_DCU_NATIVE_DIR'])
+        root=Path(os.environ['KVSERVE_HCU_NATIVE_DIR'])
         if hashlib.sha256((root/'active105.so').read_bytes()).hexdigest()!='c6575878ccc63ec552004880d90dafe6184690a4f1db8b518194ebf2a0d49582':
             raise ValueError('unexpected binary')
         self.lease=lease

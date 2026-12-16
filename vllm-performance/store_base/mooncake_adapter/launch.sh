@@ -1,4 +1,5 @@
 #!/usr/bin/env bash
+# Modified by Hygon Information Technology Co., Ltd., 2026.
 set -euo pipefail
 : "${ARM:?raw, int4, int8 or mixhq4}"
 : "${RUN_TAG:?unique tag}"
@@ -23,7 +24,7 @@ compat="$work/vllm_compat"
 model=$KVSERVE_MODEL_DIR
 image=$KVSERVE_VLLM_IMAGE
 name="codex-realstore-${ARM}-${RUN_TAG}-$KVSERVE_RUN_ID"
-ssd_volume="kvserve-dcu-ssd-${RUN_TAG}-$KVSERVE_RUN_ID"
+ssd_volume="kvserve-hcu-ssd-${RUN_TAG}-$KVSERVE_RUN_ID"
 ssd_mount="/localssd/${RUN_TAG}"
 ssd_max=${SSD_MAX_BYTES:-51539607552}
 ssd_args=()
@@ -112,9 +113,9 @@ for namepart in events scheduler memory; do
   [[ ! -e "$work/mooncake_adapter/${RUN_TAG}-${ARM}-${namepart}.jsonl" ]] || { echo 'choose a fresh RUN_TAG' >&2; exit 2; }
 done
 if [[ "$ARM" == mixhq4 || "$ARM" == mixhq4plain ]]; then
-  compgen -G "$work/native/kvserve_dcu_p0_hip_ops*.so" >/dev/null || {
+  compgen -G "$work/native/kvserve_hcu_p0_hip_ops*.so" >/dev/null || {
     echo "Build the P0 Hadamard/MixHQ extension with vllm028/prepare.sh" >&2; exit 2; }
-  [[ -r "$work/native/libkvserve_dcu_p1_bitpack4.so" ]] || {
+  [[ -r "$work/native/libkvserve_hcu_p1_bitpack4.so" ]] || {
     echo "P1 BitPack/Unpack backend is missing" >&2; exit 2; }
 fi
 (cd "$compat" && sha256sum -c SHA256SUMS)

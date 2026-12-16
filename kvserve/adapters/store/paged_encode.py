@@ -1,3 +1,5 @@
+# Modified by Hygon Information Technology Co., Ltd., 2026.
+
 """Fused paged BF16 to group-128 INT4 encoding for a Mooncake worker.
 
 The caller validates the registered page geometry and the block vectors before
@@ -60,17 +62,35 @@ def _fused_encode(page_bases, wire, ids0, ids1, ids2, ids3, ids4, ids5, ids6, id
              (a | (b << 4)).to(tl.uint8), mask=group[:, None] < PAGE_GROUPS)
 
 
+def _is_hcu_kernel(kernel):
+    """Prefer the compiled target; older Triton versions only expose the device."""
+    target = getattr(getattr(kernel, "metadata", None), "target", None)
+    arch = getattr(target, "arch", None)
+    if not arch:
+        try:
+            arch = torch.cuda.get_device_properties(torch.cuda.current_device()).gcnArchName
+        except (AttributeError, AssertionError, RuntimeError):
+            return False
+    return str(arch).split(":", 1)[0] in ("gfx928", "gfx936", "gfx938")
+
+
 def _verify_kernel_abi(kernel):
     """Check the loaded kernel's exact ABI before calling HIP directly."""
     try:
         ir = kernel.asm["llir"]
         machine = kernel.asm["amdgcn"]
     except (AttributeError, KeyError) as exc:
+        if _is_hcu_kernel(kernel):
+            raise ValueError("compiled LLVM IR and HCU kernel metadata are required") from None
         raise ValueError("compiled LLVM IR and AMDGCN metadata are required") from exc
     if not isinstance(ir, str) or not isinstance(machine, str):
+        if _is_hcu_kernel(kernel):
+            raise ValueError("compiled LLVM IR and HCU kernel metadata must be text")
         raise ValueError("compiled LLVM IR and AMDGCN metadata must be text")
     match = re.search(r'^define\s+amdgpu_kernel\s+void\s+@([^\s(]+)\(', ir, re.MULTILINE)
     if not match or match.group(1).strip('"') != kernel.name:
+        if _is_hcu_kernel(kernel):
+            raise ValueError("cannot identify the loaded HCU kernel signature")
         raise ValueError("cannot identify the loaded AMDGPU kernel signature")
     start = match.end()
     depth = 1
@@ -92,6 +112,8 @@ def _verify_kernel_abi(kernel):
         raise ValueError("unexpected HIP ABI: expected two pointers, eight i32, and two unused pointers")
     segment = re.search(r'^\s*\.kernarg_segment_size:\s*(\d+)\s*$', machine, re.MULTILINE)
     if not segment or int(segment.group(1)) != 64:
+        if _is_hcu_kernel(kernel):
+            raise ValueError("unexpected HCU kernel argument segment size")
         raise ValueError("unexpected AMDGPU kernel argument segment size")
 
 

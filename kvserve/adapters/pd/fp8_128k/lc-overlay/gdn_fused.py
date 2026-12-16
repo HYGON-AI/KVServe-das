@@ -1,3 +1,5 @@
+# Modified by Hygon Information Technology Co., Ltd., 2026.
+
 """Fuse GDN receive/restore submission without changing packet math or layout."""
 import ctypes as C
 import os
@@ -22,7 +24,7 @@ class FusedGDN:
                 or self.state.stride()[2:] != (128 * 128, 128, 1)
                 or self.conv.stride()[2:] != (3, 1)):
             raise ValueError('Unqualified GDN state geometry')
-        root = Path(os.environ['KVSERVE_DCU_NATIVE_DIR'])
+        root = Path(os.environ['KVSERVE_HCU_NATIVE_DIR'])
         self.library = C.CDLL(str(root / 'libpd-gdn-fused.so'))
         self.protect = bind(self.library, 'pd_gdn_protect', [P] * 5 + [C.c_int64] * 4 + [P])
         self.unpack = bind(self.library, 'pd_gdn_restore_fused', [P] * 5 + [C.c_int64] * 4 + [P, P])

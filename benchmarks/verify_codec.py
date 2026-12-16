@@ -1,10 +1,12 @@
-# Numerical LC67 component verification; requires a free DCU and the pinned image.
+# Modified by Hygon Information Technology Co., Ltd., 2026.
+
+# Numerical LC67 component verification; requires a free HCU and the pinned image.
 import os,sys,json,time,ctypes as C
 from pathlib import Path
 import argparse
 p=argparse.ArgumentParser();p.add_argument('--runtime',required=True);p.add_argument('--rank',type=int,default=0);p.add_argument('--tp-size',type=int,choices=(2,4),default=4);a=p.parse_args();runtime=Path(a.runtime).resolve()
 sys.path.insert(0,str(runtime/'overlay'))
-os.environ['KVSERVE_DCU_NATIVE_DIR']=str(runtime/'native')
+os.environ['KVSERVE_HCU_NATIVE_DIR']=str(runtime/'native')
 import torch
 from lc67_codec import LC67Codec,CAPACITY,FRAME_OFFSET,bind,call,P,I
 from lc67_reference import reference

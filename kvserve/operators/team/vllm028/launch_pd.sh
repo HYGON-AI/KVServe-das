@@ -7,7 +7,7 @@ mode=${3:-int4}
 [[ "$tag" =~ ^[a-z0-9-]+$ && "${SLURM_JOB_ID:-}" == 983290 ]]
 [[ "$mode" == int4 || "$mode" == int8 || "$mode" == raw || "$mode" == mixhq4 || "$mode" == mixhq4plain ]]
 root=$(cd "$(dirname "$0")/.." && pwd -P)
-image=kvserve-dcu:0.28.1-gfx936-sdp-native-20261103-v23
+image=${KVSERVE_VLLM_IMAGE:-sha256:58279db9e5bb9fe6c0e5c682c7be4c1987eca3102081e82f6c3a241a7c702e6f}
 site=/usr/local/lib/python3.10/dist-packages
 connector=/integration/kvserve_mooncake_connector.py
 hcu="$site/vllm_hcu/patch/platform"
@@ -24,9 +24,9 @@ for p in "$port" 19660; do
     if ss -ltn "sport = :$p" | sed 1d | grep -q .; then echo "busy port $p"; exit 2; fi
 done
 if [[ "$mode" == mixhq4 || "$mode" == mixhq4plain ]]; then
-  compgen -G "$root/run/native/kvserve_dcu_p0_hip_ops*.so" >/dev/null || {
+  compgen -G "$root/run/native/kvserve_hcu_p0_hip_ops*.so" >/dev/null || {
     echo "Build composable P0/P1 HIP operators using vllm028/prepare.sh" >&2; exit 2; }
-  [[ -r "$root/run/native/libkvserve_dcu_p1_bitpack4.so" ]] || {
+  [[ -r "$root/run/native/libkvserve_hcu_p1_bitpack4.so" ]] || {
     echo "Missing P1 BitPack/Unpack library" >&2; exit 2; }
 fi
 name="codex-kvsruntime-$tag-$role"

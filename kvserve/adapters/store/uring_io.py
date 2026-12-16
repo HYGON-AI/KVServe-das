@@ -1,3 +1,5 @@
+# Modified by Hygon Information Technology Co., Ltd., 2026.
+
 """Optional fragmentation-aware asynchronous READV batch; ctypes releases the GIL."""
 import ctypes
 from pathlib import Path
@@ -11,7 +13,7 @@ class ReadSpec(ctypes.Structure):
 
 @lru_cache(maxsize=1)
 def library():
-    path=Path(os.environ.get('KVSERVE_DCU_NATIVE_DIR','/native'))/'libkvserve_uring_io.so'
+    path=Path(os.environ.get('KVSERVE_HCU_NATIVE_DIR','/native'))/'libkvserve_uring_io.so'
     lib=ctypes.CDLL(str(path),use_errno=True)
     lib.kv_uring_readv.argtypes=[ctypes.c_int,ctypes.POINTER(ReadSpec),ctypes.c_uint]
     lib.kv_uring_readv.restype=ctypes.c_int

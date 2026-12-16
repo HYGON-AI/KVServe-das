@@ -2,7 +2,7 @@
 
 本文记录带 Hadamard 的历史 D256 路径。当前 selected153 的压缩、解压和聚合往返实测见 [现役算子](ACTIVE_PATHS.md#fp8-算子吞吐实测)。
 
-共享交付目录为 `/srv/kvserve/KVServe_DCU_Release`。这份文档用于继续优化 P/D 分离的主 KV 压缩和解压算子。主 KV 从 **FP8 E5M2** 页读入，依次做**带符号 Hadamard 变换、MixHQ 分档量化、LC 无损编码**，解压后写回 FP8 E5M2 页。
+以下命令从[构建后的运行目录](NATIVE_BUILD.md)执行。这份文档用于继续优化 P/D 分离的主 KV 压缩和解压算子。主 KV 从 **FP8 E5M2** 页读入，依次做**带符号 Hadamard 变换、MixHQ 分档量化、LC 无损编码**，解压后写回 FP8 E5M2 页。
 
 ## P/D 实测压缩配置
 
@@ -19,7 +19,7 @@ QSA 和 GDN 分别走 P/D 的辅助状态路径。本文的算子吞吐和 **5.4
 | `benchmarks/run.py pd --pd-codec release` | 选择本文的历史 D256 算子 |
 | `kvserve/adapters/pd/lc-overlay/qwen_d256_service.py` | 调用原生算子、轮换缓冲和完成确认。融合 K 可直接传空的中间缓冲指针 |
 | `kvserve/operators/pd/d256/` | `fused-page-base.hip` 负责量化前端，`encode.hip` 负责 LC 和组帧，`restore.hip` 负责融合解码和写回 |
-| `kvserve/native/pd/d256/` | 默认加载的实测二进制，哈希见源码目录的 `PROVENANCE.json` |
+| `kvserve/native/pd/d256/` | 本地编译产物，原实测库的哈希见源码目录的 `PROVENANCE.json` |
 
 **压缩。** 分页读取 E5M2 字节时，有限值左移 8 位按 FP16 位型展开，再在寄存器中转 FP32。Hadamard 每级仍按 BF16 舍入，Inf、NaN 走参考转换。K 以 512 线程协作完成四页的变换和按特征量化，V 保留按 token 的融合量化。量化整数码直接进入 LC，BF16 仅用于舍入和最小值、尺度等元数据。LC 用短扫描计算块偏移，再按已有帧格式组装 K/V。 [ONNX E5M2 格式](https://onnx.ai/onnx/technical/float8.html)
 
@@ -38,7 +38,7 @@ python3 -B benchmarks/run.py pd --job-id "$JOB_ID" \
   --node "$PREFILL_NODE" --decode-node "$DECODE_NODE" \
   --pd-codec release --tag fp8-codec-check --workdir "$WORK/pd"
 
-FIXTURE=/srv/kvserve/KVServe_DCU_Validation/fp8/fixture/qwen-d256-fp8-fixture.pt
+FIXTURE="${KVSERVE_FP8_VALIDATION_DIR:?请设置为 FP8 验证资料目录}/fixture/qwen-d256-fp8-fixture.pt"
 bash benchmarks/pd/verify_fp8_codec.sh "$JOB_ID" "$NODE" "$CARD" \
   "$WORK/pd" "$FIXTURE" --expect-fused > "$WORK/fp8-codec.json"
 ```
@@ -102,4 +102,4 @@ bash benchmarks/pd/verify_fp8_codec.sh "$JOB_ID" "$NODE" "$CARD" \
 
 **下一步。** 100 GB/s 对应每方向约 **173 µs**。优先看 K 融合中的私有暂存和高 VGPR 压力，以及完整解压内核中的逐级 BF16 舍入及分页写回。把更快的候选放回同样的 K/V 并行调度复测，核对整链路和每路实际重叠。
 
-样本、压力测试脚本、24 轮活动 trace、硬件计数器摘要和 LC 配对数据放在 `/srv/kvserve/KVServe_DCU_Validation/fp8`。`SHA256SUMS` 可校验样本和压力探针。复跑使用 `bash run-pressure.sh "$JOB_ID" "$NODE" "$CARD" "$WORK/pressure" trace`，末尾也可选 `pmc`、`pmc-read` 或 `pmc-write`。交付源码只包含本次启用的路径。
+样本、压力测试脚本、24 轮活动 trace、硬件计数器摘要和 LC 配对数据由交付方单独提供，目录用 `KVSERVE_FP8_VALIDATION_DIR` 指定。`SHA256SUMS` 可校验样本和压力探针。复跑使用 `bash run-pressure.sh "$JOB_ID" "$NODE" "$CARD" "$WORK/pressure" trace`，末尾也可选 `pmc`、`pmc-read` 或 `pmc-write`。交付源码只包含本次启用的路径。

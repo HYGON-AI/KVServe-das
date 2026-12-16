@@ -59,11 +59,11 @@ docker run --rm --pull=never --network none --memory 12g --cpus 4 \
   --entrypoint /bin/bash "$KVSERVE_VLLM_IMAGE" -ec \
   'python3 /operators/build_runtime.py --out /tmp/ops >&2; cd /tmp/ops; tar -cf - ./*.so' \
   | tar -xf - -C "$stage/store/native"
-compgen -G "$stage/store/native/kvserve_dcu_p0_hip_ops*.so" >/dev/null
-[[ -r "$stage/store/native/libkvserve_dcu_p1_bitpack4.so" ]]
+compgen -G "$stage/store/native/kvserve_hcu_p0_hip_ops*.so" >/dev/null
+[[ -r "$stage/store/native/libkvserve_hcu_p1_bitpack4.so" ]]
 (cd "$stage/store/native" && sha256sum ./*.so) > "$stage/operator-binaries.sha256"
 
-native="$stage/store/kvserve_v1/compression/runtime/dcu/operators"
+native="$stage/store/kvserve_v1/compression/runtime/hcu/operators"
 docker run --rm --pull=never --network none --memory 512m --cpus 1 \
   --user "$(id -u):$(id -g)" --volume "$native:/build:ro" --workdir /build \
   -e HOME=/tmp --entrypoint /bin/bash "$KVSERVE_VLLM_IMAGE" -ec \

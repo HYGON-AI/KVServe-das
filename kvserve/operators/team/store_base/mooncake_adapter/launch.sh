@@ -19,9 +19,9 @@ fi
 work=$(cd "$(dirname "$0")/.." && pwd -P)
 compat="$work/vllm_compat"
 model=/srv/kvserve/models/Qwen3-8B
-image=kvserve-dcu:0.28.1-gfx936-sdp-native-20261103-v23
+image=${KVSERVE_VLLM_IMAGE:-sha256:58279db9e5bb9fe6c0e5c682c7be4c1987eca3102081e82f6c3a241a7c702e6f}
 name="codex-realstore-${ARM}-${RUN_TAG}-983290"
-ssd_volume="kvserve-dcu-ssd-${RUN_TAG}"
+ssd_volume="kvserve-hcu-ssd-${RUN_TAG}"
 ssd_mount="/localssd/${RUN_TAG}"
 ssd_max=${SSD_MAX_BYTES:-51539607552}
 ssd_args=()
@@ -110,9 +110,9 @@ for namepart in events scheduler memory; do
   [[ ! -e "$work/mooncake_adapter/${RUN_TAG}-${ARM}-${namepart}.jsonl" ]] || { echo 'choose a fresh RUN_TAG' >&2; exit 2; }
 done
 if [[ "$ARM" == mixhq4 || "$ARM" == mixhq4plain ]]; then
-  compgen -G "$work/native/kvserve_dcu_p0_hip_ops*.so" >/dev/null || {
+  compgen -G "$work/native/kvserve_hcu_p0_hip_ops*.so" >/dev/null || {
     echo "Build the P0 Hadamard/MixHQ extension with vllm028/prepare.sh" >&2; exit 2; }
-  [[ -r "$work/native/libkvserve_dcu_p1_bitpack4.so" ]] || {
+  [[ -r "$work/native/libkvserve_hcu_p1_bitpack4.so" ]] || {
     echo "P1 BitPack/Unpack backend is missing" >&2; exit 2; }
 fi
 docker image inspect "$image" >/dev/null

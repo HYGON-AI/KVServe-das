@@ -1,8 +1,9 @@
 #!/usr/bin/env bash
+# Modified by Hygon Information Technology Co., Ltd., 2026.
 set -euo pipefail
 [[ "$(hostname -s)" == f14r2n18 && "${SLURM_JOB_ID:-}" == 983290 ]]
 name=codex-int4-mooncake-master-983290
-image=kvserve-dcu:0.28.1-gfx936-sdp-native-20261103-v23
+image=${KVSERVE_VLLM_IMAGE:-sha256:58279db9e5bb9fe6c0e5c682c7be4c1987eca3102081e82f6c3a241a7c702e6f}
 if docker inspect "$name" >/dev/null 2>&1; then
   echo "Master container already exists; inspect it first." >&2; exit 2
 fi

@@ -130,7 +130,7 @@ def take_runtime(gpu_id):
 
 
 class LCBuffers:
-    """Bind the legacy GPU LC ABI used by the DCU Operator Kit."""
+    """Bind the legacy GPU LC ABI used by the HCU Operator Kit."""
 
     def __init__(self, gpu_id, chunk_bytes):
         path = Path(

@@ -1,3 +1,5 @@
+# Modified by Hygon Information Technology Co., Ltd., 2026.
+
 """Optional read-only mirror of the peer V. Writes only bytes 8192:16384 of
 the local owner's already compact K0 and V0 slots. Both owners must be ready.
 This is not an extra copy in the transport frame and does not modify V1."""
@@ -6,7 +8,7 @@ from pathlib import Path
 from count86 import Unpack,P,I
 class Side93(Unpack):
     def __init__(self):
-        self.lib=C.CDLL(str(Path(os.environ['KVSERVE_DCU_NATIVE_DIR'])/'read93.so'))
+        self.lib=C.CDLL(str(Path(os.environ['KVSERVE_HCU_NATIVE_DIR'])/'read93.so'))
         self.fn=self.lib.read93
         self.fn.argtypes=[P]*13+[I,I,C.c_float,C.c_float,I,I,P]
         self.fn.restype=I

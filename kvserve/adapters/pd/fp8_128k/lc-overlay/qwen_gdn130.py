@@ -1,3 +1,5 @@
+# Modified by Hygon Information Technology Co., Ltd., 2026.
+
 """Vectorized, graph-submitted GDN codec preserving P/D INT4 room packets."""
 import ctypes as C
 import os
@@ -9,7 +11,7 @@ from fp8_headmix_base127 import mapped_pointer,bind,call,P,I
 class PDGDN130:
     def __init__(self,state,stream,groups,row_bytes):
         self.state=state;self.stream=stream;self.groups=groups;self.row_bytes=row_bytes
-        root=Path(os.environ['KVSERVE_DCU_NATIVE_DIR'])
+        root=Path(os.environ['KVSERVE_HCU_NATIVE_DIR'])
         self.lib=C.CDLL(str(root/'libpd-gdn130.so'))
         self.fn=bind(self.lib,('pd_conv130' if state.dtype==torch.bfloat16 else 'pd_gdn130'),[P,P,P,C.c_int64,C.c_int64,I,I,I,P,I,P])
         ctrl=C.CDLL(str(root/'libpage-control-batch-1.so'))
@@ -40,7 +42,7 @@ class PDGDNFull130:
         if conv.stream!=self.stream:raise ValueError('GDN stream mismatch')
         self.args=recurrent.args;self.ptr=recurrent.ptr;self.host=recurrent.host
         self.done=torch.empty(2,dtype=torch.int32,device=recurrent.state.device)
-        ctrl=C.CDLL(str(Path(os.environ['KVSERVE_DCU_NATIVE_DIR'])/'libpage-control-batch-1.so'))
+        ctrl=C.CDLL(str(Path(os.environ['KVSERVE_HCU_NATIVE_DIR'])/'libpage-control-batch-1.so'))
         self.controls=[LC67Control(ctrl,self.stream),LC67Control(ctrl,self.stream)]
         self.addresses=None
     def run(self,wire,convwire,slot,room,encode):

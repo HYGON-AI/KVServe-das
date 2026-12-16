@@ -2154,7 +2154,7 @@ class ServerArgs:
     ] = False
     pre_warm_nccl: A[
         bool,
-        "Pre-warm NCCL/RCCL communicators during startup to reduce P99 TTFT cold-start latency. Default: enabled for AMD/HIP (RCCL), disabled for NVIDIA/CUDA (NCCL).",
+        "Pre-warm NCCL/RCCL communicators during startup to reduce P99 TTFT cold-start latency. Default: enabled for HIP (RCCL), disabled for NVIDIA/CUDA (NCCL).",
         NS("exec.comm"),
     ] = False
     enable_quant_communications: A[
@@ -9328,10 +9328,11 @@ class ServerArgs:
             # Check TP size
             if self.tp_size > 1:
                 if is_hip():
-                    # AMD: use 1-stage all-reduce kernel which is inherently deterministic
+                    # HIP: use 1-stage all-reduce kernel which is inherently deterministic
                     # (each GPU reads all data from all GPUs, reduces locally in fixed order)
                     logger.info(
-                        "AMD/ROCm: Using 1-stage all-reduce kernel (deterministic)"
+                        "%s: Using 1-stage all-reduce kernel (deterministic)",
+                        "HCU" if is_hcu() else "AMD/ROCm",
                     )
                 else:
                     # CUDA: use NCCL tree algorithm
@@ -9522,7 +9523,7 @@ class ServerArgs:
     def _handle_dllm_inference(self):
         if self.dllm_algorithm is None:
             return
-        # On AMD/HIP, disable cuda graph for DLLM (the attention_backend
+        # On HIP, disable cuda graph for DLLM (the attention_backend
         # resolution moved to the pipeline: arg_groups/overrides.py
         # _dllm_attention_backend, invoked below at its legacy slot).
         if is_hip():
@@ -9531,7 +9532,8 @@ class ServerArgs:
                 or self.cuda_graph_config.prefill.backend != Backend.DISABLED
             ):
                 logger.warning(
-                    "Cuda graph is disabled for diffusion LLM inference on AMD GPUs"
+                    "Cuda graph is disabled for diffusion LLM inference on %s",
+                    "HCU devices" if is_hcu() else "AMD GPUs",
                 )
                 self.cuda_graph_config.decode.backend = Backend.DISABLED
                 self.cuda_graph_config.prefill.backend = Backend.DISABLED

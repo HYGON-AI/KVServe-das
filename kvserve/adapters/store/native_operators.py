@@ -1,3 +1,5 @@
+# Modified by Hygon Information Technology Co., Ltd., 2026.
+
 """Load checked gfx936 P0 Hadamard/MixHQ and P1 BitPack kernels.
 
 The original HIP sources are kept in operators/p0_hip and operators/p1. A
@@ -12,19 +14,20 @@ from pathlib import Path
 
 
 def native_root():
-    return Path(os.environ.get("KVSERVE_DCU_NATIVE_DIR", "/native"))
+    return Path(os.environ.get("KVSERVE_HCU_NATIVE_DIR", "/native"))
 
 
 @lru_cache(maxsize=1)
 def p0_ops():
     root = native_root()
-    files = list(root.glob("kvserve_dcu_p0_hip_ops*.so"))
+    files = list(root.glob("kvserve_hcu_p0_hip_ops*.so"))
     if len(files) != 1:
         raise RuntimeError(
             "P0 Hadamard/MixHQ binary is missing or ambiguous. "
-            "Build operators/build_runtime.py in the HCU runtime image."
+            "Run benchmarks/prepare_native.py from the source checkout."
         )
-    spec = importlib.util.spec_from_file_location("kvserve_dcu_p0_hip_ops", files[0])
+    module_name = "kvserve_hcu_p0_hip_ops"
+    spec = importlib.util.spec_from_file_location(module_name, files[0])
     if spec is None or spec.loader is None:
         raise RuntimeError("Cannot load P0 native operator module")
     module = importlib.util.module_from_spec(spec)
@@ -34,11 +37,11 @@ def p0_ops():
 
 @lru_cache(maxsize=1)
 def p1_ops():
-    library = native_root() / "libkvserve_dcu_p1_bitpack4.so"
+    library = native_root() / "libkvserve_hcu_p1_bitpack4.so"
     if not library.is_file():
         raise RuntimeError(
             "P1 BitPack library is missing. "
-            "Build operators/build_runtime.py in the HCU runtime image."
+            "Run benchmarks/prepare_native.py from the source checkout."
         )
     lib = ctypes.CDLL(str(library))
     arguments = [ctypes.c_void_p, ctypes.c_void_p, ctypes.c_uint64,

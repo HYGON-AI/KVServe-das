@@ -1,4 +1,5 @@
 #!/usr/bin/env python3
+# Modified by Hygon Information Technology Co., Ltd., 2026.
 """Verify exact source/binary hashes and forbid accidental RAW overlay drift."""
 from pathlib import Path
 import hashlib
@@ -11,7 +12,49 @@ if os.name == 'nt' and not str(ROOT).startswith('\\\\?\\'):
     ROOT = Path('\\\\?\\'+str(ROOT))
 
 
+def verify_native(manifest):
+    """Check both the source recipe closure and any locally built runtime."""
+    files = manifest['files']
+    key = 'kvserve/operators/native_build.json'
+    plan = json.loads((ROOT / key).read_bytes())
+    source = 'native_build' in manifest
+    recipes = json.loads((ROOT / 'kvserve/operators/pd/fp8_128k/libraries.json').read_bytes())
+    assert set(recipes) == {name for name, s in plan['libraries'].items() if s['builder'] == 'fp8'}
+    expected = {}
+    for name, spec in plan['libraries'].items():
+        if spec['builder'] == 'fp8':
+            recipe = recipes[name]
+            assert spec['paths'] == [recipe['runtime']] and spec['reference_sha256'] == recipe['elf_sha256'], name
+            assert files['kvserve/operators/pd/fp8_128k/src/' + recipe['source']] == recipe['sha256'], name
+        elif 'source' in spec:
+            unit = spec['source']
+            assert (unit if unit.startswith('kvserve/') else 'kvserve/operators/' + unit) in files, name
+        for rel in spec['paths']:
+            assert rel not in expected and Path(rel).name == name, rel
+            assert not Path(rel).is_absolute() and '..' not in Path(rel).parts, rel
+            expected[rel] = spec['reference_sha256']
+    retained = {p for spec in plan['retained'].values() for p in spec['paths']}
+    packaged = {p for p in files if p.endswith('.so')}
+    assert packaged == (retained if source else retained | set(expected))
+    for spec in plan['retained'].values():
+        for rel in spec['paths']:
+            assert files[rel] == spec['reference_sha256'], rel
+    if source:
+        assert manifest['native_build'] == key and not expected.keys() & files.keys()
+    else:
+        assert manifest['local_build']['binaries'] == {rel: files[rel] for rel in expected}
+    available = {**expected, **files}
+    maps = json.loads((ROOT / 'kvserve/FILE_MAP.json').read_bytes())
+    for group in maps.values():
+        for rel in group.values():
+            assert rel in available, rel
+    profile = json.loads((ROOT / 'benchmarks/pd/fp8_128k/profile.json').read_bytes())
+    assert profile['runtime'] == {dst: available[rel] for dst, rel in maps['pd_fp8_128k'].items()}
+
+
 def main():
+    if not __debug__:
+        raise SystemExit('Package verification requires Python assertions enabled')
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--images', action='store_true', help='Also stream-verify the large Docker archive.')
     args = parser.parse_args()
@@ -21,6 +64,7 @@ def main():
         assert alias.is_symlink() and os.readlink(alias) == target and alias.resolve().is_relative_to(ROOT), rel
     for rel, sha in manifest['files'].items():
         assert hashlib.sha256((ROOT/rel).read_bytes()).hexdigest() == sha, rel
+    verify_native(manifest)
     allowed = set(manifest['files']) | set(manifest.get('external_artifacts', {})) | {'MANIFEST.json'}
     unexpected = []
     for directory, subdirs, files in os.walk(ROOT):

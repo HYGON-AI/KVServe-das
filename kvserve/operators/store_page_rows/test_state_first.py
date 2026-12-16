@@ -1,4 +1,6 @@
-"""Standalone control-path test. Does not measure DCU performance."""
+# Modified by Hygon Information Technology Co., Ltd., 2026.
+
+"""Standalone control-path test. Does not measure HCU performance."""
 import time,ast,types,sys,collections
 from pathlib import Path
 from types import SimpleNamespace as S

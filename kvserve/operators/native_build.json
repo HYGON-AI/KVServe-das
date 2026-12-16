@@ -1,0 +1,1511 @@
+{
+  "libraries": {
+    "active105.so": {
+      "paths": [
+        "kvserve/native/pd/fp8_128k/packet127-native/active105.so"
+      ],
+      "reference_sha256": "c6575878ccc63ec552004880d90dafe6184690a4f1db8b518194ebf2a0d49582",
+      "builder": "fp8"
+    },
+    "cemit.so": {
+      "paths": [
+        "kvserve/native/pd/fp8_128k/packet127-native/cemit.so"
+      ],
+      "reference_sha256": "e3bcd87f52637b716f7b418c98631790b0ba83f36a772a5c0daeb73d46c91254",
+      "builder": "fp8"
+    },
+    "early1.so": {
+      "paths": [
+        "kvserve/native/pd/fp8_128k/packet127-native/early1.so"
+      ],
+      "reference_sha256": "9377ed8f5fb541d6c342912fb75cd19a7400824c26c950b52bc9e13718b2ecdd",
+      "builder": "fp8"
+    },
+    "early2.so": {
+      "paths": [
+        "kvserve/native/pd/fp8_128k/packet127-native/early2.so"
+      ],
+      "reference_sha256": "bb3cc338a79fb621d3131dc1c49aba96f0a07f1fd41477672c36e6551074eaa6",
+      "builder": "fp8"
+    },
+    "expand89.so": {
+      "paths": [
+        "kvserve/native/pd/fp8_128k/packet127-native/expand89.so"
+      ],
+      "reference_sha256": "8fa7cb08232c82289135c320da92ad802310118f64691c30e759e617d496f8a2",
+      "builder": "fp8"
+    },
+    "fetch100.so": {
+      "paths": [
+        "kvserve/native/pd/fp8_128k/packet127-native/fetch100.so"
+      ],
+      "reference_sha256": "dc7a354b4fe8f34a50aa8f0134757f6f6bd4c822c751a9952007a194c7e69b20",
+      "builder": "fp8"
+    },
+    "flat.so": {
+      "paths": [
+        "kvserve/native/pd/fp8_128k/packet127-native/flat.so"
+      ],
+      "reference_sha256": "9da6d9617fff366b43b8fb672a0abab451fcdbcc967a8440d332615f19b9b467",
+      "builder": "fp8"
+    },
+    "g44.so": {
+      "paths": [
+        "kvserve/native/pd/fp8_128k/decode-experiment/g28/g44.so"
+      ],
+      "reference_sha256": "aaffc857cce629633d64494c5ff033e610e92f2a7a1b14a7a324a1e2935f13f4",
+      "builder": "fp8"
+    },
+    "g46.so": {
+      "paths": [
+        "kvserve/native/pd/fp8_128k/decode-experiment/g28/g46.so"
+      ],
+      "reference_sha256": "ecb6e26abde32df9b6155b6598bdbcd4f788af71d8364bf5a77edfaef9ac7799",
+      "builder": "fp8"
+    },
+    "gemv28.so": {
+      "paths": [
+        "kvserve/native/pd/fp8_128k/decode-experiment/g28/gemv28.so"
+      ],
+      "reference_sha256": "fedf72b933afc8bb34b2dd69c7afc47ba64fc01b89844446c86c307f7d71d67a",
+      "builder": "fp8"
+    },
+    "kvserve_hcu_p0_hip_ops.so": {
+      "paths": [
+        "kvserve/native/store/kvserve_hcu_p0_hip_ops.so"
+      ],
+      "reference_sha256": "d6c0be602d6e98e1df401762b74d8ec8ef324a82c6ec3ea5981734e20eace139",
+      "builder": "team",
+      "required_exports": [
+        "PyInit_kvserve_hcu_p0_hip_ops"
+      ]
+    },
+    "lc.so": {
+      "paths": [
+        "quality-evaluation/src/lc.so"
+      ],
+      "reference_sha256": "30445b16393c72468f2dcde29e3377793b3575dc89293a6ae2d9b55fd3af6342",
+      "builder": "hip",
+      "source": "team/operators/mixhq_lc_d256/qwen-opt67-tuned.hip",
+      "required_exports": [
+        "lc_control_commit",
+        "lc_control_create",
+        "lc_control_destroy",
+        "lc_control_host",
+        "lc_control_mapped",
+        "lc_control_query",
+        "lc_control_submit",
+        "lc_control_wait",
+        "lc_decode_device",
+        "lc_decode_device_stream",
+        "lc_encode_device",
+        "lc_encode_device_async",
+        "lc_encode_device_stream",
+        "lc_encode_result",
+        "lc_event_wait",
+        "lc_graph_submit",
+        "lc_graphplan_create",
+        "lc_graphplan_decode",
+        "lc_graphplan_destroy",
+        "lc_graphplan_encode",
+        "lc_graphplan_host_size_ptr",
+        "lc_graphplan_result",
+        "lc_max_compressed_size",
+        "p0_compact_copy_launch",
+        "p0_compact_direct_launch",
+        "p0_encode_aligned_copy",
+        "p0_encode_direct_launch",
+        "p0_lc_encode_variant",
+        "p0_lc_variant_grid",
+        "p0_reset_status_launch",
+        "p0_stage_compact",
+        "p0_stage_compact_both",
+        "p0_stage_encode",
+        "p0_stage_encode_both",
+        "qwen_lc_encode",
+        "qwen_lc_inline",
+        "qwen_lc_tuned"
+      ]
+    },
+    "libcache-nd.so": {
+      "paths": [
+        "kvserve/native/store/libcache-nd.so"
+      ],
+      "reference_sha256": "dbd787c58ceb36a3fe57fe77974635c121426383c30d2f02f8d2ffaf515b2c1b",
+      "builder": "cache",
+      "required_exports": [
+        "kvserve_cache_nd"
+      ]
+    },
+    "libcodec-native-wait.so": {
+      "paths": [
+        "kvserve/native/pd/packet127/libcodec-native-wait.so",
+        "kvserve/native/store/libcodec-native-wait.so"
+      ],
+      "reference_sha256": "8b91f4b81299bf832469d144d5bcfd9ac9d8f62c17f975f36050a8ae08c5fb0a",
+      "builder": "hip",
+      "source": "pd/packet127/source/native_wait.hip",
+      "required_exports": [
+        "codec_event_wait",
+        "codec_stream_wait"
+      ]
+    },
+    "libdescriptor-fast.so": {
+      "paths": [
+        "kvserve/native/pd/packet127/libdescriptor-fast.so",
+        "kvserve/native/store/libdescriptor-fast.so"
+      ],
+      "reference_sha256": "e7fb336b72d675e148a5336c5718979aa325daa69f20b0277a87f8ad434920b8",
+      "builder": "python",
+      "source": "pd/packet127/source/descriptor_fast.cpp",
+      "required_exports": [
+        "kv_pairs",
+        "kv_rows"
+      ]
+    },
+    "libfp8-front-tiles.so": {
+      "paths": [
+        "kvserve/native/pd/packet127/libfp8-front-tiles.so"
+      ],
+      "reference_sha256": "ed8046bb739454a87a3b1f62e7c5843973d112a9e40684ac42c8fa6cf23a70e6",
+      "builder": "hip",
+      "source": "pd/packet127/source/fp8_front_tiles.hip",
+      "required_exports": [
+        "headmix_key_tile",
+        "headmix_value_tile"
+      ]
+    },
+    "libfp8-mixed-encode.so": {
+      "paths": [
+        "kvserve/native/pd/packet127/libfp8-mixed-encode.so"
+      ],
+      "reference_sha256": "04edd2adc20c460201268f086805527f64c42ab135c8204f56d2f3dcb212ec67",
+      "builder": "hip",
+      "source": "pd/packet127/source/fp8_mixed_encode.hip",
+      "required_exports": [
+        "headmix_mixed_0_2",
+        "headmix_mixed_0_3",
+        "headmix_mixed_1_2",
+        "headmix_mixed_1_3",
+        "lc_control_commit",
+        "lc_control_create",
+        "lc_control_destroy",
+        "lc_control_host",
+        "lc_control_mapped",
+        "lc_control_query",
+        "lc_control_submit",
+        "lc_control_wait",
+        "lc_decode_device",
+        "lc_decode_device_stream",
+        "lc_encode_device",
+        "lc_encode_device_async",
+        "lc_encode_device_stream",
+        "lc_encode_result",
+        "lc_event_wait",
+        "lc_graph_submit",
+        "lc_graphplan_create",
+        "lc_graphplan_decode",
+        "lc_graphplan_destroy",
+        "lc_graphplan_encode",
+        "lc_graphplan_host_size_ptr",
+        "lc_graphplan_result",
+        "lc_max_compressed_size",
+        "p0_compact_copy_launch",
+        "p0_compact_direct_launch",
+        "p0_encode_aligned_copy",
+        "p0_encode_direct_launch",
+        "p0_lc_encode_variant",
+        "p0_lc_variant_grid",
+        "p0_reset_status_launch",
+        "p0_stage_compact",
+        "p0_stage_compact_both",
+        "p0_stage_encode",
+        "p0_stage_encode_both",
+        "qwen_lc_encode",
+        "qwen_lc_inline",
+        "qwen_lc_tuned"
+      ]
+    },
+    "libfp8-packet-1.so": {
+      "paths": [
+        "kvserve/native/pd/packet127/libfp8-packet-1.so",
+        "kvserve/native/store/libfp8-packet-1.so"
+      ],
+      "reference_sha256": "48027b72d3d93fb7ee37523cc3105440ba64c437fec49afb38d20d60b4939682",
+      "builder": "hip",
+      "source": "pd/packet127/source/fp8_packet_fused.hip",
+      "flags": [
+        "-DPACKET_MODE=1"
+      ],
+      "required_exports": [
+        "headmix_finish_fast",
+        "headmix_finish_packetfast",
+        "headmix_qsa_test",
+        "lc67_encode_side",
+        "lc67_finish_packet",
+        "lc67_gather",
+        "lc67_gather_value",
+        "lc67_packet",
+        "lc_control_commit",
+        "lc_control_create",
+        "lc_control_destroy",
+        "lc_control_host",
+        "lc_control_mapped",
+        "lc_control_query",
+        "lc_control_submit",
+        "lc_control_wait",
+        "lc_decode_device",
+        "lc_decode_device_stream",
+        "lc_encode_device",
+        "lc_encode_device_async",
+        "lc_encode_device_stream",
+        "lc_encode_result",
+        "lc_event_wait",
+        "lc_graph_submit",
+        "lc_graphplan_create",
+        "lc_graphplan_decode",
+        "lc_graphplan_destroy",
+        "lc_graphplan_encode",
+        "lc_graphplan_host_size_ptr",
+        "lc_graphplan_result",
+        "lc_max_compressed_size",
+        "p0_compact_copy_launch",
+        "p0_compact_direct_launch",
+        "p0_encode_aligned_copy",
+        "p0_encode_direct_launch",
+        "p0_lc_encode_variant",
+        "p0_lc_variant_grid",
+        "p0_reset_status_launch",
+        "p0_stage_compact",
+        "p0_stage_compact_both",
+        "p0_stage_encode",
+        "p0_stage_encode_both",
+        "qwen_lc_encode",
+        "qwen_lc_inline",
+        "qwen_lc_tuned"
+      ]
+    },
+    "libfp8-qsa-wave.so": {
+      "paths": [
+        "kvserve/native/pd/packet127/libfp8-qsa-wave.so",
+        "kvserve/native/store/libfp8-qsa-wave.so"
+      ],
+      "reference_sha256": "2e19accb203de41a57162312cee10f0d40a0213a09a94038613ca2a172c1d7a5",
+      "builder": "hip",
+      "source": "pd/packet127/source/fp8_qsa_wave.hip",
+      "required_exports": [
+        "headmix_finish_fast",
+        "headmix_qsa_test",
+        "lc67_encode_side",
+        "lc67_finish_packet",
+        "lc67_gather",
+        "lc67_gather_value",
+        "lc67_packet",
+        "lc_control_commit",
+        "lc_control_create",
+        "lc_control_destroy",
+        "lc_control_host",
+        "lc_control_mapped",
+        "lc_control_query",
+        "lc_control_submit",
+        "lc_control_wait",
+        "lc_decode_device",
+        "lc_decode_device_stream",
+        "lc_encode_device",
+        "lc_encode_device_async",
+        "lc_encode_device_stream",
+        "lc_encode_result",
+        "lc_event_wait",
+        "lc_graph_submit",
+        "lc_graphplan_create",
+        "lc_graphplan_decode",
+        "lc_graphplan_destroy",
+        "lc_graphplan_encode",
+        "lc_graphplan_host_size_ptr",
+        "lc_graphplan_result",
+        "lc_max_compressed_size",
+        "p0_compact_copy_launch",
+        "p0_compact_direct_launch",
+        "p0_encode_aligned_copy",
+        "p0_encode_direct_launch",
+        "p0_lc_encode_variant",
+        "p0_lc_variant_grid",
+        "p0_reset_status_launch",
+        "p0_stage_compact",
+        "p0_stage_compact_both",
+        "p0_stage_encode",
+        "p0_stage_encode_both",
+        "qwen_lc_encode",
+        "qwen_lc_inline",
+        "qwen_lc_tuned"
+      ]
+    },
+    "libfp8-value-lc-optional.so": {
+      "paths": [
+        "kvserve/native/pd/packet127/libfp8-value-lc-optional.so",
+        "kvserve/native/store/libfp8-value-lc-optional.so"
+      ],
+      "reference_sha256": "576d4b7824da13f11e27fc5ffe7644958d9430b14146b5ad582a81c8614543aa",
+      "builder": "hip",
+      "source": "pd/packet127/source/fp8_value_lc_optional.hip",
+      "required_exports": [
+        "headmix_value_lc",
+        "lc_control_commit",
+        "lc_control_create",
+        "lc_control_destroy",
+        "lc_control_host",
+        "lc_control_mapped",
+        "lc_control_query",
+        "lc_control_submit",
+        "lc_control_wait",
+        "lc_decode_device",
+        "lc_decode_device_stream",
+        "lc_encode_device",
+        "lc_encode_device_async",
+        "lc_encode_device_stream",
+        "lc_encode_result",
+        "lc_event_wait",
+        "lc_graph_submit",
+        "lc_graphplan_create",
+        "lc_graphplan_decode",
+        "lc_graphplan_destroy",
+        "lc_graphplan_encode",
+        "lc_graphplan_host_size_ptr",
+        "lc_graphplan_result",
+        "lc_max_compressed_size",
+        "p0_compact_copy_launch",
+        "p0_compact_direct_launch",
+        "p0_encode_aligned_copy",
+        "p0_encode_direct_launch",
+        "p0_lc_encode_variant",
+        "p0_lc_variant_grid",
+        "p0_reset_status_launch",
+        "p0_stage_compact",
+        "p0_stage_compact_both",
+        "p0_stage_encode",
+        "p0_stage_encode_both",
+        "qwen_lc_encode",
+        "qwen_lc_inline",
+        "qwen_lc_tuned"
+      ]
+    },
+    "libgroup127-packet.so": {
+      "paths": [
+        "kvserve/native/pd/packet127/libgroup127-packet.so"
+      ],
+      "reference_sha256": "67d2411dfb90c419ac6691131f21f76276b5654b6c9309717d339cedcc3640a0",
+      "builder": "hip",
+      "source": "pd/packet127/source/group127_packet.hip",
+      "flags": [
+        "-DPACKET_MODE=1"
+      ],
+      "required_exports": [
+        "headmix_finish_fast",
+        "headmix_finish_packetfast",
+        "headmix_qsa_test",
+        "lc67_encode_side",
+        "lc67_finish_packet",
+        "lc67_gather",
+        "lc67_gather_value",
+        "lc67_packet",
+        "lc_control_commit",
+        "lc_control_create",
+        "lc_control_destroy",
+        "lc_control_host",
+        "lc_control_mapped",
+        "lc_control_query",
+        "lc_control_submit",
+        "lc_control_wait",
+        "lc_decode_device",
+        "lc_decode_device_stream",
+        "lc_encode_device",
+        "lc_encode_device_async",
+        "lc_encode_device_stream",
+        "lc_encode_result",
+        "lc_event_wait",
+        "lc_graph_submit",
+        "lc_graphplan_create",
+        "lc_graphplan_decode",
+        "lc_graphplan_destroy",
+        "lc_graphplan_encode",
+        "lc_graphplan_host_size_ptr",
+        "lc_graphplan_result",
+        "lc_max_compressed_size",
+        "p0_compact_copy_launch",
+        "p0_compact_direct_launch",
+        "p0_encode_aligned_copy",
+        "p0_encode_direct_launch",
+        "p0_lc_encode_variant",
+        "p0_lc_variant_grid",
+        "p0_reset_status_launch",
+        "p0_stage_compact",
+        "p0_stage_compact_both",
+        "p0_stage_encode",
+        "p0_stage_encode_both",
+        "qwen_lc_encode",
+        "qwen_lc_inline",
+        "qwen_lc_tuned"
+      ]
+    },
+    "libkvserve_hcu_p1_bitpack4.so": {
+      "paths": [
+        "kvserve/native/store/libkvserve_hcu_p1_bitpack4.so"
+      ],
+      "reference_sha256": "329d1d1c79a31fdd9ab70f6b14ac42b768b0bb2607754817cd388d9b37af2c76",
+      "builder": "team",
+      "required_exports": [
+        "p1_pack4",
+        "p1_unpack4"
+      ]
+    },
+    "libkvserve_uring_io.so": {
+      "paths": [
+        "kvserve/native/store/libkvserve_uring_io.so"
+      ],
+      "reference_sha256": "8d933b012a2af718026c39e7e886e604c7dc1d677c4a458a90fadd0d1e93aef9",
+      "builder": "cc",
+      "source": "kvserve/native/store/kvserve_uring_io.c",
+      "required_exports": [
+        "kv_uring_readv"
+      ]
+    },
+    "liblc67-control.so": {
+      "paths": [
+        "kvserve/native/pd/packet127/liblc67-control.so",
+        "kvserve/native/store/liblc67-control.so"
+      ],
+      "reference_sha256": "1b17f502882fd44d27835c9663e13f421644466ab1406e9c145af559186c5e9f",
+      "builder": "hip",
+      "source": "lc67/page_control.hip",
+      "required_exports": [
+        "lc67_capture_abort",
+        "lc67_capture_begin",
+        "lc67_capture_end",
+        "lc67_control_create",
+        "lc67_control_destroy",
+        "lc67_encode_launch_wait",
+        "lc67_restore_complete_wait"
+      ]
+    },
+    "liblc67-encode.so": {
+      "paths": [
+        "kvserve/native/store/liblc67-encode.so"
+      ],
+      "reference_sha256": "720d4bdec70e5bfa80281cf1712a1dd50195de2ad5d618de1fec6639ea6976e8",
+      "builder": "hip",
+      "source": "lc67/page_encode.hip",
+      "required_exports": [
+        "lc67_encode_side",
+        "lc67_finish_packet",
+        "lc67_gather",
+        "lc67_gather_value",
+        "lc67_packet",
+        "lc_control_commit",
+        "lc_control_create",
+        "lc_control_destroy",
+        "lc_control_host",
+        "lc_control_mapped",
+        "lc_control_query",
+        "lc_control_submit",
+        "lc_control_wait",
+        "lc_decode_device",
+        "lc_decode_device_stream",
+        "lc_encode_device",
+        "lc_encode_device_async",
+        "lc_encode_device_stream",
+        "lc_encode_result",
+        "lc_event_wait",
+        "lc_graph_submit",
+        "lc_graphplan_create",
+        "lc_graphplan_decode",
+        "lc_graphplan_destroy",
+        "lc_graphplan_encode",
+        "lc_graphplan_host_size_ptr",
+        "lc_graphplan_result",
+        "lc_max_compressed_size",
+        "p0_compact_copy_launch",
+        "p0_compact_direct_launch",
+        "p0_encode_aligned_copy",
+        "p0_encode_direct_launch",
+        "p0_lc_encode_variant",
+        "p0_lc_variant_grid",
+        "p0_reset_status_launch",
+        "p0_stage_compact",
+        "p0_stage_compact_both",
+        "p0_stage_encode",
+        "p0_stage_encode_both",
+        "qwen_lc_encode",
+        "qwen_lc_inline",
+        "qwen_lc_tuned"
+      ]
+    },
+    "liblc67-headmix-encode-direct.so": {
+      "paths": [
+        "kvserve/native/pd/packet127/liblc67-headmix-encode-direct.so",
+        "kvserve/native/store/liblc67-headmix-encode-direct.so"
+      ],
+      "reference_sha256": "85b2c6cc622a879c684e3e9e5dce45d663b20f0bdf26564302ec8a78a194b1de",
+      "builder": "hip",
+      "source": "pd/packet127/source/fp8_headmix_encode_direct.hip",
+      "required_exports": [
+        "lc67_encode_side",
+        "lc67_finish_packet",
+        "lc67_gather",
+        "lc67_gather_value",
+        "lc67_packet",
+        "lc_control_commit",
+        "lc_control_create",
+        "lc_control_destroy",
+        "lc_control_host",
+        "lc_control_mapped",
+        "lc_control_query",
+        "lc_control_submit",
+        "lc_control_wait",
+        "lc_decode_device",
+        "lc_decode_device_stream",
+        "lc_encode_device",
+        "lc_encode_device_async",
+        "lc_encode_device_stream",
+        "lc_encode_result",
+        "lc_event_wait",
+        "lc_graph_submit",
+        "lc_graphplan_create",
+        "lc_graphplan_decode",
+        "lc_graphplan_destroy",
+        "lc_graphplan_encode",
+        "lc_graphplan_host_size_ptr",
+        "lc_graphplan_result",
+        "lc_max_compressed_size",
+        "p0_compact_copy_launch",
+        "p0_compact_direct_launch",
+        "p0_encode_aligned_copy",
+        "p0_encode_direct_launch",
+        "p0_lc_encode_variant",
+        "p0_lc_variant_grid",
+        "p0_reset_status_launch",
+        "p0_stage_compact",
+        "p0_stage_compact_both",
+        "p0_stage_encode",
+        "p0_stage_encode_both",
+        "qwen_lc_encode",
+        "qwen_lc_inline",
+        "qwen_lc_tuned"
+      ]
+    },
+    "liblc67-headmix-encode.so": {
+      "paths": [
+        "kvserve/native/pd/packet127/liblc67-headmix-encode.so",
+        "kvserve/native/store/liblc67-headmix-encode.so"
+      ],
+      "reference_sha256": "9492c1c4880ea7e057f61da88d1c2a0c79ad98704a3dd9cc76db1df215a9458f",
+      "builder": "hip",
+      "source": "pd/packet127/source/fp8_headmix_encode.hip",
+      "required_exports": [
+        "lc67_encode_side",
+        "lc67_finish_packet",
+        "lc67_gather",
+        "lc67_gather_value",
+        "lc67_packet",
+        "lc_control_commit",
+        "lc_control_create",
+        "lc_control_destroy",
+        "lc_control_host",
+        "lc_control_mapped",
+        "lc_control_query",
+        "lc_control_submit",
+        "lc_control_wait",
+        "lc_decode_device",
+        "lc_decode_device_stream",
+        "lc_encode_device",
+        "lc_encode_device_async",
+        "lc_encode_device_stream",
+        "lc_encode_result",
+        "lc_event_wait",
+        "lc_graph_submit",
+        "lc_graphplan_create",
+        "lc_graphplan_decode",
+        "lc_graphplan_destroy",
+        "lc_graphplan_encode",
+        "lc_graphplan_host_size_ptr",
+        "lc_graphplan_result",
+        "lc_max_compressed_size",
+        "p0_compact_copy_launch",
+        "p0_compact_direct_launch",
+        "p0_encode_aligned_copy",
+        "p0_encode_direct_launch",
+        "p0_lc_encode_variant",
+        "p0_lc_variant_grid",
+        "p0_reset_status_launch",
+        "p0_stage_compact",
+        "p0_stage_compact_both",
+        "p0_stage_encode",
+        "p0_stage_encode_both",
+        "qwen_lc_encode",
+        "qwen_lc_inline",
+        "qwen_lc_tuned"
+      ]
+    },
+    "liblc67-headmix-key.so": {
+      "paths": [
+        "kvserve/native/pd/packet127/liblc67-headmix-key.so",
+        "kvserve/native/store/liblc67-headmix-key.so"
+      ],
+      "reference_sha256": "d04418ec3954921308ad8da52337b34464b7ac8a19568dce2db601af9f5df383",
+      "builder": "hip",
+      "source": "pd/packet127/source/fp8_headmix_key.hip",
+      "required_exports": [
+        "qwen_key_packed"
+      ]
+    },
+    "liblc67-headmix-restore.so": {
+      "paths": [
+        "kvserve/native/pd/packet127/liblc67-headmix-restore.so",
+        "kvserve/native/store/liblc67-headmix-restore.so"
+      ],
+      "reference_sha256": "65acaf4d08cca44707d362e09879610442d91ef4299ac811e44aca046bdb83ee",
+      "builder": "hip",
+      "source": "pd/packet127/source/fp8_headmix_restore.hip",
+      "required_exports": [
+        "lc67_restore",
+        "lc67_restore_resident",
+        "lc67_restore_resident_layers",
+        "lc67_restore_resident_layers_fused",
+        "lc_control_commit",
+        "lc_control_create",
+        "lc_control_destroy",
+        "lc_control_host",
+        "lc_control_mapped",
+        "lc_control_query",
+        "lc_control_submit",
+        "lc_control_wait",
+        "lc_decode_device",
+        "lc_decode_device_stream",
+        "lc_encode_device",
+        "lc_encode_device_async",
+        "lc_encode_device_stream",
+        "lc_encode_result",
+        "lc_event_wait",
+        "lc_graph_submit",
+        "lc_graphplan_create",
+        "lc_graphplan_decode",
+        "lc_graphplan_destroy",
+        "lc_graphplan_encode",
+        "lc_graphplan_host_size_ptr",
+        "lc_graphplan_result",
+        "lc_max_compressed_size",
+        "p0_decode_handoff_launch",
+        "p0_decode_inverse_launch",
+        "p0_launch_restore_sign_check",
+        "p0_lc_decode_scan",
+        "p0_lc_decode_scatter",
+        "p0_schedule_restore",
+        "qwen_joint_restore"
+      ]
+    },
+    "liblc67-headmix-value.so": {
+      "paths": [
+        "kvserve/native/pd/packet127/liblc67-headmix-value.so",
+        "kvserve/native/store/liblc67-headmix-value.so"
+      ],
+      "reference_sha256": "2ac2b86deb01d2988722c9f364f797924bb0871c4d21c1621af75672d9d869de",
+      "builder": "hip",
+      "source": "pd/packet127/source/fp8_headmix_value.hip",
+      "required_exports": [
+        "qwen_value_wide"
+      ]
+    },
+    "liblc67-restore.so": {
+      "paths": [
+        "kvserve/native/store/liblc67-restore.so"
+      ],
+      "reference_sha256": "5c8b6304429a47d4ae577a007dd4a7a7e518a280a38cf902f52f26c8bcdc9bbb",
+      "builder": "hip",
+      "source": "lc67/page_restore.hip",
+      "required_exports": [
+        "lc67_restore",
+        "lc67_restore_resident",
+        "lc67_restore_resident_layers",
+        "lc67_restore_resident_layers_fused",
+        "lc_control_commit",
+        "lc_control_create",
+        "lc_control_destroy",
+        "lc_control_host",
+        "lc_control_mapped",
+        "lc_control_query",
+        "lc_control_submit",
+        "lc_control_wait",
+        "lc_decode_device",
+        "lc_decode_device_stream",
+        "lc_encode_device",
+        "lc_encode_device_async",
+        "lc_encode_device_stream",
+        "lc_encode_result",
+        "lc_event_wait",
+        "lc_graph_submit",
+        "lc_graphplan_create",
+        "lc_graphplan_decode",
+        "lc_graphplan_destroy",
+        "lc_graphplan_encode",
+        "lc_graphplan_host_size_ptr",
+        "lc_graphplan_result",
+        "lc_max_compressed_size",
+        "p0_decode_handoff_launch",
+        "p0_decode_inverse_launch",
+        "p0_launch_restore_sign_check",
+        "p0_lc_decode_scan",
+        "p0_lc_decode_scatter",
+        "p0_schedule_restore",
+        "qwen_joint_restore"
+      ]
+    },
+    "libmain140-compact3.so": {
+      "paths": [
+        "kvserve/native/pd/packet127/libmain140-compact3.so",
+        "kvserve/native/store/libmain140-compact3.so"
+      ],
+      "reference_sha256": "513ddea46e21e60524c2d396f6b424b45d268d5a4fa0771797992c9237f3b56e",
+      "builder": "selected153",
+      "required_exports": [
+        "headmix_test_conversion",
+        "lc67_restore",
+        "lc67_restore_fused",
+        "lc67_restore_resident",
+        "lc67_restore_resident_layers",
+        "lc67_restore_resident_layers_fused",
+        "lc_control_commit",
+        "lc_control_create",
+        "lc_control_destroy",
+        "lc_control_host",
+        "lc_control_mapped",
+        "lc_control_query",
+        "lc_control_submit",
+        "lc_control_wait",
+        "lc_decode_device",
+        "lc_decode_device_stream",
+        "lc_encode_device",
+        "lc_encode_device_async",
+        "lc_encode_device_stream",
+        "lc_encode_result",
+        "lc_event_wait",
+        "lc_graph_submit",
+        "lc_graphplan_create",
+        "lc_graphplan_decode",
+        "lc_graphplan_destroy",
+        "lc_graphplan_encode",
+        "lc_graphplan_host_size_ptr",
+        "lc_graphplan_result",
+        "lc_max_compressed_size",
+        "p0_decode_handoff_launch",
+        "p0_decode_inverse_launch",
+        "p0_launch_restore_sign_check",
+        "p0_lc_decode_scan",
+        "p0_lc_decode_scatter",
+        "p0_schedule_restore",
+        "qwen_joint_restore"
+      ]
+    },
+    "libmain153-keycompare.so": {
+      "paths": [
+        "kvserve/native/pd/packet127/libmain153-keycompare.so",
+        "kvserve/native/store/libmain153-keycompare.so"
+      ],
+      "reference_sha256": "380aa79019881085350fbcdcb268cd31f4c8e05f85957e00e07069e776a3af23",
+      "builder": "selected153",
+      "required_exports": [
+        "headmix_key_tile",
+        "headmix_quant23_test",
+        "headmix_value_tile"
+      ]
+    },
+    "libmain153-vcompare.so": {
+      "paths": [
+        "kvserve/native/pd/packet127/libmain153-vcompare.so",
+        "kvserve/native/store/libmain153-vcompare.so"
+      ],
+      "reference_sha256": "dbaa467c43176ae7147888a7a406616ef1825e80006026896225f8e898c27b13",
+      "builder": "selected153",
+      "required_exports": [
+        "headmix_mixed_0_2",
+        "headmix_mixed_0_3",
+        "headmix_mixed_1_2",
+        "headmix_mixed_1_3",
+        "lc_control_commit",
+        "lc_control_create",
+        "lc_control_destroy",
+        "lc_control_host",
+        "lc_control_mapped",
+        "lc_control_query",
+        "lc_control_submit",
+        "lc_control_wait",
+        "lc_decode_device",
+        "lc_decode_device_stream",
+        "lc_encode_device",
+        "lc_encode_device_async",
+        "lc_encode_device_stream",
+        "lc_encode_result",
+        "lc_event_wait",
+        "lc_graph_submit",
+        "lc_graphplan_create",
+        "lc_graphplan_decode",
+        "lc_graphplan_destroy",
+        "lc_graphplan_encode",
+        "lc_graphplan_host_size_ptr",
+        "lc_graphplan_result",
+        "lc_max_compressed_size",
+        "p0_compact_copy_launch",
+        "p0_compact_direct_launch",
+        "p0_encode_aligned_copy",
+        "p0_encode_direct_launch",
+        "p0_lc_encode_variant",
+        "p0_lc_variant_grid",
+        "p0_reset_status_launch",
+        "p0_stage_compact",
+        "p0_stage_compact_both",
+        "p0_stage_encode",
+        "p0_stage_encode_both",
+        "qwen_lc_encode",
+        "qwen_lc_inline",
+        "qwen_lc_tuned"
+      ]
+    },
+    "libpage-control-batch-1.so": {
+      "paths": [
+        "kvserve/native/pd/packet127/libpage-control-batch-1.so",
+        "kvserve/native/store/libpage-control-batch-1.so"
+      ],
+      "reference_sha256": "acd88aa84be8dc9f40ba07932ebcfce594f9f237ce5cc311c434622e68ada517",
+      "builder": "hip",
+      "source": "pd/packet127/source/page_control_batch.hip",
+      "flags": [
+        "-DPUBLISH_MODE=1"
+      ],
+      "required_exports": [
+        "lc67_capture_abort",
+        "lc67_capture_begin",
+        "lc67_capture_end",
+        "lc67_control_create",
+        "lc67_control_destroy",
+        "lc67_encode_launch_wait",
+        "lc67_restore_complete_wait"
+      ]
+    },
+    "libpage-control-eventnode.so": {
+      "paths": [
+        "kvserve/native/pd/packet127/libpage-control-eventnode.so",
+        "kvserve/native/store/libpage-control-eventnode.so"
+      ],
+      "reference_sha256": "dec458d84ba5e65c7ad16d5c9be9ffca40bf070aea209e2afa68e47b8d046bb0",
+      "builder": "hip",
+      "source": "pd/packet127/source/page_control_eventnode.hip",
+      "flags": [
+        "-DPUBLISH_MODE=1"
+      ],
+      "required_exports": [
+        "lc67_async_launch",
+        "lc67_async_ready",
+        "lc67_async_wait",
+        "lc67_capture_abort",
+        "lc67_capture_begin",
+        "lc67_capture_end",
+        "lc67_control_create",
+        "lc67_control_destroy",
+        "lc67_encode_launch_wait",
+        "lc67_event_attach",
+        "lc67_event_create",
+        "lc67_event_destroy",
+        "lc67_event_query",
+        "lc67_event_sync",
+        "lc67_event_wait",
+        "lc67_restore_complete_wait"
+      ]
+    },
+    "libpage-rows.so": {
+      "paths": [
+        "kvserve/native/store/libpage-rows.so"
+      ],
+      "reference_sha256": "2d9ec089362f9662ed3df0709e95af976f37a5c5482b54bbbfa4d582bd9b7dda",
+      "builder": "rows",
+      "required_exports": [
+        "kvserve_page_rows_i64"
+      ]
+    },
+    "libpd-bulk-control.so": {
+      "paths": [
+        "kvserve/native/pd/packet127/libpd-bulk-control.so"
+      ],
+      "reference_sha256": "18320ac9bdba962e49e43ef79582f11cf130fa5bdabbca1e35e9b506f1864c6a",
+      "builder": "hip",
+      "source": "pd/packet127/e2e-bulk/bulk_control.hip",
+      "required_exports": [
+        "lc67_capture_abort",
+        "lc67_capture_begin",
+        "lc67_capture_end",
+        "lc67_control_create",
+        "lc67_control_destroy",
+        "lc67_encode_launch_wait",
+        "lc67_restore_complete_wait"
+      ]
+    },
+    "libpd-bulk-packet.so": {
+      "paths": [
+        "kvserve/native/pd/packet127/libpd-bulk-packet.so"
+      ],
+      "reference_sha256": "c1d6c58b7329d25d0298eb3f97cbee9f8c3161ea4175d72b944f011879f414be",
+      "builder": "hip",
+      "source": "pd/packet127/e2e-bulk/packet_bulk.hip",
+      "required_exports": [
+        "pd_bulk_compact",
+        "pd_bulk_copy_lengths"
+      ]
+    },
+    "libpd-direct-restore.so": {
+      "paths": [
+        "kvserve/native/pd/fp8_128k/packet127-native/libpd-direct-restore.so"
+      ],
+      "reference_sha256": "79aeb3024610a5df46194e313c597f3a4353d65288f8c9a1f66de4b5f9eb344b",
+      "builder": "fp8"
+    },
+    "libpd-frameprep.so": {
+      "paths": [
+        "kvserve/native/pd/fp8_128k/packet127-native/libpd-frameprep.so"
+      ],
+      "reference_sha256": "5fe9ed6210600ccf74c9d13528612d66c6bb03afdcd57d40144aa9757ce674ea",
+      "builder": "fp8"
+    },
+    "libpd-gdn-fused.so": {
+      "paths": [
+        "kvserve/native/pd/fp8_128k/packet127-native/libpd-gdn-fused.so"
+      ],
+      "reference_sha256": "a002b4ec3fdf2b59443521c7980e4b7302ce8eadac3f42561c0149359173ef9b",
+      "builder": "fp8"
+    },
+    "libpd-gdn130.so": {
+      "paths": [
+        "kvserve/native/pd/packet127/libpd-gdn130.so"
+      ],
+      "reference_sha256": "c4ccd11da432994c68dde5c0f10955c9d7b98722294819e2db6a3f404f659e93",
+      "builder": "hip",
+      "source": "pd/packet127/pd_gdn130.hip",
+      "required_exports": [
+        "pd_conv130",
+        "pd_gdn130"
+      ]
+    },
+    "libpd-lcwrite-restore.so": {
+      "paths": [
+        "kvserve/native/pd/fp8_128k/packet127-native/libpd-lcwrite-restore.so"
+      ],
+      "reference_sha256": "bffdc2ca54885156fe50b40edb2adc4da17259d6acfc2aaf0c68b1589c707a8a",
+      "builder": "fp8"
+    },
+    "libpd-pack-stripe.so": {
+      "paths": [
+        "kvserve/native/pd/fp8_128k/packet127-native/libpd-pack-stripe.so"
+      ],
+      "reference_sha256": "affa6a7013601cbb9fd714729b80e2f57b23319b630697f822b14b1d953f4ebc",
+      "builder": "fp8"
+    },
+    "libpd-packet-copy-bulk.so": {
+      "paths": [
+        "kvserve/native/pd/packet127/libpd-packet-copy-bulk.so"
+      ],
+      "reference_sha256": "ee4424d4437200d71b8d481913976b1549af3f7c9309bef4ddd1b275214dc5e2",
+      "builder": "hip",
+      "source": "pd/packet127/e2e-bulk/pd_packet_copy_bulk.hip",
+      "required_exports": [
+        "pd_copy_packets"
+      ]
+    },
+    "libpd-packet-copy.so": {
+      "paths": [
+        "kvserve/native/pd/packet127/libpd-packet-copy.so"
+      ],
+      "reference_sha256": "cac156585cff20cd9c5ca3e9ed3a7925df9a57ece0454fa2db8996df3ae45ac8",
+      "builder": "hip",
+      "source": "pd/packet127/pd_packet_copy.hip",
+      "required_exports": [
+        "pd_copy_packets"
+      ]
+    },
+    "libpd-pairprep.so": {
+      "paths": [
+        "kvserve/native/pd/fp8_128k/packet127-native/libpd-pairprep.so"
+      ],
+      "reference_sha256": "11c914275116ecc4e27d3341ada7f81066c62873f9fb5703af2a21185be9b8d2",
+      "builder": "fp8"
+    },
+    "libpd-qsa-elide.so": {
+      "paths": [
+        "kvserve/native/pd/fp8_128k/packet127-native/libpd-qsa-elide.so"
+      ],
+      "reference_sha256": "cd8a49e32520d77f348619cacf852de3881f0e9aad6b457ac10ef2f54c6d0907",
+      "builder": "fp8"
+    },
+    "libpd-sendprep.so": {
+      "paths": [
+        "kvserve/native/pd/fp8_128k/packet127-native/libpd-sendprep.so"
+      ],
+      "reference_sha256": "aa1a7293bd2c675e002dd47bbaf5312dac49706a49c8dba9d1cb65d303e5aa03",
+      "builder": "fp8"
+    },
+    "libpd-unpack-flow.so": {
+      "paths": [
+        "kvserve/native/pd/fp8_128k/packet127-native/libpd-unpack-flow.so"
+      ],
+      "reference_sha256": "815184e17a9dda3621c734f7eb7e76eb84eb03548db9decc5890343086de4f21",
+      "builder": "fp8"
+    },
+    "libpd-unpack-tiles.so": {
+      "paths": [
+        "kvserve/native/pd/fp8_128k/packet127-native/libpd-unpack-tiles.so"
+      ],
+      "reference_sha256": "ea24f96354f41640a565ba0508670fc6b0d46cb70459a3d770467324169027cc",
+      "builder": "fp8"
+    },
+    "libpd-wide-key.so": {
+      "paths": [
+        "kvserve/native/pd/fp8_128k/packet127-native/libpd-wide-key.so"
+      ],
+      "reference_sha256": "4c55482ede4eec086e2ce9aed7c83d69d1e35fb5cf9b31cab8981d8623842f60",
+      "builder": "fp8"
+    },
+    "libpd-wide-mixed.so": {
+      "paths": [
+        "kvserve/native/pd/fp8_128k/packet127-native/libpd-wide-mixed.so"
+      ],
+      "reference_sha256": "7f112e83457f7023fe9f620de6cff163bea6d0b4c31346875491585c039de8e4",
+      "builder": "fp8"
+    },
+    "libpd-wide-packet.so": {
+      "paths": [
+        "kvserve/native/pd/fp8_128k/packet127-native/libpd-wide-packet.so"
+      ],
+      "reference_sha256": "b01e4f7f0c9031c52dc80870bacbf340454c4247739cb18edb3bb596a8099877",
+      "builder": "fp8"
+    },
+    "libqwen-fused-page-base.so": {
+      "paths": [
+        "kvserve/native/pd/d256/libqwen-fused-page-base.so"
+      ],
+      "reference_sha256": "2b5aebcff9a3d2550ffa3c79c083f3c5ac270bf3e2a0927761c0a08a862d11e9",
+      "builder": "d256",
+      "required_exports": [
+        "qwen_front_fuses_key",
+        "qwen_pack",
+        "qwen_pack_key_split"
+      ]
+    },
+    "libqwen-pair.so": {
+      "paths": [
+        "kvserve/native/pd/d256/libqwen-pair.so"
+      ],
+      "reference_sha256": "3c712d556e0c13ba1e418100e30faa567b24d61e69ee6e9092142e2ceea1c066",
+      "builder": "d256",
+      "required_exports": [
+        "lc_control_commit",
+        "lc_control_create",
+        "lc_control_destroy",
+        "lc_control_host",
+        "lc_control_mapped",
+        "lc_control_query",
+        "lc_control_submit",
+        "lc_control_wait",
+        "lc_decode_device",
+        "lc_decode_device_stream",
+        "lc_encode_device",
+        "lc_encode_device_async",
+        "lc_encode_device_stream",
+        "lc_encode_result",
+        "lc_event_wait",
+        "lc_graph_submit",
+        "lc_graphplan_create",
+        "lc_graphplan_decode",
+        "lc_graphplan_destroy",
+        "lc_graphplan_encode",
+        "lc_graphplan_host_size_ptr",
+        "lc_graphplan_result",
+        "lc_max_compressed_size",
+        "p0_compact_copy_launch",
+        "p0_compact_direct_launch",
+        "p0_encode_aligned_copy",
+        "p0_encode_direct_launch",
+        "p0_lc_encode_variant",
+        "p0_lc_variant_grid",
+        "p0_reset_status_launch",
+        "p0_stage_compact",
+        "p0_stage_compact_both",
+        "p0_stage_encode",
+        "p0_stage_encode_both",
+        "qwen_completion_create",
+        "qwen_completion_destroy",
+        "qwen_completion_wait",
+        "qwen_lc_encode",
+        "qwen_lc_finish_pair",
+        "qwen_lc_inline",
+        "qwen_lc_stage",
+        "qwen_lc_tuned"
+      ]
+    },
+    "libqwen-restore.so": {
+      "paths": [
+        "kvserve/native/pd/d256/libqwen-restore.so"
+      ],
+      "reference_sha256": "efb73b611964239b4c0674284f4841b148f695f259b3207307f4d067419f7d1f",
+      "builder": "d256",
+      "required_exports": [
+        "lc_control_commit",
+        "lc_control_create",
+        "lc_control_destroy",
+        "lc_control_host",
+        "lc_control_mapped",
+        "lc_control_query",
+        "lc_control_submit",
+        "lc_control_wait",
+        "lc_decode_device",
+        "lc_decode_device_stream",
+        "lc_encode_device",
+        "lc_encode_device_async",
+        "lc_encode_device_stream",
+        "lc_encode_result",
+        "lc_event_wait",
+        "lc_graph_submit",
+        "lc_graphplan_create",
+        "lc_graphplan_decode",
+        "lc_graphplan_destroy",
+        "lc_graphplan_encode",
+        "lc_graphplan_host_size_ptr",
+        "lc_graphplan_result",
+        "lc_max_compressed_size",
+        "p0_decode_handoff_launch",
+        "p0_decode_inverse_launch",
+        "p0_launch_restore_sign_check",
+        "p0_lc_decode_scan",
+        "p0_lc_decode_scatter",
+        "p0_schedule_restore",
+        "qwen_lc_writeback",
+        "qwen_lc_writeback_direct"
+      ]
+    },
+    "libstorage-group153.so": {
+      "paths": [
+        "kvserve/native/store/libstorage-group153.so"
+      ],
+      "reference_sha256": "ca129c2e9d27491736ce251e6c955e9af16b5b9977518eb739cf7c197058f204",
+      "builder": "hip",
+      "source": "lc67/storage_group153.hip",
+      "required_exports": [
+        "storage_pack",
+        "storage_unpack"
+      ]
+    },
+    "libstore-r40.so": {
+      "paths": [
+        "kvserve/native/store/libstore-r40.so"
+      ],
+      "reference_sha256": "28dcdc6056312d2bdc8cc6fb24974192f5d11e88cf12b860991d6cc25221bf39",
+      "builder": "r40",
+      "required_exports": [
+        "headmix_test_conversion",
+        "kvserve_store_r40_version",
+        "lc67_restore",
+        "lc67_restore_fused",
+        "lc67_restore_resident",
+        "lc67_restore_resident_layers",
+        "lc67_restore_resident_layers_fused",
+        "lc_control_commit",
+        "lc_control_create",
+        "lc_control_destroy",
+        "lc_control_host",
+        "lc_control_mapped",
+        "lc_control_query",
+        "lc_control_submit",
+        "lc_control_wait",
+        "lc_decode_device",
+        "lc_decode_device_stream",
+        "lc_encode_device",
+        "lc_encode_device_async",
+        "lc_encode_device_stream",
+        "lc_encode_result",
+        "lc_event_wait",
+        "lc_graph_submit",
+        "lc_graphplan_create",
+        "lc_graphplan_decode",
+        "lc_graphplan_destroy",
+        "lc_graphplan_encode",
+        "lc_graphplan_host_size_ptr",
+        "lc_graphplan_result",
+        "lc_max_compressed_size",
+        "p0_decode_handoff_launch",
+        "p0_decode_inverse_launch",
+        "p0_launch_restore_sign_check",
+        "p0_lc_decode_scan",
+        "p0_lc_decode_scatter",
+        "p0_schedule_restore",
+        "qwen_joint_restore"
+      ]
+    },
+    "libtransfer133-qpack.so": {
+      "paths": [
+        "kvserve/native/pd/packet127/libtransfer133-qpack.so",
+        "kvserve/native/store/libtransfer133-qpack.so"
+      ],
+      "reference_sha256": "e60f76d462f360f836a953346979e90dbe22472de446acc8fd04b355452f73be",
+      "builder": "selected153",
+      "required_exports": [
+        "headmix_finish_fast",
+        "headmix_finish_packetfast",
+        "headmix_qsa_test",
+        "lc67_encode_side",
+        "lc67_finish_packet",
+        "lc67_gather",
+        "lc67_gather_value",
+        "lc67_packet",
+        "lc_control_commit",
+        "lc_control_create",
+        "lc_control_destroy",
+        "lc_control_host",
+        "lc_control_mapped",
+        "lc_control_query",
+        "lc_control_submit",
+        "lc_control_wait",
+        "lc_decode_device",
+        "lc_decode_device_stream",
+        "lc_encode_device",
+        "lc_encode_device_async",
+        "lc_encode_device_stream",
+        "lc_encode_result",
+        "lc_event_wait",
+        "lc_graph_submit",
+        "lc_graphplan_create",
+        "lc_graphplan_decode",
+        "lc_graphplan_destroy",
+        "lc_graphplan_encode",
+        "lc_graphplan_host_size_ptr",
+        "lc_graphplan_result",
+        "lc_max_compressed_size",
+        "p0_compact_copy_launch",
+        "p0_compact_direct_launch",
+        "p0_encode_aligned_copy",
+        "p0_encode_direct_launch",
+        "p0_lc_encode_variant",
+        "p0_lc_variant_grid",
+        "p0_reset_status_launch",
+        "p0_stage_compact",
+        "p0_stage_compact_both",
+        "p0_stage_encode",
+        "p0_stage_encode_both",
+        "qwen_lc_encode",
+        "qwen_lc_inline",
+        "qwen_lc_tuned"
+      ]
+    },
+    "p65m49.so": {
+      "paths": [
+        "kvserve/native/pd/fp8_128k/packet127-native/p65m49.so"
+      ],
+      "reference_sha256": "8029a075879672f85cd8917cd09e71666d67c56669cc344a73deb61c9229b733",
+      "builder": "fp8"
+    },
+    "pkvs.so": {
+      "paths": [
+        "kvserve/native/pd/fp8_128k/packet127-native/pkvs.so"
+      ],
+      "reference_sha256": "c5711263a62e56d8fae2dc4b36fa10d951526c035d4dfaaa831bffb27b117931",
+      "builder": "fp8"
+    },
+    "post14v4.so": {
+      "paths": [
+        "kvserve/native/pd/fp8_128k/packet127-native/post14v4.so"
+      ],
+      "reference_sha256": "725e9ff9fcd93b9afe0d2125a5742da7148ce3373021a473daec8d06c6d39c67",
+      "builder": "fp8"
+    },
+    "q12emit.so": {
+      "paths": [
+        "kvserve/native/pd/fp8_128k/packet127-native/q12emit.so"
+      ],
+      "reference_sha256": "2ed44a40e89ba323e39d6dedfcc38914dea268b78ac145ea5e0ec1f7082161d2",
+      "builder": "fp8"
+    },
+    "q12one.so": {
+      "paths": [
+        "kvserve/native/pd/fp8_128k/packet127-native/q12one.so"
+      ],
+      "reference_sha256": "57e2ac43ab4eb9dd39b6cc428b701081bd1c6e32f76129f3decf5a7a42c29f91",
+      "builder": "fp8"
+    },
+    "q12two.so": {
+      "paths": [
+        "kvserve/native/pd/fp8_128k/packet127-native/q12two.so"
+      ],
+      "reference_sha256": "e65d61cf66f23324e475240aac66f44f649f32ea6d578e521eddd98f89eff105",
+      "builder": "fp8"
+    },
+    "r39map.so": {
+      "paths": [
+        "kvserve/native/pd/fp8_128k/packet127-native/r39map.so"
+      ],
+      "reference_sha256": "7f1745d09cf02185f68b0f5809a1dd07478c4ababbd23f242432105da60d940b",
+      "builder": "fp8"
+    },
+    "r40bulk.so": {
+      "paths": [
+        "kvserve/native/pd/fp8_128k/packet127-native/r40bulk.so"
+      ],
+      "reference_sha256": "910351c570a751c5b0f95efd596f3d9852f772ba083c531ce35a5be0b9fe8cc5",
+      "builder": "fp8"
+    },
+    "r40tail.so": {
+      "paths": [
+        "kvserve/native/pd/fp8_128k/packet127-native/r40tail.so"
+      ],
+      "reference_sha256": "d39548c5f0fed589680ee08ec4ea5581cea301d538609af091dd7c04b12975a8",
+      "builder": "fp8"
+    },
+    "r64m49h1.so": {
+      "paths": [
+        "kvserve/native/pd/fp8_tp2/r64m49h1.so"
+      ],
+      "reference_sha256": "510d55a1068c882fd8c3178510918baeddd87e67eb268601097fa01a5655cad2",
+      "builder": "fp8"
+    },
+    "r64m49h2.so": {
+      "paths": [
+        "kvserve/native/pd/fp8_128k/packet127-native/r64m49h2.so"
+      ],
+      "reference_sha256": "bdf66ad51e9773ac60cc73193b8b1e3559153893470cffafc4098edf446aac36",
+      "builder": "fp8"
+    },
+    "read129b.so": {
+      "paths": [
+        "kvserve/native/pd/fp8_128k/packet127-native/read129b.so"
+      ],
+      "reference_sha256": "ef2f7a8285c83146a2e9376a8db77f93f02efcaa64b3077fbfa448f765f016a1",
+      "builder": "fp8"
+    },
+    "read86.so": {
+      "paths": [
+        "kvserve/native/pd/fp8_128k/packet127-native/read86.so"
+      ],
+      "reference_sha256": "c79ab3676c2f4d9651e67e44fd4243cc740d419164dd029e10b5ca5195714b92",
+      "builder": "fp8"
+    },
+    "read93.so": {
+      "paths": [
+        "kvserve/native/pd/fp8_128k/packet127-native/read93.so"
+      ],
+      "reference_sha256": "263b72443ceb9b0dc3818fbc1351309e9eccbae2bc2c1a0f7884aab0427d8947",
+      "builder": "fp8"
+    },
+    "read95.so": {
+      "paths": [
+        "kvserve/native/pd/fp8_128k/packet127-native/read95.so"
+      ],
+      "reference_sha256": "8a41c260926558ab377fc06a9c7084aa9c380697583f4a4d00a4bd89484b7b7d",
+      "builder": "fp8"
+    },
+    "resident87.so": {
+      "paths": [
+        "kvserve/native/pd/fp8_128k/packet127-native/resident87.so"
+      ],
+      "reference_sha256": "43526f454b751562b3159807977a0318d2b079946220a03c3936f665aee52191",
+      "builder": "fp8"
+    },
+    "scale32.so": {
+      "paths": [
+        "kvserve/native/pd/fp8_128k/packet127-native/scale32.so"
+      ],
+      "reference_sha256": "c1084121ec3435b54e4bcb890f508f31cb8eceefe777f22e2e89b32cb4e694b8",
+      "builder": "fp8"
+    },
+    "scnet_native_submit.cpython-310-x86_64-linux-gnu.so": {
+      "paths": [
+        "kvserve/adapters/store/scnet_native_submit.cpython-310-x86_64-linux-gnu.so"
+      ],
+      "reference_sha256": "5a4b9fa86e482ed24cd4f0ef7c1d4431970ac15f17cec45d34f934f6295f17bf",
+      "builder": "python",
+      "source": "kvserve/native/store/scnet_native_submit.c",
+      "flags": [
+        "-ldl"
+      ],
+      "required_exports": [
+        "PyInit_scnet_native_submit"
+      ]
+    }
+  },
+  "retained": {
+    "libfp8-restore-value-precision-2.so": {
+      "paths": [
+        "kvserve/native/pd/packet127/libfp8-restore-value-precision-2.so",
+        "kvserve/native/store/libfp8-restore-value-precision-2.so"
+      ],
+      "reference_sha256": "2cdedd28397fad7c1e61e0ce2178635cfa64c0b07f7f0ecd6d29456466111557",
+      "reason": "unconfirmed_flags",
+      "unit": "pd/packet127/source/fp8_restore_value_precision.hip"
+    },
+    "libgdn130.so": {
+      "paths": [
+        "kvserve/native/store/libgdn130.so"
+      ],
+      "reference_sha256": "227fb2671d0bf9f3e9ae7b2b2ee92107949a5f3c869f1aa0d243c0df53b4f40e",
+      "reason": "missing_source",
+      "unit": "gdn.hip"
+    },
+    "libgroup127-restore.so": {
+      "paths": [
+        "kvserve/native/pd/packet127/libgroup127-restore.so"
+      ],
+      "reference_sha256": "cd0a77094b75ae596bafd5b57e2ad42245fb67a4548085c52ba6aec403881433",
+      "reason": "unconfirmed_flags",
+      "unit": "pd/packet127/source/group127_restore.hip"
+    },
+    "liblc_runtime_opt.so": {
+      "paths": [
+        "kvserve/native/pd/lc-build/liblc_runtime_opt.so"
+      ],
+      "reference_sha256": "5dc57ec4f7f649e0358dc8e3c4a014bfc08a206a3d5b5ba5111453ffd75900e2",
+      "reason": "missing_source",
+      "unit": "lc_runtime_opt.hip"
+    },
+    "libqwen-encode-current.so": {
+      "paths": [
+        "kvserve/native/pd/libqwen-encode-current.so"
+      ],
+      "reference_sha256": "125e6363df6ac7dad59ff5509d6bcac76e0f080f57b0dc2fd00e0c89f8f35112",
+      "reason": "missing_source",
+      "unit": "qwen-encode-current.hip"
+    },
+    "libqwen-fused-base.so": {
+      "paths": [
+        "kvserve/native/pd/libqwen-fused-base.so"
+      ],
+      "reference_sha256": "16559749df852583238fd01472836ce01af2d4397d55232cbe6ad4e0e48a2388",
+      "reason": "missing_source",
+      "unit": "qwen-fused.hip"
+    },
+    "libqwen-fused.so": {
+      "paths": [
+        "kvserve/native/pd/libqwen-fused.so"
+      ],
+      "reference_sha256": "f2467fd84562cf2df06b33f5e085a5e02670d3dc4d0d0dbc9249106ff40a82df",
+      "reason": "missing_source",
+      "unit": "qwen-fused.hip"
+    },
+    "libqwen-restore-current.so": {
+      "paths": [
+        "kvserve/native/pd/libqwen-restore-current.so"
+      ],
+      "reference_sha256": "cfd6a5da793902607e96a2f9b089d709b20e3d88c5b1354e5f2c1eadec201001",
+      "reason": "missing_source",
+      "unit": "qwen-restore-current.hip"
+    },
+    "libqwen-writeback-base.so": {
+      "paths": [
+        "kvserve/native/pd/libqwen-writeback-base.so"
+      ],
+      "reference_sha256": "49fde40a7940e5ee71c25811b0bd85b0c7ccfc53840b4c9a2670b32c6521ffcb",
+      "reason": "missing_source",
+      "unit": "qwen-writeback.hip"
+    }
+  }
+}

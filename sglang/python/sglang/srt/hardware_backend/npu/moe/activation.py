@@ -1,3 +1,5 @@
+# Modified by Hygon Information Technology Co., Ltd., 2026.
+
 from abc import ABC, abstractmethod
 from typing import Any, Optional, Tuple
 
@@ -63,7 +65,7 @@ class NPUSituQuant(BaseActivation):
 
     def _get_quantizer(self):
         if self._quantizer is None:
-            # Prefer Triton (DCU); fall back to torch.ops.npu when available.
+            # Prefer Triton (HCU); fall back to torch.ops.npu when available.
             try:
                 from pathlib import Path
                 import sys

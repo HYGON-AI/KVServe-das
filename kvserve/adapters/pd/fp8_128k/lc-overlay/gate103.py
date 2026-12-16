@@ -1,3 +1,5 @@
+# Modified by Hygon Information Technology Co., Ltd., 2026.
+
 """An explicit service boundary for one active KVServe D request.
 Guard both producers. Permit preflight and ordinary warmups to use original
 destination pages; compact transport stays enabled for both. No model hooks.
@@ -24,7 +26,7 @@ class SingleRoom:
         self.mutex=threading.RLock()
         # Never ack an owner0 restore without a corresponding reservation.
         a.split._restore_rows=self.dispatch
-        x=Path(os.environ['KVSERVE_DCU_NATIVE_DIR'])/'expand89.so'
+        x=Path(os.environ['KVSERVE_HCU_NATIVE_DIR'])/'expand89.so'
         if hashlib.sha256(x.read_bytes()).hexdigest()!='8fa7cb08232c82289135c320da92ad802310118f64691c30e759e617d496f8a2':
             raise ValueError('wrong recovery library')
         self.expander=C.CDLL(str(x))

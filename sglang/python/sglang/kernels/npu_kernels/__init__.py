@@ -1,4 +1,6 @@
-"""NPU/DCU Triton kernels (Ascend-op compatible).
+# Modified by Hygon Information Technology Co., Ltd., 2026.
+
+"""NPU/HCU Triton kernels (Ascend-op compatible).
 
 Prefer importing symbols from submodules directly, e.g.::
 

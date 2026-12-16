@@ -1,3 +1,5 @@
+# Modified by Hygon Information Technology Co., Ltd., 2026.
+
 """P/D framing for the verified 12-layer FP8 main-KV + QSA codec.
 
 The codec math and packet contents are unchanged from v127. This adapter only
@@ -52,7 +54,7 @@ class PacketFrames:
         self.host=torch.empty((self.max_pages,2),dtype=torch.int64,pin_memory=True)
         self.desc=mapped_pointer(self.host)
         self.values=(C.c_int64*(self.max_pages*2)).from_address(self.host.data_ptr())
-        self.lib=C.CDLL(str(Path(os.environ['KVSERVE_DCU_NATIVE_DIR'])/('libpd-packet-copy-bulk.so' if os.environ.get('KVSERVE_PD_BULK_ENCODE')=='1' or self.max_pages==512 else 'libpd-packet-copy.so')))
+        self.lib=C.CDLL(str(Path(os.environ['KVSERVE_HCU_NATIVE_DIR'])/('libpd-packet-copy-bulk.so' if os.environ.get('KVSERVE_PD_BULK_ENCODE')=='1' or self.max_pages==512 else 'libpd-packet-copy.so')))
         self.copy=bind(self.lib,'pd_copy_packets',[P,P,P,I,I,I,I,P])
         self.profile=[FORMAT,layers,levels,self.max_pages,CAPACITY]
         self.rows=rows

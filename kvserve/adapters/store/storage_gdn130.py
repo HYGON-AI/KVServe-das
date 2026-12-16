@@ -1,3 +1,5 @@
+# Modified by Hygon Information Technology Co., Ltd., 2026.
+
 import ctypes as C
 from pathlib import Path
 import torch
@@ -14,9 +16,9 @@ class HybridCodec(Baseline):
   recurrent,conv={4:(196608,7680),8:(98304,3840)}[tp]
   assert all(t[0].numel()==recurrent and t.dtype==torch.float32 for t in self.parts[:36])
   assert all(t[0].numel()==conv and t.dtype==torch.bfloat16 for t in self.parts[36:])
-  self.lib=C.CDLL(str(Path(__import__('os').environ['KVSERVE_DCU_NATIVE_DIR'])/'libgdn130.so'))
+  self.lib=C.CDLL(str(Path(__import__('os').environ['KVSERVE_HCU_NATIVE_DIR'])/'libgdn130.so'))
   self.ef=bind(self.lib,'gdn_encode',[P,P,P,I,P,I,P]);self.df=bind(self.lib,'gdn_decode',[P,P,P,I,P,I,P])
-  ctrl=C.CDLL(str(Path(__import__('os').environ['KVSERVE_DCU_NATIVE_DIR'])/'libpage-control-batch-1.so'))
+  ctrl=C.CDLL(str(Path(__import__('os').environ['KVSERVE_HCU_NATIVE_DIR'])/'libpage-control-batch-1.so'))
   self.enc=LC67Control(ctrl,stream);self.dec=LC67Control(ctrl,stream);self._ctrl=ctrl;self._dec_by_wire={}
   self.hostrows=torch.empty(4,dtype=torch.int64,pin_memory=True)
   self.hostpairs=torch.empty((4,2),dtype=torch.int64,pin_memory=True)

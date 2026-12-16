@@ -1,3 +1,5 @@
+# Modified by Hygon Information Technology Co., Ltd., 2026.
+
 """No-Hadamard FP8 head-wise MixHQ + LC, with grouped QSA INT4.
 K uses 256-token channel statistics; V uses per-token D256 statistics.
 Native front kernels read FP8 pages directly; restoration writes FP8 directly.
@@ -15,7 +17,7 @@ FRAME_OFFSET=15808
 LAYERS=list(range(3,48,4))
 P=C.c_void_p;I=C.c_int
 OPTIONS=set(os.environ.get('CODEC_OPT','rows,vstore,direct,resident,keytile,vtile,mapped,vlc,qsawave,serial,hostfast,lut,descriptors,registers,mailbox,nocodes,layout,restore_async,packetfast').split(','))
-_waitlib=C.CDLL(str(Path(os.environ['KVSERVE_DCU_NATIVE_DIR'])/'libcodec-native-wait.so'))
+_waitlib=C.CDLL(str(Path(os.environ['KVSERVE_HCU_NATIVE_DIR'])/'libcodec-native-wait.so'))
 for _name in ('codec_stream_wait','codec_event_wait'):
     _fn=getattr(_waitlib,_name);_fn.argtypes=[P,C.c_uint];_fn.restype=I
 class NativeCompletion(torch.cuda.Event):
@@ -107,7 +109,7 @@ class LC67Codec:
             shape=(self.blocks,1,64,256) if i%2==0 else (self.blocks,1,256,64)
             if tuple(t.shape)!=shape or t.dtype not in (torch.uint8,torch.float8_e5m2) or not t.is_contiguous():raise ValueError('Unsupported FULL layout')
         if any(t[0].nbytes!=4096 or not t.is_contiguous() for t in self.qsa_tensors):raise ValueError('Unsupported QSA layout')
-        root=Path(os.environ['KVSERVE_DCU_NATIVE_DIR'])
+        root=Path(os.environ['KVSERVE_HCU_NATIVE_DIR'])
         if 'descriptors' in OPTIONS:
             self._descriptors=C.PyDLL(str(root/'libdescriptor-fast.so'))
             self._fast_rows=self._descriptors.kv_rows;self._fast_rows.argtypes=[C.py_object,P,C.c_int64];self._fast_rows.restype=I

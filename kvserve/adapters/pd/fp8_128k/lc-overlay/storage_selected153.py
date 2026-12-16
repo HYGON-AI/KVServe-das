@@ -1,3 +1,5 @@
+# Modified by Hygon Information Technology Co., Ltd., 2026.
+
 """Production binding of retained selected153. No benchmark defaults inferred."""
 import os,json
 from pathlib import Path
@@ -23,7 +25,7 @@ class StorageCodec(Selected):
         if self.encoder_pages>32:
             import ctypes as C
             from fp8_headmix_base127 import bind,QuantPart,P,I
-            root=Path(os.environ['KVSERVE_DCU_NATIVE_DIR'])
+            root=Path(os.environ['KVSERVE_HCU_NATIVE_DIR'])
             self._expanded=[C.CDLL(str(root/n)) for n in ('libpd-wide-key.so','libpd-wide-mixed.so','libpd-wide-packet.so')]
             self.key=bind(self._expanded[0],'headmix_key_tile',[QuantPart,P,P,I,I,P])
             self.mixed_encode=bind(self._expanded[1],'headmix_mixed_0_3',[P,QuantPart,P,I,I,P,P,P])

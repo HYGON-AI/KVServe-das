@@ -1,3 +1,5 @@
+# Modified by Hygon Information Technology Co., Ltd., 2026.
+
 """KVServe compression behind the vLLM 0.28.1 MooncakeStoreConnector.
 
 The same worker/adapter coordinates independent GPU codecs with a native
@@ -81,7 +83,7 @@ class MooncakeGPUStore(StoreDiagnostics):
                          "mixhq4plain": "mixhq4-bitpack4"}
         self.operator_profile = None
         if self.mode != "raw":
-            from kvserve_v1.compression.runtime.dcu.profiles import resolve_profile
+            from kvserve_v1.compression.runtime.hcu.profiles import resolve_profile
             selected = resolve_profile(config.get("operator_profile") or profile_names.get(self.mode))
             if selected.name != profile_names.get(self.mode):
                 raise ValueError("Store operator profile and payload format disagree")

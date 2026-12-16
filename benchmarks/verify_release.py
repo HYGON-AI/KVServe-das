@@ -1,4 +1,5 @@
 #!/usr/bin/env python3
+# Modified by Hygon Information Technology Co., Ltd., 2026.
 """CPU-only release verification; never starts models, masters or GPU jobs."""
 import ast,hashlib,json,os,shutil,subprocess,sys,time
 from pathlib import Path
@@ -10,6 +11,8 @@ import runtime as rt
 def main():
     manifest=rt.read(ROOT/'MANIFEST.json')
     rt.checked([sys.executable, ROOT/'benchmarks/verify_package.py'])
+    if 'native_build' in manifest:
+        raise SystemExit('Build the runtime first: python3 benchmarks/prepare_native.py /new/runtime; run from /new/runtime')
     maps=rt.read(ROOT/'kvserve/FILE_MAP.json')
     for group,m in maps.items():
         for dst,src in m.items():

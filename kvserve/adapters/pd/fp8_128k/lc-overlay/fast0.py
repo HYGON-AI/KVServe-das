@@ -1,3 +1,5 @@
+# Modified by Hygon Information Technology Co., Ltd., 2026.
+
 """Private opt-in, rank 0, non-elided QSA, grouped FP8 packet producer only."""
 import os,ctypes as C
 from pathlib import Path
@@ -16,7 +18,7 @@ class Producer:
         self.mixed=bind(self.codec._expanded[1],'headmix_mixed_'+kind,[P,QuantPart,P,I,I,P,P,P])
         if output in ('flat4','flat8','flat16'):
             self.vec=int(output[4:])
-            self.lib=C.CDLL(str(Path(os.environ['KVSERVE_DCU_NATIVE_DIR'])/'flat.so'))
+            self.lib=C.CDLL(str(Path(os.environ['KVSERVE_HCU_NATIVE_DIR'])/'flat.so'))
             self.native=bind(self.lib,'pd_flat_rank0',[P]*10+[I,I,P,P,I])
         elif output not in ('alias','copy'):
             raise ValueError('Unknown packet path')

@@ -1,5 +1,7 @@
 # KVServe 算子与运行路径
 
+以下原生库路径均相对于[构建后的运行目录](NATIVE_BUILD.md)。
+
 当前交付公开组名为 KVServe，内部使用 selected153 的无Hadamard路径。旧Hadamard实现与P0／P1替代策略保留为源码参考，不代表当前入口同时调用全部算子。
 
 ## 64K 默认入口
@@ -43,6 +45,6 @@ Store库位于 `kvserve/native/store/`，P/D库位于 `kvserve/native/pd/packet1
 
 `kvserve/operators/selected153/` 保存选中K/V源码与环境记录；相关辅助源在 `kvserve/operators/lc67/`，P/D辅助构建脚本在 `kvserve/operators/pd/packet127/`。重编译应在固定旧镜像内输出到新的私有目录，再更新构建收据并做数值／路径验证；不能把未验证的新库覆盖为已测二进制。
 
-`benchmarks/build_native.py` 是原Store基础库构建入口，不是“一键重现全部selected153”的保证。交付启动默认使用已验收且哈希固定的预编译库。P1独立算子在 `kvserve/operators/team/`，微基准GB/s不等于端到端输出token/s。
+`benchmarks/build_native.py` 是原Store基础库构建入口，不是“一键重现全部selected153”的保证。交付启动核对运行目录记录的实际库摘要。P1独立算子在 `kvserve/operators/team/`，微基准GB/s不等于端到端输出token/s。
 
 核心K/V、恢复与QSA的独立构建入口：`bash kvserve/operators/selected153/build.sh /新的绝对输出目录`。补齐的精确来源及现役二进制对应关系见 `SOURCE_PROVENANCE.json`。此次已在固定旧镜像、无GPU设备的环境中临时编译四个核心库成功；未替换发布库，临时产物未做GPU数值或性能验收。

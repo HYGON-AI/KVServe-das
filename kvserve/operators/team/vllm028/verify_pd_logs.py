@@ -1,3 +1,5 @@
+# Modified by Hygon Information Technology Co., Ltd., 2026.
+
 """Verify the selected profile, physical P/D transfers and GPU restoration."""
 import json
 from pathlib import Path
@@ -8,8 +10,9 @@ results, prefill, decode = [Path(p) for p in sys.argv[1:]]
 rows = json.loads(results.read_text())
 p = prefill.read_text()
 d = decode.read_text()
+# Historical logs use the wire prefix. Compare the codec, version and fingerprint.
 match = (r"KVServe P/D compression active: "
-         r"(dcu-(int4-g128|int8-g128|mixhq4-bitpack4|hadamard-mixhq4-bitpack4)-v1-[a-f0-9]+) pages=")
+         r"(?:hcu|dcu)-((int4-g128|int8-g128|mixhq4-bitpack4|hadamard-mixhq4-bitpack4)-v1-[a-f0-9]+) pages=")
 p_profile = re.search(match, p)
 d_profile = re.search(match, d)
 assert p_profile and d_profile and p_profile.group(1) == d_profile.group(1), (
@@ -38,4 +41,4 @@ for row in rows:
         assert payload == pages * (16 + one_page // 4 + one_page // 512)
     assert row["expected_answer_present"]
     row.update(pages=pages, bytes=payload, raw_bytes=raw, compression_ratio=raw / payload)
-print(json.dumps({"profile": p_profile.group(1), "mode": mode, "requests": rows}, indent=2))
+print(json.dumps({"profile": "hcu-" + p_profile.group(1), "mode": mode, "requests": rows}, indent=2))

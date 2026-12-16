@@ -1,16 +1,18 @@
+# Modified by Hygon Information Technology Co., Ltd., 2026.
+
 """Binding for vLLM 0.28.1+das native Mooncake P/D."""
 import asyncio
 import hashlib
 
 import torch
 
-from kvserve_v1.compression.runtime.dcu import create_paged_runtime, resolve_profile
+from kvserve_v1.compression.runtime.hcu import create_paged_runtime, resolve_profile
 
 
 def select_transfer_profile(extra):
     """Select a startup-fixed codec without turning native Mooncake into a codec.
 
-    The legacy kvserve_int4 boolean remains valid for older DCU deployments;
+    The legacy kvserve_int4 boolean remains valid for older HCU deployments;
     explicit profiles cannot disagree with that legacy switch.
     """
     requested = extra.get("kvserve_profile")
@@ -48,8 +50,10 @@ class PagedTransfer:
         model = worker.vllm_config.model_config
         layouts = [(key, tuple(caches[key].shape[1:]), caches[key].stride()[1:])
                    for key in sorted(caches)]
-        identity = (self.operator_profile.format, model.model, model.revision, worker.block_size, layouts)
-        self.profile = self.operator_profile.format + "-" + hashlib.sha256(repr(identity).encode()).hexdigest()[:24]
+        identity = (self.operator_profile.wire_format, model.model, model.revision, worker.block_size, layouts)
+        fingerprint = hashlib.sha256(repr(identity).encode()).hexdigest()[:24]
+        self.profile = f"{self.operator_profile.wire_format}-{fingerprint}"
+        self.display_profile = f"{self.operator_profile.format}-{fingerprint}"
         self.capacity = capacity
         self.batch = 8
         raw_bytes = sum(tensor[0].numel() * tensor.element_size()

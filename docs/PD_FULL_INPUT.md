@@ -5,7 +5,7 @@
 ## 输入参数
 
 ```bash
-python3 /srv/kvserve/KVServe_DCU_Release/benchmarks/run.py pd \
+python3 "${KVSERVE_ROOT:?请设置为 KVServe-das 仓库根目录}/benchmarks/run.py" pd \
   --length 65536 --output 8 --requests 8 --concurrency 8 --rounds 3 \
   --arm kvserve --pd-codec fp8-v127 \
   --cards 0,1 --prefill-numa 0,3 \

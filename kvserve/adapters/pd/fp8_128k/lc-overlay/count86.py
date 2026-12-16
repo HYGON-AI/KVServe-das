@@ -1,10 +1,12 @@
+# Modified by Hygon Information Technology Co., Ltd., 2026.
+
 """Fused expansion/count. The source is the exact now-protected DP8 single-sequence index layout."""
 import torch,ctypes as C,os
 from pathlib import Path
 P=C.c_void_p;I=C.c_int;F=C.c_float
 class Unpack:
     def __init__(self,name='read86'):
-        self.lib=C.CDLL(str(Path(os.environ['KVSERVE_DCU_NATIVE_DIR'])/(name+'.so')))
+        self.lib=C.CDLL(str(Path(os.environ['KVSERVE_HCU_NATIVE_DIR'])/(name+'.so')))
         self.fn=self.lib.read86
         self.fn.argtypes=[P]*13+[I,I,F,F,I,I,P]
         self.fn.restype=I

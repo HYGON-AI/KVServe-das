@@ -13,8 +13,9 @@ Qwen3-8B BF16, TP1 and gfx936.
 
 ## Run
 
-Run preparation on a compute node with the pinned Store/Prefill image,
-`kvserve-dcu:0.28.1-gfx936-sdp-native-20261103-v23`. Both P/D nodes must be
+Run preparation on a compute node with the Store/Prefill image pinned by
+`KVSERVE_VLLM_IMAGE_ID` in [env.sh](env.sh). Set `KVSERVE_VLLM_IMAGE` to a local
+reference if needed; its image ID must match the pinned ID. Both P/D nodes must be
 reachable via SSH and see the checkout and work directory at the same absolute
 paths. The Decode node needs the pinned
 `zedong/scnet-pd-stack:vllm028-kvserve-native-store-hook-20261104` image.
@@ -87,7 +88,7 @@ numbers below belong to those INT4 tests.
 [Historical MixHQ HBM-only smoke](evidence/hbm-hadamard-mixhq-bitpack-smoke-20261118.json)
 
 The original operator kit also records the earlier
-[dual-node P/D MixHQ smoke](https://github.com/Liuzedooong/kvserve-dcu-release/blob/main/kvserve/operators/team/evidence/pd-hadamard-mixhq-bitpack-20261118.json)
-and [CPU-backed Store INT4 pairing](https://github.com/Liuzedooong/kvserve-dcu-release/blob/main/kvserve/operators/team/evidence/store-benchmarks/clean-1117-final-8.json).
+[dual-node P/D MixHQ smoke](../kvserve/operators/team/evidence/pd-hadamard-mixhq-bitpack-20261118.json)
+and [CPU-backed Store INT4 pairing](../kvserve/operators/team/evidence/store-benchmarks/clean-1117-final-8.json).
 They establish the historical integration paths. The new three-scenario presets
 have separate launch and transport-evidence checks.

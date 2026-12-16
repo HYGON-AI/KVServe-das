@@ -1,3 +1,5 @@
+# Modified by Hygon Information Technology Co., Ltd., 2026.
+
 """LC67 operators adapted to 12 FULL layers and independent Mooncake page objects.
 
 K keeps 256-token channel statistics; V keeps per-token D256 statistics.
@@ -47,7 +49,7 @@ class LC67Codec:
             shape=(self.blocks,1,64,256) if i%2==0 else (self.blocks,1,256,64)
             if tuple(t.shape)!=shape or t.dtype!=torch.uint8 or not t.is_contiguous():raise ValueError('Unsupported FULL layout')
         if any(t[0].nbytes!=4096 or not t.is_contiguous() for t in self.qsa_tensors):raise ValueError('Unsupported QSA layout')
-        root=Path(os.environ['KVSERVE_DCU_NATIVE_DIR'])
+        root=Path(os.environ['KVSERVE_HCU_NATIVE_DIR'])
         self.raw_bytes=sum(t[0].nbytes for t in self.tensors+self.qsa_tensors)
         pack_lib=C.CDLL(str(root/'libqwen-fused-page-base.so'))
         self.encode_lib=C.CDLL(str(root/'liblc67-encode.so'))

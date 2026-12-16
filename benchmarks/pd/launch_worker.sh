@@ -1,4 +1,5 @@
 #!/bin/bash
+# Modified by Hygon Information Technology Co., Ltd., 2026.
 set -euo pipefail
 cd "${1:?}"
 profile=${2:?}
@@ -183,7 +184,13 @@ if [[ $role == decode && ${QWEN_AUDIT_DECODE_ROUTE:-0} == 1 ]]; then
   decode_moe=fused_moe_c_decode.py
   if [[ ${QWEN_DECODE_MOE_TUNED:-0} == 1 ]]; then
     decode_moe=fused_moe_c_wave.py
-    extra+=(-e QWEN_DECODE_MOE_TUNED=1)
+    moe_config=${QWEN_DECODE_MOE_CONFIG:-$PWD/hcu-tune/moe-selection.json}
+    [[ -f "$moe_config" && -r "$moe_config" ]] || {
+      echo "Set QWEN_DECODE_MOE_CONFIG to a readable moe-selection.json file" >&2
+      exit 2
+    }
+    extra+=(-e QWEN_DECODE_MOE_TUNED=1 -e QWEN_DECODE_MOE_CONFIG=/moe-selection.json
+            -v "$(realpath "$moe_config"):/moe-selection.json:ro")
   fi
   extra+=(-v "$PWD/hc-kernels/$decode_moe:/usr/local/lib/python3.10/dist-packages/aiter/fused_moe_c.py:ro")
 fi
@@ -253,7 +260,7 @@ if [[ $profile == mixhq-qsa-frame48 ]]; then
   extra+=(-e QWEN_PD_D256_SERVICE=on -e QWEN_D256_PAGE_BASE=1)
 fi
 if [[ ${KVSERVE_PD_PACKET127:-0} == 1 && $profile == mixhq-qsa-frame48 ]]; then
-  extra+=(-e KVSERVE_PD_PACKET127=1 -e KVSERVE_DCU_NATIVE_DIR=/capture/packet127-native
+  extra+=(-e KVSERVE_PD_PACKET127=1 -e KVSERVE_HCU_NATIVE_DIR=/capture/packet127-native
     -e "KVSERVE_PD_BULK_ENCODE=${KVSERVE_PD_BULK_ENCODE:-0}"
     -e "KVSERVE_PD_REUSE_VERIFY=${KVSERVE_PD_REUSE_VERIFY:-0}"
     -e "KVSERVE_PD_FRAME_PAGES=${KVSERVE_PD_FRAME_PAGES:-128}"

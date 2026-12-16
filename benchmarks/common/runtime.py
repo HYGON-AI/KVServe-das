@@ -1,3 +1,4 @@
+# Modified by Hygon Information Technology Co., Ltd., 2026.
 """Materialize tested adapters into an isolated run directory; never edit source snapshots."""
 import hashlib,importlib.util,json,os,re,shutil,subprocess,time
 from pathlib import Path
@@ -55,9 +56,12 @@ def clean_environment():
 def prepare(a, *, pd_profile='legacy'):
     work=Path(a.workdir).resolve()
     if os.name=='nt' and not str(work).startswith('\\\\?\\'):work=Path('\\\\?\\'+str(work))
+    delivery=read(ROOT/'MANIFEST.json')
+    if 'native_build' in delivery:
+        raise RuntimeError('Build the runtime first: python3 benchmarks/prepare_native.py /new/runtime; run from /new/runtime')
     work.mkdir(parents=True,exist_ok=False)
     files=read(ROOT/'kvserve/FILE_MAP.json')['pd' if a.scene=='pd' else 'store']
-    manifest=read(ROOT/'MANIFEST.json')['files']
+    manifest=delivery['files']
     for source in set(files.values()):assert digest(ROOT/source)==manifest[source],source
     for target,source in files.items():
         dst=work/target;dst.parent.mkdir(parents=True,exist_ok=True)

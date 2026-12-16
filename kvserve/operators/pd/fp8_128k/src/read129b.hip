@@ -1,3 +1,5 @@
+// Modified by Hygon Information Technology Co., Ltd., 2026.
+
 #include <hip/hip_runtime.h>
 #include <hip/hip_fp16.h>
 #include <stdint.h>
@@ -126,7 +128,7 @@ __device__ __forceinline__ void produce(const B* k,const B* v,const int* order,c
       const int64_t a=(int64_t(p)*2+head)*16384;
       const B* keyptr=k+a+off*256+col;
       if constexpr(Profile==11||Profile==12){
-        // One four-token request group. If history is compact, read a DCU-local
+        // One four-token request group. If history is compact, read a HCU-local
         // copy that belongs to the same request. The other physical head is immutable.
         if(head&&is_compact>=0&&is_compact<rows){
            const B* local=((off<32)?k:v)+int64_t(p)*32768+8192;

@@ -1,4 +1,5 @@
 #!/bin/bash
+# Modified by Hygon Information Technology Co., Ltd., 2026.
 set -euo pipefail
 
 if [[ $# != 3 ]]; then
@@ -150,7 +151,7 @@ cmd=(docker run --detach --init --pull=never --name "$name" --network host --shm
   -e ROCR_VISIBLE_DEVICES="${KVSERVE_PHYSICAL_CARDS:-0,1,2,3}" -e HIP_VISIBLE_DEVICES="$visible" -e CUDA_VISIBLE_DEVICES="$visible" -e SGLANG_HOST_IP="$(hostname -I | awk '{print $1}')" -e NO_PROXY=127.0.0.1,localhost \
   -e SGLANG_ALLOW_OVERWRITE_LONGER_CONTEXT_LEN=1 \
   -e KVSERVE_CACHE_TIER="$tier" -e KVSERVE_CPU_CACHE_GIB="${KVSERVE_CPU_CACHE_GIB:-8}" \
-  -e KVSERVE_DCU_NATIVE_DIR=/experiment/native -e KVSERVE_RESIDENT_CAP_BYTES="${KVSERVE_RESIDENT_CAP_BYTES:-999999999999}" \
+  -e KVSERVE_HCU_NATIVE_DIR=/experiment/native -e KVSERVE_RESIDENT_CAP_BYTES="${KVSERVE_RESIDENT_CAP_BYTES:-999999999999}" \
   -v "$code_dir/breakable_cuda_graph_backend.py:/usr/local/lib/python3.10/dist-packages/sglang/srt/model_executor/runner_backend/breakable_cuda_graph_backend.py:ro" -e KVSERVE_GRAPH_CAPTURE_SYNC=1 -e KVSERVE_PREFILL_GRAPH="${KVSERVE_PREFILL_GRAPH:-0}" \
   -v "$code_dir/hyperconnection_dynamic.py:/usr/local/lib/python3.10/dist-packages/sglang/srt/layers/hyperconnection.py:ro" -e KVSERVE_HC_DYNAMIC="${KVSERVE_HC_DYNAMIC:-2}" \
   -e KVSERVE_QSA_PRECOMPILE="${KVSERVE_QSA_PRECOMPILE:-1}" \

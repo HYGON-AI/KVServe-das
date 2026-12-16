@@ -5,7 +5,7 @@
 ## 复现实测
 
 ```bash
-cd /srv/kvserve/KVServe_DCU_Release
+cd "${KVSERVE_ROOT:?请设置为 KVServe-das 仓库根目录}"
 JOB_ID='<Slurm 作业号>'
 
 bash benchmarks/ssd_l3/run.sh --tp 8 --concurrency 8 --job-id "$JOB_ID" --execute

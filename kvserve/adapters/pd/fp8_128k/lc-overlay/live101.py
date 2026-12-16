@@ -1,3 +1,5 @@
+# Modified by Hygon Information Technology Co., Ltd., 2026.
+
 """KVServe-only consumer plan for an isolated D-side single-sequence replay.
 QSA topk and attention remain in the unmodified HCU image. Readers are explicit
 hooks. They are never installed for unrelated KV buffers.
@@ -16,7 +18,7 @@ class SelectedBlocks:
     """
     def __init__(self,history):
         if not isinstance(history,SelectedHistory):raise TypeError('use the R98 owner pair')
-        if hashlib.sha256((Path(os.environ['KVSERVE_DCU_NATIVE_DIR'])/'fetch100.so').read_bytes()).hexdigest()!='dc7a354b4fe8f34a50aa8f0134757f6f6bd4c822c751a9952007a194c7e69b20':
+        if hashlib.sha256((Path(os.environ['KVSERVE_HCU_NATIVE_DIR'])/'fetch100.so').read_bytes()).hexdigest()!='dc7a354b4fe8f34a50aa8f0134757f6f6bd4c822c751a9952007a194c7e69b20':
             raise ValueError('unsupported fetch kernel')
         self.history=history
         self.fetch=Fetch()

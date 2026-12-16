@@ -14,6 +14,10 @@ shift
 case "$dataset" in gpqa-diamond|aime|openmrcr) ;; *) usage >&2; exit 2 ;; esac
 
 package=$(cd -- "$(dirname -- "$0")" && pwd -P)
+if [[ ! -f "$package/src/lc.so" ]]; then
+    echo 'Build from the repository root: python3 benchmarks/prepare_native.py --quality-only /new/quality' >&2
+    exit 1
+fi
 share=${KVSERVE_SHARED_DIR:-/srv/kvserve}
 cohorts=${EVAL_COHORTS:-"$share/kvsearch-fp8-e5m2-20261125/cohorts"}
 prompts=${EVAL_PROMPTS:-"$share/kvsearch-qwen38-v2/data"}

@@ -1,4 +1,5 @@
 #!/usr/bin/env bash
+# Modified by Hygon Information Technology Co., Ltd., 2026.
 # One HBM compressed residency pool + BF16 model working set, LRU only.
 set -euo pipefail
 : "${RUN_TAG:?fresh unique tag}"
@@ -22,10 +23,10 @@ active=${ACTIVE_KV_BYTES:-12884901888}
 batch=${HBM_BATCH_SIZE:-8}
 [[ "$budget" =~ ^[0-9]+$ && "$active" =~ ^[0-9]+$ && "$batch" =~ ^[0-9]+$ ]]
 [[ "$active" -lt "$budget" && "$batch" -ge 1 && "$batch" -le 16 ]] || exit 2
-[[ -r "$model/config.json" && -r "$work/hbm_capacity/unified_store.py" && -r "$work/kvserve_v1/compression/runtime/dcu/profiles.py" ]]
+[[ -r "$model/config.json" && -r "$work/hbm_capacity/unified_store.py" && -r "$work/kvserve_v1/compression/runtime/hcu/profiles.py" ]]
 if [[ "$profile" == *mixhq* ]]; then
-  compgen -G "$work/native/kvserve_dcu_p0_hip_ops*.so" >/dev/null || exit 2
-  [[ -r "$work/native/libkvserve_dcu_p1_bitpack4.so" ]] || exit 2
+  compgen -G "$work/native/kvserve_hcu_p0_hip_ops*.so" >/dev/null || exit 2
+  [[ -r "$work/native/libkvserve_hcu_p1_bitpack4.so" ]] || exit 2
 fi
 if docker inspect "$name" >/dev/null 2>&1; then
   echo "container already exists: $name" >&2; exit 2

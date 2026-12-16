@@ -1,3 +1,5 @@
+# Modified by Hygon Information Technology Co., Ltd., 2026.
+
 """Read selected compact histories directly by QSA's native group index.
 Selection is the existing fast_topk(512). Valid IDs must precede all -1 slots.
 Only supported for a single rank-local QSA decode row (not speculative verify).
@@ -7,7 +9,7 @@ from pathlib import Path
 from count86 import P,I,F
 class Fetch:
     def __init__(self):
-        self.library=C.CDLL(str(Path(os.environ['KVSERVE_DCU_NATIVE_DIR'])/'fetch100.so'))
+        self.library=C.CDLL(str(Path(os.environ['KVSERVE_HCU_NATIVE_DIR'])/'fetch100.so'))
         self.fn=self.library.fetch100
         self.fn.argtypes=[P]*14+[I,I,F,F,I,I,P,I,P]
         self.fn.restype=I

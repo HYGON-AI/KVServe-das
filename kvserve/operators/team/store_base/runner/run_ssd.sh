@@ -1,4 +1,5 @@
 #!/usr/bin/env bash
+# Modified by Hygon Information Technology Co., Ltd., 2026.
 # Scenario 1: same-node real NVMe O_DIRECT KV offload; never a RAM owner.
 set -euo pipefail
 [[ "$(hostname -s)" == f14r2n18 && "${SLURM_JOB_ID:-}" == 983290 ]]
@@ -59,7 +60,7 @@ ss -ltn 'sport = :28551' | sed 1d | grep -q .
 for arm in "${arms[@]}"; do
   tag="$suite-ssd-$arm"
   current="codex-realstore-$arm-$tag-983290"
-  current_volume="kvserve-dcu-ssd-$tag"
+  current_volume="kvserve-hcu-ssd-$tag"
   mark "launching SSD $arm"
   # Docker creates an exclusive named volume on /data/docker (local NVMe).
   # Direct host /data bind mounts are intentionally not used by this cluster.

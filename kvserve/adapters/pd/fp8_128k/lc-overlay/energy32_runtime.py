@@ -1,3 +1,5 @@
+# Modified by Hygon Information Technology Co., Ltd., 2026.
+
 """Optional, Decode-side KVServe reconstruction diagnostic for tagged 96-token checks only."""
 import torch,ctypes as C,os
 from pathlib import Path
@@ -32,6 +34,6 @@ def observe(frame,rows,room):
         c=frame.original.codec
         with torch.cuda.device(c.device),torch.cuda.stream(c.stream):
             if not hasattr(frame,'_adjust32'):
-                frame._adjust32=ReconstructionCheck32(c,frame.head,os.environ['KVSERVE_DCU_NATIVE_DIR'])
+                frame._adjust32=ReconstructionCheck32(c,frame.head,os.environ['KVSERVE_HCU_NATIVE_DIR'])
             frame._adjust32.apply(rows)
     logger.info('KVS_PROBE32 room=%d source=%d head=%d pages=%d corrected=%d',room,frame.source_rank,frame.head,len(rows),int(enabled))

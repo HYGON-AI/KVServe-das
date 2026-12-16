@@ -18,6 +18,10 @@ KVServe 接入 SGLang 的 **KV 传输和缓存管理路径**，通过 Mooncake C
 
 编解码算子按模型的缓存布局适配。以 Qwen3.8 为例，主注意力 KV、QSA 数据和 GDN 状态分别压缩与恢复，PLE 状态精确保留。同一套实现覆盖节点间传输、SSD 恢复和 CPU 扩容，并提供 vLLM 集成的性能评测入口。[接入架构](docs/INTEGRATION.md)
 
+## 从源码准备运行目录
+
+在固定的 Linux DTK 镜像中，从仓库根目录运行 `python3 -B benchmarks/prepare_native.py /work/kvserve-runtime`，随后进入新生成的目录执行 SGLang 评测。只做质量评测时可加 `--quality-only`。构建环境、仍需随包提供的库和校验方式见[原生库构建说明](docs/NATIVE_BUILD.md)。
+
 ## 实测表现
 
 在 Qwen3.8 的 64K 测试中，相比对应的 Raw 基线，**P/D 少传约 86%，SSD 少读约 82%**。在另一次 128K、16 并发的单节点八卡扩容测试中，**首 token 延迟 P95 降低 94.1%**。[64K 字节与计时明细](docs/results/FP8_20261214/README.md) · [八卡配对结果](docs/BENCHMARKS.md#八卡配对实测)

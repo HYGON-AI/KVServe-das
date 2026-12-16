@@ -20,7 +20,7 @@ class CompressionProfile:
 
     @property
     def format(self):
-        return f"dcu-{self.name}-v1"
+        return f"hcu-{self.name}-v1"
 
     def payload_bytes(self, raw_bytes):
         if raw_bytes <= 0 or raw_bytes % (self.group_size * 2):

@@ -1,3 +1,5 @@
+# Modified by Hygon Information Technology Co., Ltd., 2026.
+
 """Explicit TP8 -> attention-TP1 adapter; native selected153/130 math unchanged.
 
 All eight source ranks remain acknowledged and all GDN shards are mandatory.
@@ -25,7 +27,7 @@ class DirectFrames:
         codec=original.codec
         self.capacity=main[0][0].numel()//32768
         if any(t.numel()//32768!=self.capacity for t,_ in main):raise ValueError('Final main page geometry')
-        self.library=ctypes.CDLL(str(Path(os.environ['KVSERVE_DCU_NATIVE_DIR'])/'libpd-lcwrite-restore.so'))
+        self.library=ctypes.CDLL(str(Path(os.environ['KVSERVE_HCU_NATIVE_DIR'])/'libpd-lcwrite-restore.so'))
         codec.restore_fn=bind(self.library,'lc67_restore_fused',[P]*6+[I,P])
         if codec._async_controls:raise RuntimeError('Cannot rebind a captured restore graph')
         with torch.cuda.stream(original.runtime.stream):
@@ -37,7 +39,7 @@ class DirectFrames:
         if os.getenv('KVSERVE_PD_RMS39')=='1':
             from restore39_runtime import RestoreAdjust39
             with torch.cuda.device(codec.device),torch.cuda.stream(codec.stream):
-                codec._adjust39=RestoreAdjust39(codec,head,os.environ['KVSERVE_DCU_NATIVE_DIR'],True)
+                codec._adjust39=RestoreAdjust39(codec,head,os.environ['KVSERVE_HCU_NATIVE_DIR'],True)
                 codec.stream.synchronize()
             log.info('KVS_RMS39_INIT rank=%d head=%d mapped=1',self.source_rank,self.head)
         log.info('HETERO_DIRECT_BIND source=%d head=%d pages=%d qsa_owner=%d',source_rank,head,self.capacity,int(source_rank==0))

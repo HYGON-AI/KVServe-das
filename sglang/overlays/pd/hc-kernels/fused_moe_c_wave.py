@@ -1533,7 +1533,7 @@ if os.getenv("QWEN_DECODE_MOE_TUNED") == "1":
     from pathlib import Path
     import json
     _decode_route_overrides = json.loads(
-        Path("/capture/dcu-tune/moe-selection.json").read_text()
+        Path(os.getenv("QWEN_DECODE_MOE_CONFIG", "/capture/hcu-tune/moe-selection.json")).read_text()
     )
 
 

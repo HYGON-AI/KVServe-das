@@ -3,7 +3,7 @@
 在 SCNet 两节点上各用 8 张 HCU，Prefill 和 Decode 都以 TP8、EP8 启动。使用交付固定的 Qwen3.8 权重、HCU SGLang 0.5.18 镜像和 Mooncake。两台机器需要预装镜像和模型，并能读取同一路径的交付目录。
 
 ```bash
-cd /srv/kvserve/KVServe_DCU_Release
+cd "${KVSERVE_ROOT:?请设置为 KVServe-das 仓库根目录}"
 JOB_ID='<已分配两台各 8 卡的 Slurm 作业号>'
 RUN_ID=$(date +%Y%m%d-%H%M%S)
 bash benchmarks/pd/run.sh --tp 8 --job-id "$JOB_ID" \

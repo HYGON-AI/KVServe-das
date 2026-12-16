@@ -1,3 +1,5 @@
+# Modified by Hygon Information Technology Co., Ltd., 2026.
+
 """Hash-only build provenance. This does not load a library or test a device."""
 import argparse
 import hashlib
@@ -5,7 +7,7 @@ import json
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent
-LIBRARIES = ('native/build_p0/kvserve_dcu_p0_hip_ops.so', 'native/kvserve_dcu_p0_hip_ops.so', 'native/libcodec-native-wait.so', 'native/libdescriptor-fast.so', 'native/libfp8-packet-1.so', 'native/libfp8-qsa-wave.so', 'native/libfp8-restore-value-precision-2.so', 'native/libfp8-value-lc-optional.so', 'native/libgdn130.so', 'native/libkvserve_dcu_p1_bitpack4.so', 'native/libkvserve_uring_io.so', 'native/liblc67-control.so', 'native/liblc67-encode.so', 'native/liblc67-headmix-encode-direct.so', 'native/liblc67-headmix-encode.so', 'native/liblc67-headmix-key.so', 'native/liblc67-headmix-restore.so', 'native/liblc67-headmix-value.so', 'native/liblc67-restore.so', 'native/libmain140-compact3.so', 'native/libmain153-keycompare.so', 'native/libmain153-vcompare.so', 'native/libpage-control-batch-1.so', 'native/libpage-control-eventnode.so', 'native/libqwen-fused-page-base.so', 'native/libstorage-group153.so', 'native/libtransfer133-qpack.so')
+LIBRARIES = ('native/build_p0/kvserve_hcu_p0_hip_ops.so', 'native/kvserve_hcu_p0_hip_ops.so', 'native/libcodec-native-wait.so', 'native/libdescriptor-fast.so', 'native/libfp8-packet-1.so', 'native/libfp8-qsa-wave.so', 'native/libfp8-restore-value-precision-2.so', 'native/libfp8-value-lc-optional.so', 'native/libgdn130.so', 'native/libkvserve_hcu_p1_bitpack4.so', 'native/libkvserve_uring_io.so', 'native/liblc67-control.so', 'native/liblc67-encode.so', 'native/liblc67-headmix-encode-direct.so', 'native/liblc67-headmix-encode.so', 'native/liblc67-headmix-key.so', 'native/liblc67-headmix-restore.so', 'native/liblc67-headmix-value.so', 'native/liblc67-restore.so', 'native/libmain140-compact3.so', 'native/libmain153-keycompare.so', 'native/libmain153-vcompare.so', 'native/libpage-control-batch-1.so', 'native/libpage-control-eventnode.so', 'native/libqwen-fused-page-base.so', 'native/libstorage-group153.so', 'native/libtransfer133-qpack.so')
 
 
 def digest(path):
