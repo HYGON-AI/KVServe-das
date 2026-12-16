@@ -29,7 +29,7 @@
 
 ## 集成交付代码的来源
 
-[KVServe 历史交付快照](https://github.com/Liuzedooong/kvserve-dcu-release/tree/1b32824c0b031c1085bd039894075bd7a677f25e)（`1b32824c0b031c1085bd039894075bd7a677f25e`）可用于追溯评测脚本、算子、缓存适配和覆盖层。原集成版本 `a5a42c367937cffc3838aa4a8e22e6dafc1abc69` 见 [源码映射](./docs/SOURCE_MAP.json) 及 [vLLM 评测说明](./vllm-performance/README.md)。本仓增加了 FP8 交付路径，并调整了启动参数、路径和平台文案。快照用于标识来源，各组件的许可按原文件和随附许可确定。
+Liuzedooong 发布的 KVServe 历史交付快照（GitHub 提交 [`1b32824c0b031c1085bd039894075bd7a677f25e`](https://api.github.com/repositories/1480200277/commits/1b32824c0b031c1085bd039894075bd7a677f25e)）可用于追溯评测脚本、算子、缓存适配和覆盖层。原集成版本 `a5a42c367937cffc3838aa4a8e22e6dafc1abc69` 见 [源码映射](./docs/SOURCE_MAP.json) 及 [vLLM 评测说明](./vllm-performance/README.md)。本仓增加了 FP8 交付路径，并调整了启动参数、路径和平台文案。快照用于标识来源，各组件的许可按原文件和随附许可确定。
 
 - [AITER](https://github.com/ROCm/aiter) 相关的融合 MoE 实现及 LightOp INT8 接口取自上述交付快照，位于 `sglang/overlays/pd/` 下的 `image-base/`、`hc-kernels/`、`moe-overlay/`、`profiling/` 及其 FP8 派生路径；相关文件保留 Apache-2.0 标识和海光原有声明。
 - [query122.py](./kvserve/adapters/pd/fp8_128k/lc-overlay/query122.py) 随 [FP8 集成版本](https://github.com/HYGON-AI/KVServe-das/blob/d6446de0c62b42d043c6548c877cce0246493acd/kvserve/adapters/pd/fp8_128k/lc-overlay/query122.py) 引入，用于分页 MQA 解码；原文件标注 MIT。

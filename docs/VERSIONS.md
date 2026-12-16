@@ -9,4 +9,4 @@
 
 各场景输入、输出、卡数和测量方法不同，不横向把数值大小当成版本优劣。67.29GB/s不包含Prefill/Decode、CPU/SSD或网络；历史 BF16 Store 与当前 FP8 Store 使用不同 KV 页格式和 CPU 池容量。当前验收见 [ACCEPTANCE.md](ACCEPTANCE.md)。
 
-`results/`为原实测记录的字节保留副本。其旧机器路径用于溯源，当前代码入口以本交付README及SOURCE_MAP为准。默认 Decode Graph 开、Prefill Graph 关。回答准确率和 graph/eager 输出一致性仍未验收。
+[历史实测报告](results/README.md)沿用原始数据和测量口径。公开报告统一使用 HCU 名称，并以归档目录或资料索引替代原机器的绝对路径。原始测量汇总见 [measured_RESULTS.json](results/measured_RESULTS.json)，当前代码入口见 [README](../README.md) 和 [源码映射](SOURCE_MAP.json)。默认 Decode Graph 开、Prefill Graph 关。回答准确率和 graph/eager 输出一致性仍未验收。

@@ -1,4 +1,4 @@
-# KVServe DCU：36.85 → 65.41 → Qwen3.8 67.29 GB/s 优化路径
+# KVServe HCU：36.85 → 65.41 → Qwen3.8 67.29 GB/s 优化路径
 
 整理日期：2026-11-18。依据 11 月 13–17 日保存的实测报告、源码包和原始 JSON 整理，本次没有重新运行性能测试。
 
@@ -205,19 +205,23 @@ $KVSERVE_WORK_ROOT/kvserve-benefit-65gb-20261116/qwen-d256-packed/chapter4-parit
 
 D128 稳定版报告采用的镜像 ID 为 `sha256:57a6e53c35fa6d82760d4d7eeee704a6016040866ebd8ab7a499a23dc85096a2`；Qwen D256 采用 `sha256:461f8146292d3ca327f0b44350cbe2f29650783d2fa4b1d9179b21fc8a190ec5`。两者均记录为旧版 HCU SGLang 0.5.18，具体设备及批次以各自证据为准。
 
-共享交付入口为 `/srv/kvserve/KVServe_DCU_OperatorKit/current/`，其中 r2 算子包收录 D128 与 D256 的 MixHQ＋LC 路径。下列本地压缩包保留实验源码及记录，依赖原有运行环境、公共算子库和固定 BF16 fixture，不是独立生产镜像。
+当时交付的 KVServe r2 算子包收录了 D128 与 D256 的 MixHQ＋LC 路径。复现实验需要原有运行环境、公共算子库和固定 BF16 fixture。
 
 `GPU_MAX_HW_QUEUES=2` 属于独立编解码测试的进程级配置；换卡需重查 CPU/NUMA 拓扑。接入模型服务时，需对实际 KV dtype、布局、尾页以及推理和通信的共同调度另做验证，单卡 67.29 GB/s 不保证整模型输出吞吐按同倍率增加。
 
 ## 8. 数据来源
 
-- [D128 逐版优化与 65.41 稳定版记录](C:/Users/Administrator/Documents/ChatGPT/DCU优化/deliverables/KVServe_DCU_第四章吞吐优化汇总_20261113.md)
-- [D256 60.06 GB/s：提交与等待优化](C:/Users/Administrator/Documents/ChatGPT/DCU优化/deliverables/Qwen38_D256_65GBs目标增量优化说明_20261116.md)
-- [D256 65.46 GB/s：首次九轮达标记录](C:/Users/Administrator/Documents/ChatGPT/DCU优化/deliverables/Qwen38_D256_65GBs达标优化说明_20261116.md)
-- [D256 66.30 GB/s：LC 打包融合](C:/Users/Administrator/Documents/ChatGPT/DCU优化/deliverables/Qwen38_D256_第三轮增量优化说明_20261116.md)
-- [D256 66.35 GB/s：LC 融合原始报告与代码](C:/Users/Administrator/Documents/ChatGPT/DCU优化/deliverables/Qwen38_D256_LC融合稳定版与压缩时间线_20261117.zip)
-- [D256 67.29 GB/s：最终九轮原始报告与代码](C:/Users/Administrator/Documents/ChatGPT/DCU优化/deliverables/Qwen38_D256_V分页算址优化九轮实测_20261117.zip)
-- [36.85 至 67.29 阶段总览及 66.84 历史记录](C:/Users/Administrator/Desktop/KVServe_DCU_算子优化与端到端实测汇总_20261117.md)
+以下资料保存在原始实验归档中，按日期和主题列出，便于核对各阶段结果。
+
+| 日期 | 资料 | 格式 |
+| --- | --- | --- |
+| 2026-11-13 | D128 逐版优化与 65.41 稳定版记录 | Markdown |
+| 2026-11-16 | D256 60.06 GB/s：提交与等待优化 | Markdown |
+| 2026-11-16 | D256 65.46 GB/s：首次九轮达标记录 | Markdown |
+| 2026-11-16 | D256 66.30 GB/s：LC 打包融合 | Markdown |
+| 2026-11-17 | D256 66.35 GB/s：LC 融合原始报告与代码 | ZIP |
+| 2026-11-17 | D256 67.29 GB/s：最终九轮原始报告与代码 | ZIP |
+| 2026-11-17 | 36.85 至 67.29 阶段总览及 66.84 历史记录 | Markdown |
 
 最终 67.29 证据包 SHA256：
 
