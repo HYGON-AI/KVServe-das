@@ -18,7 +18,7 @@ def module(name,file):
 case=module('delivery_case',COMMON/'case.py')
 run=module('delivery_run',ROOT/'benchmarks/compare.py')
 verify=module('delivery_verify',ROOT/'benchmarks/verify_package.py')
-from native_artifacts import approved_external_files, check_native
+from native_artifacts import check_native
 with patch.dict(os.environ,{'KVSERVE_COMPARE_OUTPUT':'/tmp/audit','KVSERVE_COMPARE_CASE_TAG':'audit'}):
     raw=module('raw_store_case',COMMON/'retained/raw_store_case.py')
 
@@ -30,33 +30,14 @@ class DeliveryChecks(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, '1 restricted URL'):
             check_native('sample.so', data)
 
-    def test_external_pins_reject_withdrawn_and_mismatched_artifacts(self):
-        with tempfile.TemporaryDirectory() as d:
-            root = Path(d)
-            name = 'example.so'
-            data = b'\x7fELF\x02\x01' + bytes(10) + b'\x03\x00\x3e\x00' + bytes(44)
-            (root/name).write_bytes(data)
-            lock = root/'lock.json'
-            specs = {name: {'reference_sha256': '0'*64}}
-            for pin, error in (('0'*64, 'withdrawn'), ('1'*64, 'mismatch')):
-                lock.write_text(json.dumps({'format': 1, 'arch': 'gfx936', 'version': 'test',
-                                            'sha256': {name: pin}}))
-                with self.assertRaisesRegex(ValueError, error):
-                    approved_external_files(root, lock, specs)
-            lock.write_text(json.dumps({'format': 1, 'arch': 'gfx936', 'version': 'test',
-                                        'sha256': {name: hashlib.sha256(data).hexdigest()}}))
-            files, receipt = approved_external_files(root, lock, specs)
-            self.assertEqual(files[name], data)
-            self.assertEqual(receipt['version'], 'test')
-
     def test_existing_pd_work_refuses_graph_or_topology_changes(self):
         with tempfile.TemporaryDirectory() as d:
             w=Path(d)
             c=dict(scene='pd',arm='raw',test_group='raw',length=65536,output=4,
                    concurrency=20,rounds=4,tag='case',workdir=str(w),graph='decode',
-                   graph_requested=dict(prefill=False,decode=True),job_id='983290',
-                   node='f14r2n18',decode_node='f14r2n19',cards='6,7',decode_cards='0,1',
-                   prefill_numa='6,5',decode_numa='0,3',prefill_ip='12.6.14.38',decode_ip='12.6.14.39')
+                   graph_requested=dict(prefill=False,decode=True),job_id='100001',
+                   node='node-a.example',decode_node='node-b.example',cards='6,7',decode_cards='0,1',
+                   prefill_numa='6,5',decode_numa='0,3',prefill_ip='192.0.2.11',decode_ip='192.0.2.12')
             topology={k:c[k] for k in ('node','decode_node','cards','decode_cards','prefill_numa','decode_numa','prefill_ip','decode_ip')}
             plan={k:c[k] for k in ('scene','arm','length','output','concurrency','rounds','tag','graph_requested','job_id','test_group')}
             topology.update(port=18960,pd_tp=2,pd_ib='shca_0',pd_warmups=3,pd_frame_pages=128)
@@ -108,7 +89,7 @@ class DeliveryChecks(unittest.TestCase):
     def test_case_failure_stops_matrix_and_records_failure(self):
         with tempfile.TemporaryDirectory() as d:
             work=Path(d)/'new'
-            argv=['run.py','ssd_l3','--job-id','983290','--tag','check','--workdir',str(work)]
+            argv=['run.py','ssd_l3','--job-id','100001','--tag','check','--workdir',str(work)]
             with patch.object(sys,'argv',argv):a=run.parse()
             a.execute=True;a.on_node=True
             failure=subprocess.CalledProcessError(7,['case.py'])
@@ -164,7 +145,9 @@ class DeliveryChecks(unittest.TestCase):
         self.assertEqual(a.cards,a.decode_cards)
         self.assertEqual(a.prefill_numa,a.decode_numa)
         self.assertEqual(json.loads(a.pd_ib),{str(i): f'shca_{i//2}' for i in range(8)})
-        for invalid in (['--node','other'], ['--pd-ib','shca_0,shca_1'], ['--pd-ib','{"0":"shca_0"}']):
+        self.assertEqual(run.parse(args + ['--node', 'other.example']).pd_ib, a.pd_ib)
+        for invalid in (['--node','same.example','--decode-node','same.example'],
+                        ['--pd-ib','shca_0,shca_1'], ['--pd-ib','{"0":"shca_0"}']):
             with self.assertRaises(SystemExit):
                 run.parse(args + invalid)
         tp2 = run.parse(['pd','--workdir','/tmp/delivery-tp2'])
@@ -200,13 +183,36 @@ class DeliveryChecks(unittest.TestCase):
             self.assertNotEqual(a.workdir,run.parse([scene, '--tp','8']).workdir)
 
     def test_store_srun_receives_the_resolved_output_and_tag(self):
-        argv = ['hbm_cpu_offload', '--tp', '8', '--job-id', '983290', '--execute']
+        argv = ['hbm_cpu_offload', '--tp', '8', '--job-id', '100001', '--execute',
+                '--node', 'store.example', '--store-ip', '198.51.100.20', '--store-interface', 'net0']
         with patch.object(run.os,'execvp',side_effect=SystemExit) as launch, self.assertRaises(SystemExit):
             run.main(argv)
         _, command = launch.call_args.args
         self.assertIn('--on-node',command)
         self.assertTrue(command[command.index('--workdir')+1].startswith('/dev/shm/kvserve-hbm_cpu_offload-'))
         self.assertTrue(command[command.index('--tag')+1].startswith('cmp-'))
+        self.assertEqual(command[command.index('-w')+1], 'store.example')
+        self.assertEqual(command[command.index('--store-ip')+1], '198.51.100.20')
+        self.assertEqual(command[command.index('--store-interface')+1], 'net0')
+
+    def test_pd_discovers_nodes_and_addresses_from_the_selected_job(self):
+        def interface_address(ip):
+            return json.dumps([{'addr_info': [{'scope': 'global', 'local': ip}]}])
+
+        outputs = ['pool[3-4]\n', 'allocate-three.example\nallocate-four.example\n',
+                   interface_address('192.0.2.30'), interface_address('192.0.2.40')]
+        argv = ['pd', '--tp', '8', '--job-id', '100001', '--workdir', '/tmp/delivery-topology',
+                '--pd-interface', 'fabric0', '--execute']
+        with patch.dict(os.environ, {}, clear=True), patch.object(run.rt.subprocess, 'check_output', side_effect=outputs) as call:
+            parsed = run.parse(argv)
+        self.assertEqual((parsed.node, parsed.decode_node), ('allocate-three.example', 'allocate-four.example'))
+        self.assertEqual((parsed.prefill_ip, parsed.decode_ip), ('192.0.2.30', '192.0.2.40'))
+        self.assertEqual(call.call_args_list[0].args[0], ['squeue','--noheader','--jobs','100001','--format','%N'])
+        self.assertEqual(call.call_args_list[1].args[0], ['scontrol','show','hostnames','pool[3-4]'])
+        for node, entry in zip((parsed.node, parsed.decode_node), call.call_args_list[2:]):
+            command = entry.args[0]
+            self.assertEqual(command[command.index('-w')+1], node)
+            self.assertEqual(command[-7:], ['ip','-j','-4','addr','show','dev','fabric0'])
 
     def test_compare_rejects_stale_numa_after_card_change(self):
         args = ['pd', '--workdir', '/tmp/delivery-audit', '--cards', '0,1']

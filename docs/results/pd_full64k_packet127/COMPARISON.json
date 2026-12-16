@@ -5,8 +5,8 @@
   "concurrency": 8,
   "measured_rounds": 3,
   "nodes": [
-    "f14r2n18",
-    "f14r2n19"
+    "node-a.example",
+    "node-b.example"
   ],
   "cards_each": [
     0,
@@ -45,7 +45,7 @@
       "decode_num_retractions": 0,
       "decode_graph_exercised": true,
       "prefill_graph_exercised": false,
-      "run": "/public/home/zedong_liu/scnet-workbench/release-pd64k-20261128/formal-raw-c8",
+      "run": "/work/kvserve/scnet-workbench/release-pd64k-20261128/formal-raw-c8",
       "source_manifest_sha256": "54d8cdb4c69314707ecc9b29b44b72f2ecce410fd794a47c0c91e40ecb794b4e"
     },
     "lc": {
@@ -77,7 +77,7 @@
       "decode_num_retractions": 0,
       "decode_graph_exercised": true,
       "prefill_graph_exercised": false,
-      "run": "/public/home/zedong_liu/scnet-workbench/release-pd64k-20261128/formal-lc-c8",
+      "run": "/work/kvserve/scnet-workbench/release-pd64k-20261128/formal-lc-c8",
       "source_manifest_sha256": "54d8cdb4c69314707ecc9b29b44b72f2ecce410fd794a47c0c91e40ecb794b4e"
     }
   },

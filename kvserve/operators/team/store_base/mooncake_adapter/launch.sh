@@ -15,12 +15,13 @@ else
 fi
 [[ "$ARM" == raw || "$ARM" == int4 || "$ARM" == int8 || "$ARM" == mixhq4 || "$ARM" == mixhq4plain ]]
 [[ "$RUN_TAG" =~ ^[A-Za-z0-9_-]+$ ]]
-[[ "$(hostname -s)" == f14r2n18 && "${SLURM_JOB_ID:-}" == 983290 ]]
+[[ "${SLURM_JOB_ID:-}" =~ ^[0-9]+$ ]] || { echo "Run inside a Slurm allocation." >&2; exit 2; }
+[[ -z "${KVSERVE_NODE:-}" || "$(hostname -s)" == "${KVSERVE_NODE%%.*}" ]]
 work=$(cd "$(dirname "$0")/.." && pwd -P)
 compat="$work/vllm_compat"
 model=/srv/kvserve/models/Qwen3-8B
 image=${KVSERVE_VLLM_IMAGE:-sha256:58279db9e5bb9fe6c0e5c682c7be4c1987eca3102081e82f6c3a241a7c702e6f}
-name="codex-realstore-${ARM}-${RUN_TAG}-983290"
+name="codex-realstore-${ARM}-${RUN_TAG}-${SLURM_JOB_ID}"
 ssd_volume="kvserve-hcu-ssd-${RUN_TAG}"
 ssd_mount="/localssd/${RUN_TAG}"
 ssd_max=${SSD_MAX_BYTES:-51539607552}
@@ -153,7 +154,7 @@ role=real-mooncake-store
 if [[ "$storage_backend" == local_ssd ]]; then role=kvserve-local-nvme; fi
 docker run -d --name "$name" --restart=no --network host --ipc host \
   "${trace_env[@]}" \
-  --label scnet.job=983290 --label "scnet.role=$role" \
+  --label "scnet.job=${SLURM_JOB_ID:?}" --label "scnet.role=$role" \
   --memory=90g --memory-swap=90g --cpus=16 --group-add video \
   "${ssd_args[@]}" \
   --cap-add SYS_PTRACE --cap-add IPC_LOCK --ulimit memlock=-1:-1 --security-opt seccomp=unconfined \

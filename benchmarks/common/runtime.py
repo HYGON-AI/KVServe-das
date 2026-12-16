@@ -1,6 +1,7 @@
 # Modified by Hygon Information Technology Co., Ltd., 2026.
 """Materialize tested adapters into an isolated run directory; never edit source snapshots."""
 import hashlib,importlib.util,json,os,re,shutil,subprocess,time
+from ipaddress import IPv4Address
 from pathlib import Path
 
 import pd_code
@@ -9,8 +10,72 @@ ROOT=Path(__file__).resolve().parents[2]
 if os.name=='nt' and not str(ROOT).startswith('\\\\?\\'):ROOT=Path('\\\\?\\'+str(ROOT))
 ROLE='kvserve-unified-20261126'
 IMAGE='sha256:461f8146292d3ca327f0b44350cbe2f29650783d2fa4b1d9179b21fc8a190ec5'
-STORE_HOSTS={'f14r2n18':'10.6.14.38','f14r2n19':'10.6.14.39'}
 MODEL=os.environ.get('KVSERVE_MODEL_DIR', '/models/Qwen3.8-Flash-Next-w4a8-slimquant-ngram-int8-mtp')
+
+
+def add_topology_arguments(parser, *, pd=True, store=True):
+    parser.add_argument('--node', default=os.getenv('KVSERVE_NODE'),
+                        help='Execution node. Defaults to the first node in the Slurm allocation.')
+    if pd:
+        parser.add_argument('--decode-node', default=os.getenv('KVSERVE_PD_DECODE_NODE'),
+                            help='Decode node. Defaults to the next distinct node in the allocation.')
+        parser.add_argument('--prefill-ip', default=os.getenv('KVSERVE_PD_PREFILL_IP'))
+        parser.add_argument('--decode-ip', default=os.getenv('KVSERVE_PD_DECODE_IP'))
+        parser.add_argument('--pd-interface', default=os.getenv('KVSERVE_PD_INTERFACE', 'ib0'),
+                            help='Interface used to discover P/D IPv4 addresses and carry traffic.')
+    if store:
+        parser.add_argument('--store-ip', default=os.getenv('KVSERVE_STORE_IP'))
+        parser.add_argument('--store-interface', default=os.getenv('KVSERVE_STORE_INTERFACE', 'eno1'),
+                            help='Interface used to discover the Store IPv4 address and carry traffic.')
+
+
+def resolve_topology(args, *, pd):
+    """Keep plans offline and resolve execution topology in the requested Slurm job."""
+    def output(cmd):
+        return subprocess.check_output(cmd, text=True, stderr=subprocess.PIPE, timeout=30)
+
+    def address(node, interface, explicit):
+        if explicit or not args.execute:
+            return str(IPv4Address(explicit or ('192.0.2.11' if node == args.node else '192.0.2.12')))
+        if getattr(args, 'on_node', False) and node.split('.')[0] == os.uname().nodename.split('.')[0]:
+            command = []
+        else:
+            command = ['srun', '--jobid='+str(args.job_id), '--overlap', '--exact', '--input=none',
+                       '-N1', '-n1', '-c1', '-w', node]
+        entries = json.loads(output([*command, 'ip', '-j', '-4', 'addr', 'show', 'dev', interface]))
+        addresses = [item['local'] for entry in entries for item in entry['addr_info']
+                     if item.get('scope') == 'global']
+        if len(addresses) != 1:
+            raise ValueError(f'Expected one IPv4 address on {node}/{interface}. Supply the address explicitly.')
+        return str(IPv4Address(addresses[0]))
+
+    if args.execute and (not args.job_id or not str(args.job_id).isdigit() or os.name == 'nt'):
+        raise ValueError('--execute requires Linux and --job-id / SLURM_JOB_ID')
+    nodes = ['node-a.example', 'node-b.example']
+    if args.execute and (not args.node or (pd and not args.decode_node)):
+        job_nodes = os.environ.get('SLURM_JOB_NODELIST') if str(args.job_id) == os.environ.get('SLURM_JOB_ID') else None
+        if not job_nodes:
+            job_nodes = output(['squeue', '--noheader', '--jobs', str(args.job_id), '--format', '%N']).strip()
+        nodes = output(['scontrol', 'show', 'hostnames', job_nodes]).split() if job_nodes else []
+    args.node = args.node or next(iter(nodes), None)
+    if pd:
+        args.decode_node = args.decode_node or next((node for node in nodes if node != args.node), None)
+        if not args.decode_node or args.decode_node == args.node:
+            raise ValueError('P/D requires two distinct nodes in the Slurm allocation or explicit --node / --decode-node')
+    hosts = [args.node, args.decode_node] if pd else [args.node]
+    for host in hosts:
+        if not host or not re.fullmatch(r'[A-Za-z0-9][A-Za-z0-9.-]*', host):
+            raise ValueError('Supply a valid execution node with --node')
+    interface = args.pd_interface if pd else args.store_interface
+    if not re.fullmatch(r'[A-Za-z0-9][A-Za-z0-9_.-]*', interface):
+        raise ValueError('Invalid network interface name')
+    if pd:
+        args.prefill_ip = address(args.node, interface, args.prefill_ip)
+        args.decode_ip = address(args.decode_node, interface, args.decode_ip)
+        if args.prefill_ip == args.decode_ip:
+            raise ValueError('Prefill and Decode require distinct IPv4 addresses')
+    else:
+        args.store_ip = address(args.node, interface, args.store_ip)
 
 def write(p,x):Path(p).write_text(json.dumps(x,ensure_ascii=False,indent=2)+'\n',encoding='utf-8')
 def read(p):return json.loads(Path(p).read_text(encoding='utf-8'))
@@ -58,7 +123,7 @@ def prepare(a, *, pd_profile='legacy'):
     if os.name=='nt' and not str(work).startswith('\\\\?\\'):work=Path('\\\\?\\'+str(work))
     delivery=read(ROOT/'MANIFEST.json')
     if 'native_build' in delivery:
-        raise RuntimeError('Prepare a full runtime with the approved external libraries. See docs/NATIVE_BUILD.md.')
+        raise RuntimeError('Build the runtime from source first. See docs/NATIVE_BUILD.md.')
     work.mkdir(parents=True,exist_ok=False)
     files=read(ROOT/'kvserve/FILE_MAP.json')['pd' if a.scene=='pd' else 'store']
     manifest=delivery['files']
@@ -98,12 +163,8 @@ def prepare(a, *, pd_profile='legacy'):
 
 def prepare_pd(work,a):
     shutil.copyfile(ROOT/'benchmarks/pd/launch_worker.sh',work/'worker.sh')
-    client=work/'client_qwen.py'
-    s=client.read_text(encoding='utf-8').replace('PREFILL = "http://12.6.14.38:40202"','PREFILL = os.environ["KVSERVE_PD_PREFILL_URL"]').replace('DECODE = "http://12.6.14.39:40203"','DECODE = os.environ["KVSERVE_PD_DECODE_URL"]')
-    client.write_text(s,encoding='utf-8')
     p=work/'hotpot-client.py';s=p.read_text(encoding='utf-8')
     s=s.replace('OUTPUT = 8','OUTPUT = int(os.environ.get("KVSERVE_PD_OUTPUT", "8"))')
-    s=s.replace('"bootstrap_host": "12.6.14.38"','"bootstrap_host": os.environ["KVSERVE_PD_PREFILL_IP"]').replace('"bootstrap_port": 40204','"bootstrap_port": int(os.environ["KVSERVE_PD_BOOTSTRAP_PORT"])')
     s=s.replace('assert set(data)=={4096,8192,20480}, list(data)','assert set(data)==set(LENGTHS), list(data)')
     s=s.replace('data=prompts()', 'data={length:items[:int(os.environ.get("KVSERVE_PD_REQUESTS", "20"))] for length,items in prompts().items()}')
     s=s.replace('items=data[length]','items=data[length][:int(os.environ.get("KVSERVE_PD_REQUESTS", "20"))]')
@@ -125,12 +186,12 @@ def make_plan(a,work):
     tag=a.tag
     assert re.fullmatch(r'[A-Za-z0-9][A-Za-z0-9_.-]{0,70}',tag)
     env=clean_environment()
-    env.update(KVOPT_VARIANT='graph' if graph['decode'] else 'baseline',KVSERVE_PREFILL_GRAPH=str(int(graph['prefill'])),KVSERVE_JOB_ID=a.job_id,KVSERVE_ROLE=ROLE,KVSERVE_PORT=str(a.port),KVSERVE_BENEFIT_NODE=a.node,KVSERVE_PHYSICAL_CARDS=a.cards,KVSERVE_NODE_RANK='0',KVSERVE_PREFIX_TOKENS=str(a.length),KVSERVE_CONTEXT_LENGTH=str(a.length+1024),KVSERVE_PREFILL_BUCKETS=a.prefill_buckets or ('500 1000 1500 2000 2500 3000 3500 4000 4500 5000' if a.scene!='pd' else '4096 8192 16384 32768'),KVSERVE_COMPARE_CODEC='lc67',KVSERVE_QSA_SAFE_SCATTER='1',KVSERVE_DEFERRED_INDICES='0',KVSERVE_HBM_RUNTIME_CONFIG='0',KVSERVE_PROFILE_LAYER_WAIT='1',KVSERVE_LC67_HW_QUEUES='2',KVSERVE_SCHEDULE_POLICY='fcfs',KVSERVE_NATIVE_READERS='4',KVSERVE_NATIVE_KV_DEPTH='4',KVSERVE_SSD_DEPTH='2',KVSERVE_SSD_KV_WIDTH='32',KVSERVE_SSD_READERS='2',KVSERVE_NUMA_TRANSPORT='off',KVSERVE_MC_MASTER_HOST=a.store_ip,KVSERVE_MODEL_PATH=a.model)
-    if a.scene!='pd':env['KVSERVE_STORE_TP']=str(a.store_tp)
+    env.update(KVOPT_VARIANT='graph' if graph['decode'] else 'baseline',KVSERVE_PREFILL_GRAPH=str(int(graph['prefill'])),KVSERVE_JOB_ID=a.job_id,KVSERVE_ROLE=ROLE,KVSERVE_PORT=str(a.port),KVSERVE_BENEFIT_NODE=a.node,KVSERVE_PHYSICAL_CARDS=a.cards,KVSERVE_NODE_RANK='0',KVSERVE_PREFIX_TOKENS=str(a.length),KVSERVE_CONTEXT_LENGTH=str(a.length+1024),KVSERVE_PREFILL_BUCKETS=a.prefill_buckets or ('500 1000 1500 2000 2500 3000 3500 4000 4500 5000' if a.scene!='pd' else '4096 8192 16384 32768'),KVSERVE_COMPARE_CODEC='lc67',KVSERVE_QSA_SAFE_SCATTER='1',KVSERVE_DEFERRED_INDICES='0',KVSERVE_HBM_RUNTIME_CONFIG='0',KVSERVE_PROFILE_LAYER_WAIT='1',KVSERVE_LC67_HW_QUEUES='2',KVSERVE_SCHEDULE_POLICY='fcfs',KVSERVE_NATIVE_READERS='4',KVSERVE_NATIVE_KV_DEPTH='4',KVSERVE_SSD_DEPTH='2',KVSERVE_SSD_KV_WIDTH='32',KVSERVE_SSD_READERS='2',KVSERVE_NUMA_TRANSPORT='off',KVSERVE_MODEL_PATH=a.model)
+    if a.scene!='pd':env.update(KVSERVE_STORE_TP=str(a.store_tp),KVSERVE_STORE_INTERFACE=a.store_interface, KVSERVE_MC_MASTER_HOST=a.store_ip)
     if a.scene=='hbm_cpu_offload':env.update(KVSERVE_CACHE_TIER='cpu',KVSERVE_CPU_CACHE_GIB=str(a.cpu_gib or (8 if a.length<=131072 else 16)))
     else:env['KVSERVE_CACHE_TIER']='ssd'
     if a.scene=='pd':
-        env.update(KVSERVE_PD_TP=str(a.pd_tp), KVSERVE_PD_IB=a.pd_ib,
+        env.update(KVSERVE_PD_TP=str(a.pd_tp), KVSERVE_PD_IB=a.pd_ib, KVSERVE_PD_INTERFACE=a.pd_interface,
                    KVSERVE_PD_MAMBA_SLOTS=str(max(120, 6*a.concurrency)))
         env.update(QWEN_TEST_DECODE_NORMAL='1',QWEN_AUDIT_DECODE_ROUTE='1',QWEN_4K_FLUSH_BEFORE_FORWARD='1',QWEN_4K_COALESCE_BS='8',QWEN_4K_PREFILL_BUDGET='32768',QWEN_TEST_DECODE_TOP4='0',QWEN_SCHEDULE_QSA_FAST='0',QWEN_AUDIT_QSA_ROPE='0',QWEN_AUDIT_PREFILL_NORMAL='0',QWEN_TUNE_SPARSE_GQA='1',QWEN_TUNE_QSA='qsa4k',QWEN_TUNE_AR='aiter-large',QWEN_MOE_FUSED_INT8='1',QWEN_MOE_ROUTE_SORT='1',QWEN_PREFILL_MOE_TOP4='1',QWEN_4K_MAX_RUNNING=str(a.concurrency),QWEN_4K_COALESCE='1',QWEN_4K_MOE_TRIAL='4k-shape',QWEN_4K_COALESCE_DELAY='75',QWEN_4K_COALESCE_SETTLE='25',QWEN_4K_COALESCE_BURST='100',QWEN_SPLIT_DECODE_GRAPH=str(int(graph['decode'])),QWEN_BENCH_CHUNK='-1',QWEN_BENCH_MAX_PREFILL='32768',QWEN_BENCH_PREFILL_MEM_FRACTION='0.65',QWEN_BENCH_FRAME_MIB='98',QWEN_BENCH_PIPELINE='on',KVSERVE_PD_PREFILL_IP=a.prefill_ip,KVSERVE_PD_DECODE_IP=a.decode_ip,KVSERVE_PD_PREFILL_URL=f'http://{a.prefill_ip}:{a.port}',KVSERVE_PD_DECODE_URL=f'http://{a.decode_ip}:{a.port+1}',KVSERVE_PD_BOOTSTRAP_PORT=str(a.port+2),KVSERVE_PD_DECODE_CARDS=a.decode_cards,KVSERVE_PD_REQUESTS=str(a.requests or 20),KVSERVE_PD_CONCURRENCY=str(a.concurrency),KVSERVE_PD_OUTPUT=str(a.output),KVSERVE_PD_ROUNDS=str(a.rounds),QWEN_TUNE_LENGTHS=str(a.length),QWEN_BENCH_PROFILE='fp8-qsa-raw' if a.arm=='raw' else 'mixhq-qsa-frame48',KVSERVE_RUN_TAG=tag)
     if a.scene=='pd' and not (a.pd_prefix or a.pd_coalesced):
@@ -174,7 +235,7 @@ def environment(plan):
 
 def snapshot(tag):
     # Called by the original matched-input client before/after each measured wave.
-    name='zedong-q38-lcfull-'+tag
+    name='kvserve-q38-lcfull-'+tag
     info=read_json_command(['docker','inspect',name])[0]
     assert info['Config']['Labels']['scnet.role']==ROLE
     for line in Path('/proc/'+str(info['State']['Pid'])+'/cgroup').read_text().splitlines():
@@ -213,10 +274,10 @@ def collect(work,name,tp=4):
             subprocess.run(['docker','cp',name+':'+src,str(d/dst)],capture_output=True)
     subprocess.run(['docker','cp',name+':/tmp/qwen38-forward-rank.jsonl',str(d/'forward.jsonl')],capture_output=True)
     checked(['docker','stop','-t','30',name]);checked(['docker','rm',name])
-    tag=name.removeprefix('zedong-q38-lcfull-');marker=work/(tag+'.code-path.txt')
+    tag=name.removeprefix('kvserve-q38-lcfull-');marker=work/(tag+'.code-path.txt')
     if marker.exists():
         code=Path(marker.read_text().strip()).resolve()
-        assert code.parent==Path('/dev/shm') and code.name.startswith('zedong-q38-lcfull-code-')
+        assert code.parent==Path('/dev/shm') and code.name.startswith('kvserve-q38-lcfull-code-')
         checked(['tar','-czf',d/'runtime-code.tar.gz','-C',code,'.'])
         shutil.rmtree(code)
 

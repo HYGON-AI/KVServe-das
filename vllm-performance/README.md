@@ -18,7 +18,7 @@ Run preparation on a compute node with the Store/Prefill image pinned by
 reference if needed; its image ID must match the pinned ID. Both P/D nodes must be
 reachable via SSH and see the checkout and work directory at the same absolute
 paths. The Decode node needs the pinned
-`zedong/scnet-pd-stack:vllm028-kvserve-native-store-hook-20261104` image.
+`sha256:bf3eb0aa7fa8f736d1cdaf9fd8b8845e46320823cfe6c9e0162d8b4d2d1c63b2` image.
 Each Store run also needs a writable Docker work directory under your own
 SCNet home and an idle HCU. SSD requires Docker volumes on local NVMe
 (`/data/docker`). The HBM + CPU preset allocates a 40 GiB host segment at C8

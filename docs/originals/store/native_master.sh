@@ -1,11 +1,11 @@
 #!/bin/bash
 set -euo pipefail
-name=zedong-q38-bothgraph-master
+name=kvserve-q38-bothgraph-master
 if docker inspect "$name" >/dev/null 2>&1; then
  [[ "$(docker inspect -f '{{ index .Config.Labels "scnet.role" }}' "$name")" == qwen38-bothgraph-1125 ]]
  # A previous crashed client can leave Transfer Engine locations in the HTTP
  # metadata service. Each independent model case must start with fresh metadata.
- [[ -z "$(docker ps --filter label=scnet.role=qwen38-bothgraph-1125 --format '{{.Names}}' | grep '^zedong-q38-lcfull-ssd-' || true)" ]]
+ [[ -z "$(docker ps --filter label=scnet.role=qwen38-bothgraph-1125 --format '{{.Names}}' | grep '^kvserve-q38-lcfull-ssd-' || true)" ]]
  docker stop -t 10 "$name" >/dev/null
  docker rm "$name" >/dev/null
 fi

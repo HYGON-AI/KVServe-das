@@ -5,7 +5,7 @@
       {
         "arm": "raw",
         "workdir": "/srv/kvserve/.kvserve-tp8-store-8lvaQ9Cq/ssd-c8/store8-ssd-ssd_l3-c8-raw",
-        "node": "f14r2n18",
+        "node": "node-a.example",
         "tp": 8,
         "concurrency": 8,
         "history": 65536,
@@ -29,7 +29,7 @@
       {
         "arm": "kvserve",
         "workdir": "/srv/kvserve/.kvserve-tp8-store-8lvaQ9Cq/ssd-c8/store8-ssd-ssd_l3-c8-kvserve",
-        "node": "f14r2n18",
+        "node": "node-a.example",
         "tp": 8,
         "concurrency": 8,
         "history": 65536,
@@ -334,7 +334,7 @@
       {
         "arm": "raw",
         "workdir": "/srv/kvserve/.kvserve-tp8-store-HCObLFyb/capacity-c16/store8-cap-hbm_cpu_offload-c16-raw",
-        "node": "f14r2n19",
+        "node": "node-b.example",
         "tp": 8,
         "concurrency": 16,
         "history": 131072,
@@ -380,7 +380,7 @@
       {
         "arm": "kvserve",
         "workdir": "/srv/kvserve/.kvserve-tp8-store-HCObLFyb/capacity-c16/store8-cap-hbm_cpu_offload-c16-kvserve",
-        "node": "f14r2n19",
+        "node": "node-b.example",
         "tp": 8,
         "concurrency": 16,
         "history": 131072,

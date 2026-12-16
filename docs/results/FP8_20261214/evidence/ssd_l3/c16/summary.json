@@ -1,0 +1,107 @@
+{
+  "scene": "ssd_l3",
+  "requests": 64,
+  "full_window_output_token_s": 43.81083065783518,
+  "complete_measured_window_s": 23.373215815,
+  "request_window_output_token_s": 47.58500760729133,
+  "client_ttft_mean_s": 3.599708276765625,
+  "client_tpot_mean_s": 0.029121026213541665,
+  "historical_cached_tokens": 4194304,
+  "historical_recomputed_tokens": 0,
+  "actual_new_forward_tokens": 32000,
+  "read_api_activity_union_s": 6.192192168,
+  "read_payload_bytes": 24151467880,
+  "read_reference": "none; no matched baseline measured",
+  "read_window_is_pure_hardware_time": false,
+  "graph_requested": {
+    "prefill": false,
+    "decode": true
+  },
+  "actual_graph_by_rank0_batch": {
+    "ForwardMode.EXTEND": {
+      "calls": 8,
+      "used": 0
+    },
+    "ForwardMode.DECODE": {
+      "calls": 128,
+      "used": 128
+    }
+  },
+  "graph_fallbacks": {
+    "ForwardMode.EXTEND": 0,
+    "ForwardMode.DECODE": 0
+  },
+  "cpu_slot_peak_bytes": [
+    0,
+    0,
+    0,
+    0
+  ],
+  "accuracy_verified": false,
+  "full_window_input_token_s": 180818.25083255026,
+  "full_window_new_input_token_s": 1369.0884580573493,
+  "restoration_calls_by_rank": [
+    1040,
+    1040,
+    1040,
+    1040
+  ],
+  "actual_graph_by_rank": {
+    "0": {
+      "prefill": {
+        "calls": 8,
+        "used": 0
+      },
+      "decode": {
+        "calls": 128,
+        "used": 128
+      }
+    },
+    "1": {
+      "prefill": {
+        "calls": 8,
+        "used": 0
+      },
+      "decode": {
+        "calls": 128,
+        "used": 128
+      }
+    },
+    "2": {
+      "prefill": {
+        "calls": 8,
+        "used": 0
+      },
+      "decode": {
+        "calls": 128,
+        "used": 128
+      }
+    },
+    "3": {
+      "prefill": {
+        "calls": 8,
+        "used": 0
+      },
+      "decode": {
+        "calls": 128,
+        "used": 128
+      }
+    }
+  },
+  "graph_disabled_eager_calls": {
+    "ForwardMode.EXTEND": 8,
+    "ForwardMode.DECODE": 0
+  },
+  "container_physical_read_bytes_by_wave": [
+    6077972480,
+    6074257408,
+    6073974784,
+    6073974784
+  ],
+  "physical_read_scope": "Container cgroup block reads; may include non-KV ancillary I/O, not a pure KV device timer.",
+  "smoke": false,
+  "formal_performance_qualified": null,
+  "qualification_errors": [],
+  "test_group": "kvserve",
+  "runtime_arm": "lc"
+}

@@ -4,7 +4,7 @@ set -euo pipefail
 role=${1:?prefill or decode}
 tag=${2:?unique test tag}
 mode=${3:-int4}
-[[ "$tag" =~ ^[a-z0-9-]+$ && "${SLURM_JOB_ID:-}" == 983290 ]]
+[[ "$tag" =~ ^[a-z0-9-]+$ && "${SLURM_JOB_ID:-}" =~ ^[0-9]+$ ]]
 [[ "$mode" == int4 || "$mode" == int8 || "$mode" == raw || "$mode" == mixhq4 || "$mode" == mixhq4plain ]]
 root=$(cd "$(dirname "$0")/.." && pwd -P)
 image=${KVSERVE_VLLM_IMAGE:-sha256:58279db9e5bb9fe6c0e5c682c7be4c1987eca3102081e82f6c3a241a7c702e6f}
@@ -13,11 +13,11 @@ connector=/integration/kvserve_mooncake_connector.py
 hcu="$site/vllm_hcu/patch/platform"
 fix="$root/vllm028/hcu_compat"
 case "$role" in
-    prefill) expected=f14r2n18; port=18660; kv_role=kv_producer ;;
-    decode) expected=f14r2n19; port=18661; kv_role=kv_consumer; image=zedong/scnet-pd-stack:vllm028-kvserve-native-store-hook-20261104 ;;
+    prefill) port=18660; kv_role=kv_producer ;;
+    decode) port=18661; kv_role=kv_consumer; image=${KVSERVE_VLLM_DECODE_IMAGE:-sha256:bf3eb0aa7fa8f736d1cdaf9fd8b8845e46320823cfe6c9e0162d8b4d2d1c63b2} ;;
     *) exit 2 ;;
 esac
-[[ "$(hostname -s)" == "$expected" ]]
+[[ -z "${KVSERVE_PD_EXPECTED_NODE:-}" || "$(hostname -s)" == "${KVSERVE_PD_EXPECTED_NODE%%.*}" ]]
 gpu=5
 /usr/local/hyhal/bin/hy-smi | awk -v card="$gpu" '$1 == card {ok=($6 == "0%" && $7 == "0.0%")} END {exit !ok}'
 for p in "$port" 19660; do

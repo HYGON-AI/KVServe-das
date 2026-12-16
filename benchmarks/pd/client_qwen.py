@@ -6,12 +6,15 @@ import sys
 import time
 import urllib.error
 import urllib.request
+from urllib.parse import urlsplit
 
 from tokenizers import Tokenizer
 
-PREFILL = "http://12.6.14.38:40202"
-DECODE = "http://12.6.14.39:40203"
-REFERENCE = "http://12.6.14.38:39993"
+PREFILL = os.environ.get("KVSERVE_PD_PREFILL_URL", "http://localhost:40202")
+DECODE = os.environ.get("KVSERVE_PD_DECODE_URL", "http://localhost:40203")
+BOOTSTRAP_HOST = os.environ.get("KVSERVE_PD_PREFILL_IP", urlsplit(PREFILL).hostname)
+BOOTSTRAP_PORT = int(os.environ.get("KVSERVE_PD_BOOTSTRAP_PORT", "40204"))
+REFERENCE = os.environ.get("KVSERVE_PD_REFERENCE_URL", f"http://{BOOTSTRAP_HOST}:39993")
 OPENER = urllib.request.build_opener(urllib.request.ProxyHandler({}))
 PASSAGES = (
     "Explain how the ordering of writes and reads affects performance and correctness in distributed systems. ",
@@ -84,8 +87,8 @@ def stream(payload):
 def run(pool, tokens, output_tokens, room, context):
     payload = {
         "input_ids": tokens,
-        "bootstrap_host": "12.6.14.38",
-        "bootstrap_port": 40204,
+        "bootstrap_host": BOOTSTRAP_HOST,
+        "bootstrap_port": BOOTSTRAP_PORT,
         "bootstrap_room": room,
         "sampling_params": {
             "temperature": 0, "max_new_tokens": output_tokens, "ignore_eos": True

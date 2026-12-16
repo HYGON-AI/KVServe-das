@@ -9,11 +9,11 @@
   "cluster_cpu_audit": "PASSED",
   "new_directory_end_to_end_gpu_benchmark": "NOT_RUN; only packaging requested. Historical result replay is not a new hardware benchmark.",
   "accuracy_verified": false,
-  "f14r2n18": {
+  "node-a.example": {
     "passed": true,
     "gpu_benchmark_started": false,
     "model_container_started": false,
-    "node": "f14r2n18",
+    "node": "node-a.example",
     "checks": {
       "all_package_hashes": true,
       "ingress_logic_checks": 9,
@@ -33,7 +33,7 @@
     "audit_output": "/dev/shm/kvcompare-package-audit-20261129-221630",
     "note": "Plan, source/binary/hash, RAW Docker command and shell checks only; not new end-to-end performance evidence."
   },
-  "f14r2n19": {
+  "node-b.example": {
     "passed": true,
     "materialized_pd_cases": 2,
     "worker_shell_checks_passed": true,
@@ -50,12 +50,12 @@
     "numeric_results_unchanged": true,
     "renamed_wrapper_gpu_rerun": false,
     "cluster_cpu_audit": "PASSED",
-    "image_archive_verification": "PASSED: sha256sum -c SHA256SUMS on f14r2n19",
+    "image_archive_verification": "PASSED: sha256sum -c SHA256SUMS on node-b.example",
     "cluster_materialization_receipt": {
       "passed": true,
       "gpu_benchmark_started": false,
       "model_container_started": false,
-      "node": "f14r2n18",
+      "node": "node-a.example",
       "checks": {
         "all_package_hashes": true,
         "ingress_logic_checks": 9,
@@ -108,7 +108,7 @@
       "passed": true,
       "gpu_benchmark_started": false,
       "model_container_started": false,
-      "node": "f14r2n18",
+      "node": "node-a.example",
       "checks": {
         "all_package_hashes": true,
         "ingress_logic_checks": 9,

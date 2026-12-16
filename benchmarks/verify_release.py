@@ -12,7 +12,7 @@ def main():
     manifest=rt.read(ROOT/'MANIFEST.json')
     rt.checked([sys.executable, ROOT/'benchmarks/verify_package.py'])
     if 'native_build' in manifest:
-        raise SystemExit('Prepare a full runtime with the approved external libraries. See docs/NATIVE_BUILD.md.')
+        raise SystemExit('Build the runtime from source first. See docs/NATIVE_BUILD.md.')
     maps=rt.read(ROOT/'kvserve/FILE_MAP.json')
     for group,m in maps.items():
         for dst,src in m.items():
@@ -110,7 +110,7 @@ def main():
                 rendered.append(dict(scene=scene,arm=arm,role=role,mounts_resolved=True,graph=graph,graph_flags_match=True))
                 if scene!='pd':
                     code=Path((d/(tag+'.code-path.txt')).read_text().strip()).resolve()
-                    assert code.parent==Path('/dev/shm') and code.name.startswith('zedong-q38-lcfull-code-')
+                    assert code.parent==Path('/dev/shm') and code.name.startswith('kvserve-q38-lcfull-code-')
                     shutil.rmtree(code)
     result=dict(kind='static_and_launch_plan_validation_only',source_manifest_sha256=rt.digest(ROOT/'MANIFEST.json'),source_integrity=True,python_files_parsed=parsed,bash_syntax_checked=os.name!='nt' and bool(shutil.which('bash')),scenarios=list(kvserve.SCENARIOS),plans=len(cases),docker_command_branches=rendered,plan_root=str(plan_root),models_started=False,gpu_tests_run=False,graph_runtime_verified=False,accuracy_verified=False)
     rt.write(plan_root/'VALIDATION.json',result)

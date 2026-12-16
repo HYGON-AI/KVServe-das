@@ -3,15 +3,16 @@
 set -euo pipefail
 
 # Called by the GPU owner in the existing Slurm allocation; never alters job
-# 983290 or any other container. RUN_TAG gives every attempt fresh evidence.
+# the current Slurm job or any unrelated container. RUN_TAG gives every attempt fresh evidence.
 : "${RUN_TAG:?set a fresh RUN_TAG, e.g. smoke1}"
 [[ "$RUN_TAG" =~ ^[A-Za-z0-9_-]+$ ]]
-[[ "$(hostname -s)" == f14r2n18 && "${SLURM_JOB_ID:-}" == 983290 ]]
+[[ "${SLURM_JOB_ID:-}" =~ ^[0-9]+$ ]] || { echo "Run inside a Slurm allocation." >&2; exit 2; }
+[[ -z "${KVSERVE_NODE:-}" || "$(hostname -s)" == "${KVSERVE_NODE%%.*}" ]]
 work=$(cd "$(dirname "$0")/.." && pwd -P)
 compat="$work/vllm_compat"
 model=/srv/kvserve/models/Qwen3-8B
 image=${KVSERVE_VLLM_IMAGE:-sha256:58279db9e5bb9fe6c0e5c682c7be4c1987eca3102081e82f6c3a241a7c702e6f}
-name="codex-int4-gpul2-${RUN_TAG}-983290"
+name="codex-int4-gpul2-${RUN_TAG}-${SLURM_JOB_ID}"
 port=${PORT:-18460}
 total=${TOTAL_KV_BYTES:-12884901888}
 active=${ACTIVE_KV_BYTES:-6442450944}
@@ -81,7 +82,7 @@ PY
 )
 
 docker run -d --name "$name" --restart=no --network host --ipc host \
-  --label scnet.job=983290 --label scnet.role=int4-gpu-l2 \
+  --label "scnet.job=${SLURM_JOB_ID:?}" --label scnet.role=int4-gpu-l2 \
   --memory=90g --memory-swap=90g --cpus=16 --group-add video \
   --cap-add SYS_PTRACE --cap-add IPC_LOCK --ulimit memlock=-1:-1 \
   --security-opt seccomp=unconfined \

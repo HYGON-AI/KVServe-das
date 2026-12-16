@@ -1,0 +1,5 @@
+PIN_OK 20479 4096 5 alloc_s 0.0233
+PIN_OK 266239 65536 5 alloc_s 0.0005
+PIN_OK 4198399 1048576 5 alloc_s 0.0015
+cpu_blocks_ready {'capacity_bytes': 17179869184, 'block_bytes': 268435456, 'blocks': 64, 'pinned': True, 'allocation_ns': 29678568051}
+CPU_BLOCKS_OK entries=130 bytes=17179869184

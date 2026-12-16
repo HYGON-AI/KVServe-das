@@ -1,6 +1,6 @@
 # 八卡 SSD L3 与 HBM＋CPU 测试
 
-从 SCNet 登录节点运行。分配须包含 `f14r2n18` 或 `f14r2n19` 的八张 HCU，卡号为 0–7。运行节点需要预装 [固定镜像](../images/README.md)，能读取交付配置里的 Qwen3.8 权重，并支持 Docker。SSD 场景使用该节点 Docker 数据目录下的 NVMe/XFS。
+从 Slurm 登录节点运行。执行节点需有八张可用 HCU，卡号为 0–7，并能通过 Docker 使用镜像和读取 Qwen3.8 权重。SSD 场景使用该节点 Docker 数据目录下的 NVMe/XFS。[固定镜像](../images/README.md)
 
 ## 复现实测
 
@@ -9,12 +9,12 @@ cd "${KVSERVE_ROOT:?请设置为 KVServe-das 仓库根目录}"
 JOB_ID='<Slurm 作业号>'
 
 bash benchmarks/ssd_l3/run.sh --tp 8 --concurrency 8 --job-id "$JOB_ID" --execute
-bash benchmarks/hbm_cpu_offload/run.sh --tp 8 --node f14r2n19 --job-id "$JOB_ID" --execute
+bash benchmarks/hbm_cpu_offload/run.sh --tp 8 --job-id "$JOB_ID" --execute
 ```
 
 - 两个脚本都默认按 Raw、KVServe 顺序跑配对，单节点 TP8/EP8，先冷建历史，每组正式计时 4 波。每条请求续写 500 个输入 token，再生成 16 个输出 token。Prefill Graph 关闭，Decode breakable Graph 开启。
 - SSD 默认 64K 历史，依次跑 C8、C16。上例单选已实测的 C8。扩容默认 128K/C16，工作集约为原 TP4 64K/C16 的两倍。
-- 节点默认 `f14r2n18`。用 `--node` 选择分配中的另一支持节点。若两条命令用同一节点，顺序运行，模型服务共用端口 18953。未给 `--job-id` 时读取 `SLURM_JOB_ID`。
+- 默认用 Slurm 作业的第一个节点。用 `--node` 可选作业中的其他节点。脚本默认从 `eno1` 读取 IPv4，可用 `--store-interface` 选择网卡，或用 `--store-ip` 指定地址。若两条命令用同一节点，顺序运行，模型服务共用端口 18953。省略 `--job-id` 时读取 `SLURM_JOB_ID`。
 - 去掉 `--execute` 只写 `PLAN.json`。`--group raw` 或 `--group kvserve` 可复查单路，`--rounds 1` 可缩成一个计时波，仍会完整冷建历史。`--help` 查看可用参数。
 - 默认工作目录在**执行节点**的 `/dev/shm`，脚本会打印具体路径。用 `--workdir` 指向交付目录之外的新共享绝对路径，可从登录节点查阅并长期保留。配对成功后看 `COMPARISON.csv` 或 `RESULTS.json`，验收看各组 `QUALIFICATION.json` 和八个 rank 的日志。
 
@@ -31,8 +31,8 @@ bash benchmarks/hbm_cpu_offload/run.sh --tp 8 --node f14r2n19 --job-id "$JOB_ID"
 
 | 场景 | 每组请求 | Raw / KVServe 整轮输出（token/s） | 吞吐加速 | TTFT P50 降幅 | TTFT P95 降幅 |
 |---|---:|---:|---:|---:|---:|
-| SSD 64K/C8（f14r2n18） | 32 | 5.41 / 27.89 | 5.16× | 84.6% | 82.1% |
-| HBM＋CPU 128K/C16（f14r2n19） | 64 | 2.00 / 28.84 | 14.43× | 89.0% | 94.1% |
+| SSD 64K/C8（node-a.example） | 32 | 5.41 / 27.89 | 5.16× | 84.6% | 82.1% |
+| HBM＋CPU 128K/C16（node-b.example） | 64 | 2.00 / 28.84 | 14.43× | 89.0% | 94.1% |
 
 SSD 两组历史均完全命中。原生 GET API 活跃窗口加速 5.50×，GET 实传载荷缩小 5.22×。整轮统计保留较慢的首波。原 TP4 C8 的吞吐收益为 5.43×。TP8 C16 已核对启动命令。
 

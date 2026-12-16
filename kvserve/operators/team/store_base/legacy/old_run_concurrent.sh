@@ -1,7 +1,8 @@
 #!/usr/bin/env bash
 # Modified by Hygon Information Technology Co., Ltd., 2026.
 set -euo pipefail
-[[ "$(hostname -s)" == f14r2n18 && "${SLURM_JOB_ID:-}" == 983290 ]]
+[[ "${SLURM_JOB_ID:-}" =~ ^[0-9]+$ ]] || { echo "Run inside a Slurm allocation." >&2; exit 2; }
+[[ -z "${KVSERVE_NODE:-}" || "$(hostname -s)" == "${KVSERVE_NODE%%.*}" ]]
 work=$(cd "$(dirname "$0")/.." && pwd -P)
 image=${KVSERVE_VLLM_IMAGE:-sha256:58279db9e5bb9fe6c0e5c682c7be4c1987eca3102081e82f6c3a241a7c702e6f}
 suite=${1:?unique tag}
@@ -18,8 +19,8 @@ case "$selection" in
 esac
 run="$work/runner/$suite"
 mkdir "$run"
-master=codex-int4-mooncake-master-983290
-owner="codex-int4-c8-owner-$suite-983290"
+master=codex-int4-mooncake-master-${SLURM_JOB_ID}
+owner="codex-int4-c8-owner-$suite-${SLURM_JOB_ID}"
 current=
 master_started=0
 owner_started=0
@@ -49,10 +50,10 @@ owner_memory=52g
 owner_segment=42949672960
 if [[ "$concurrency" == 16 ]]; then owner_memory=100g; owner_segment=85899345920; fi
 docker run -d --name "$owner" --restart=no --network host --ipc host \
-  --label scnet.job=983290 --label scnet.role=realstore-owner --memory="$owner_memory" --memory-swap="$owner_memory" --cpus=4 \
+  --label "scnet.job=${SLURM_JOB_ID:?}" --label scnet.role=realstore-owner --memory="$owner_memory" --memory-swap="$owner_memory" --cpus=4 \
   --cap-add IPC_LOCK --ulimit memlock=-1:-1 -v /opt/hyhal:/opt/hyhal:ro \
   -v /usr/local/hyhal:/usr/local/hyhal:ro -v "$work:/work" --entrypoint python3 "$image" \
-  /work/mooncake_adapter/owner.py --master 10.6.14.38:28551 --local-host 10.6.14.38 \
+  /work/mooncake_adapter/owner.py --master "${KVSERVE_STORE_IP:?Set KVSERVE_STORE_IP to the Store interface IPv4 address}:28551" --local-host "$KVSERVE_STORE_IP" \
   --segment-bytes "$owner_segment" --tenant-id gpu-store-connector-v1 >/dev/null
 owner_started=1
 for ((i=0; i<60; i++)); do
@@ -71,16 +72,16 @@ for profile in "${profiles[@]}"; do
   case "$profile" in
     store-*)
       arm=${profile#store-}
-      current="codex-realstore-$arm-$tag-983290"
+      current="codex-realstore-$arm-$tag-${SLURM_JOB_ID}"
       ARM="$arm" RUN_TAG="$tag" PROOF_OBJECTS=0 MAX_NUM_SEQS="$concurrency" ACTIVE_KV_BYTES=25769803776 \
         PROVIDER_RPC="$rpc" PROVIDER_DATA_ENDPOINT="$data" bash "$work/mooncake_adapter/launch.sh" ;;
     l2-raw)
-      current="codex-int4-capacity-raw-$tag-983290"
+      current="codex-int4-capacity-raw-$tag-${SLURM_JOB_ID}"
       RAW_CONTAINER_NAME="$current" MAX_NUM_SEQS="$concurrency" POOL_BYTES=25769803776 \
         GPU_L2_SCHED_EVENTS="/work/gpu_l2/$tag-scheduler.jsonl" \
         GPU_L2_MEMORY_EVENTS="/work/gpu_l2/$tag-memory.jsonl" bash "$work/runner/launch_baseline.sh" ;;
     l2-int4)
-      current="codex-int4-gpul2-$tag-983290"
+      current="codex-int4-gpul2-$tag-${SLURM_JOB_ID}"
       RUN_TAG="$tag" MAX_NUM_SEQS="$concurrency" TOTAL_KV_BYTES=25769803776 ACTIVE_KV_BYTES=12884901888 \
         L2_LEASE_MODE=request L2_NO_EVICT="${L2_NO_EVICT:-1}" L2_MATCHED_WORKSPACE=1 \
         L2_ENCODE_BACKEND=fused L2_RESTORE_BACKEND=paged bash "$work/gpu_l2/launch_compressed.sh" ;;

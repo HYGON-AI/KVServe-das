@@ -7,7 +7,8 @@ P=argparse.ArgumentParser();P.add_argument('work');P.add_argument('tier',choices
 P.add_argument('--tp',type=int,choices=(4,8),default=4)
 P.add_argument('--length',type=int,choices=(65536,131072),default=65536)
 P.add_argument('--graph',choices=('decode','none'),default='decode')
-P.add_argument('--host',choices=('10.6.14.38','10.6.14.39'),default='10.6.14.38')
+P.add_argument('--host',required=True)
+P.add_argument('--interface',default=os.environ.get('KVSERVE_STORE_INTERFACE','eno1'))
 a=P.parse_args();w=Path(a.work).resolve();bridge=w/'raw_compat'
 if a.tp==4 and (a.length!=65536 or a.graph!='decode'):
     P.error('The frozen TP4 Store baseline requires 64K history and Decode graph')
@@ -17,7 +18,7 @@ manifest=json.loads((bridge/'MANIFEST.json').read_text())
 for rel,sha in manifest['files'].items():assert hashlib.sha256((bridge/rel).read_bytes()).hexdigest()==sha
 image='sha256:461f8146292d3ca327f0b44350cbe2f29650783d2fa4b1d9179b21fc8a190ec5'
 model=os.environ.get('KVSERVE_MODEL_DIR', '/models/Qwen3.8-Flash-Next-w4a8-slimquant-ngram-int8-mtp')
-name='zedong-q38-lcfull-'+a.tag
+name='kvserve-q38-lcfull-'+a.tag
 # Native QSA shadow remains enabled if the image chooses it. Charge its bytes.
 states=112;budget=12<<30;reserve=512<<20;per_token=6144+768+12*(256+4)//8
 state_bytes=28864512 if a.tp==4 else 14432256+184336
@@ -29,19 +30,19 @@ mounts=[]
 pkg='/usr/local/lib/python3.10/dist-packages/sglang/srt/mem_cache'
 for rel,dest in [('registry.py','registry.py'),('mamba_component.py','unified_cache/components/mamba_component.py'),('unified_cache_linker.py','unified_cache/unified_cache_linker.py')]:mounts+=['-v',f'{bridge/rel}:{pkg}/{dest}:ro']
 env={'ROCR_VISIBLE_DEVICES':','.join(map(str,cards)),'HIP_VISIBLE_DEVICES':visible,'CUDA_VISIBLE_DEVICES':visible,
- 'SGLANG_HOST_IP':a.host,'NCCL_SOCKET_IFNAME':'eno1','NO_PROXY':'127.0.0.1,localhost',
+ 'SGLANG_HOST_IP':a.host,'NCCL_SOCKET_IFNAME':a.interface,'NO_PROXY':'127.0.0.1,localhost',
  'HF_HUB_OFFLINE':'1','TRANSFORMERS_OFFLINE':'1','OMP_NUM_THREADS':'4','PYTHONUNBUFFERED':'1',
  'SGLANG_W4A8_TPMOE_BACKEND':'aiter','PYTHONPATH':'/raw-compat','RAW_STORE_HOST':a.host,'RAW_STORE_TIER':a.tier,
  'KVSERVE_QWEN38_NAMESPACE':'1'}
 if a.tier=='ssd':
     if a.tp==8:
         env.update(RAW_STORE_OWNER_BASE='28160', RAW_STORE_HCAS='shca_0,shca_0,shca_1,shca_1,shca_2,shca_2,shca_3,shca_3')
-    volume='zedong-q38-lcfull-'+a.tag+'-ssd'
+    volume='kvserve-q38-lcfull-'+a.tag+'-ssd'
     if not a.plan:
         subprocess.run(['docker','volume','create','--label','scnet.role=kvserve-unified-20261126','--label','scnet.job='+os.environ['SLURM_JOB_ID'],volume],check=True)
         (w/(a.tag+'.volume')).write_text(volume)
         info=json.loads(subprocess.check_output(['docker','volume','inspect',volume]))[0]
-        assert info['Mountpoint'].startswith('/data/docker/volumes/zedong-q38-lcfull-')
+        assert info['Mountpoint'].startswith('/data/docker/volumes/kvserve-q38-lcfull-')
         # The Docker private leaf is not traversable by this user. Its parent
         # mount is the same NVMe filesystem, and the Docker-returned volume
         # path above is checked separately without reading private contents.

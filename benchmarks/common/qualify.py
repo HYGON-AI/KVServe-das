@@ -107,7 +107,7 @@ def qualify(work,result):
         check('prefill_optimized_body',all(h in text for h in ('KV_HC_RMS_ACTIVE','KV_PREFILL_QSA_TOGGLE','QWEN_PREFILL_ACTINT8')))
         result.update(full_window_input_token_s=sum(q['input_tokens'] for q in qs)/result['complete_measured_window_s'],transmitted_payload_bytes=sum(kinds.values()),transmitted_bytes_by_component=dict(kinds),rdma_api_activity_union_s=comm.union_ns([(v[4],v[5]) for v in formal])/1e9)
     else:
-        d=next(work.glob('evidence-zedong-q38-lcfull-*'));summary=read(work/('run-'+p['tag'])/'summary.json')
+        d=next(work.glob('evidence-kvserve-q38-lcfull-*'));summary=read(work/('run-'+p['tag'])/'summary.json')
         tp=p.get('store_tp',4)
         allrows=[rows(d/f'rank{rank}.jsonl') for rank in range(tp)]
         budget=[q for rr in allrows for q in rr if q['event']=='bound']

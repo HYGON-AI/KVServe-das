@@ -1,0 +1,728 @@
+{
+  "summary": {
+    "recipe_sha256": "dd60ebc632b3725064551a97f6f52c5d5b729cee4af0aeb49fce4e619968d24d",
+    "data_sha256": "0aab73a13b514e54a892d984cf35603fc662707d14cc608fd7c034e4707be316",
+    "forced_cpu_restore": false,
+    "hbm_policy": "actual local SSD recovery; flush active HBM before every measured wave",
+    "rounds": 4,
+    "pilot": false,
+    "concurrency": 8,
+    "count": 32,
+    "prefix_tokens": 65536,
+    "new_prefill_tokens": 500,
+    "wall_start_ns": 7253124499294141,
+    "wall_end_ns": 7253137543775840,
+    "experiment_wall_s": 13.044481699,
+    "control_barrier_s": 2.9333139290000005,
+    "waves": [
+      {
+        "turn": 1,
+        "count": 8,
+        "wall_s": 4.086572839,
+        "ttft_mean_s": 3.701270099625,
+        "tpot_mean_s": 0.024060377041666667,
+        "cached_tokens": 524288
+      },
+      {
+        "turn": 2,
+        "count": 8,
+        "wall_s": 2.058567229,
+        "ttft_mean_s": 1.674335953625,
+        "tpot_mean_s": 0.02396255985,
+        "cached_tokens": 524288
+      },
+      {
+        "turn": 3,
+        "count": 8,
+        "wall_s": 1.986241223,
+        "ttft_mean_s": 1.60126536625,
+        "tpot_mean_s": 0.02401880515,
+        "cached_tokens": 524288
+      },
+      {
+        "turn": 4,
+        "count": 8,
+        "wall_s": 1.979786479,
+        "ttft_mean_s": 1.597737209875,
+        "tpot_mean_s": 0.023815762341666664,
+        "cached_tokens": 524288
+      }
+    ]
+  },
+  "requests": [
+    {
+      "turn": 1,
+      "server_rid": "storef-ssd_l3-c8-kvserve:t1:s0",
+      "input_tokens": 66036,
+      "output_tokens": 16,
+      "actual_cached_tokens": 65536,
+      "started_ns": 7253124523968674,
+      "ended_ns": 7253128609546310,
+      "first_token_ns": 7253128248666907,
+      "last_token_ns": 7253128609483869,
+      "tpot_s": 0.024054464133333335,
+      "ttft_s": 3.724698233,
+      "jct_s": 4.085577636,
+      "first_frame_tokens": 1
+    },
+    {
+      "turn": 1,
+      "server_rid": "storef-ssd_l3-c8-kvserve:t1:s1",
+      "input_tokens": 66036,
+      "output_tokens": 16,
+      "actual_cached_tokens": 65536,
+      "started_ns": 7253124530574760,
+      "ended_ns": 7253128609989536,
+      "first_token_ns": 7253128249070243,
+      "last_token_ns": 7253128609840204,
+      "tpot_s": 0.02405133073333333,
+      "ttft_s": 3.718495483,
+      "jct_s": 4.079414776,
+      "first_frame_tokens": 1
+    },
+    {
+      "turn": 1,
+      "server_rid": "storef-ssd_l3-c8-kvserve:t1:s2",
+      "input_tokens": 66036,
+      "output_tokens": 16,
+      "actual_cached_tokens": 65536,
+      "started_ns": 7253124537360659,
+      "ended_ns": 7253128609313327,
+      "first_token_ns": 7253128248574506,
+      "last_token_ns": 7253128609227016,
+      "tpot_s": 0.024043500666666665,
+      "ttft_s": 3.711213847,
+      "jct_s": 4.071952668,
+      "first_frame_tokens": 1
+    },
+    {
+      "turn": 1,
+      "server_rid": "storef-ssd_l3-c8-kvserve:t1:s3",
+      "input_tokens": 66036,
+      "output_tokens": 16,
+      "actual_cached_tokens": 65536,
+      "started_ns": 7253124544157098,
+      "ended_ns": 7253128610146768,
+      "first_token_ns": 7253128249162894,
+      "last_token_ns": 7253128610066247,
+      "tpot_s": 0.02406022353333333,
+      "ttft_s": 3.705005796,
+      "jct_s": 4.06598967,
+      "first_frame_tokens": 1
+    },
+    {
+      "turn": 1,
+      "server_rid": "storef-ssd_l3-c8-kvserve:t1:s4",
+      "input_tokens": 66036,
+      "output_tokens": 16,
+      "actual_cached_tokens": 65536,
+      "started_ns": 7253124550882746,
+      "ended_ns": 7253128609704012,
+      "first_token_ns": 7253128248775749,
+      "last_token_ns": 7253128609662272,
+      "tpot_s": 0.024059101533333335,
+      "ttft_s": 3.697893003,
+      "jct_s": 4.058821266,
+      "first_frame_tokens": 1
+    },
+    {
+      "turn": 1,
+      "server_rid": "storef-ssd_l3-c8-kvserve:t1:s5",
+      "input_tokens": 66036,
+      "output_tokens": 16,
+      "actual_cached_tokens": 65536,
+      "started_ns": 7253124557771596,
+      "ended_ns": 7253128609950665,
+      "first_token_ns": 7253128248855120,
+      "last_token_ns": 7253128609895775,
+      "tpot_s": 0.024069377,
+      "ttft_s": 3.691083524,
+      "jct_s": 4.052179069,
+      "first_frame_tokens": 1
+    },
+    {
+      "turn": 1,
+      "server_rid": "storef-ssd_l3-c8-kvserve:t1:s6",
+      "input_tokens": 66036,
+      "output_tokens": 16,
+      "actual_cached_tokens": 65536,
+      "started_ns": 7253124564869769,
+      "ended_ns": 7253128610350621,
+      "first_token_ns": 7253128249322106,
+      "last_token_ns": 7253128610274430,
+      "tpot_s": 0.024063488266666665,
+      "ttft_s": 3.684452337,
+      "jct_s": 4.045480852,
+      "first_frame_tokens": 1
+    },
+    {
+      "turn": 1,
+      "server_rid": "storef-ssd_l3-c8-kvserve:t1:s7",
+      "input_tokens": 66036,
+      "output_tokens": 16,
+      "actual_cached_tokens": 65536,
+      "started_ns": 7253124571678658,
+      "ended_ns": 7253128610390021,
+      "first_token_ns": 7253128248997232,
+      "last_token_ns": 7253128610220189,
+      "tpot_s": 0.024081530466666667,
+      "ttft_s": 3.677318574,
+      "jct_s": 4.038711363,
+      "first_frame_tokens": 1
+    },
+    {
+      "turn": 2,
+      "server_rid": "storef-ssd_l3-c8-kvserve:t2:s0",
+      "input_tokens": 66036,
+      "output_tokens": 16,
+      "actual_cached_tokens": 65536,
+      "started_ns": 7253129469981740,
+      "ended_ns": 7253131527751229,
+      "first_token_ns": 7253131168226244,
+      "last_token_ns": 7253131527694068,
+      "tpot_s": 0.0239645216,
+      "ttft_s": 1.698244504,
+      "jct_s": 2.057769489,
+      "first_frame_tokens": 1
+    },
+    {
+      "turn": 2,
+      "server_rid": "storef-ssd_l3-c8-kvserve:t2:s1",
+      "input_tokens": 66036,
+      "output_tokens": 16,
+      "actual_cached_tokens": 65536,
+      "started_ns": 7253129476756319,
+      "ended_ns": 7253131527419365,
+      "first_token_ns": 7253131168064612,
+      "last_token_ns": 7253131527334794,
+      "tpot_s": 0.023951345466666666,
+      "ttft_s": 1.691308293,
+      "jct_s": 2.050663046,
+      "first_frame_tokens": 1
+    },
+    {
+      "turn": 2,
+      "server_rid": "storef-ssd_l3-c8-kvserve:t2:s2",
+      "input_tokens": 66036,
+      "output_tokens": 16,
+      "actual_cached_tokens": 65536,
+      "started_ns": 7253129483900472,
+      "ended_ns": 7253131527895421,
+      "first_token_ns": 7253131168691590,
+      "last_token_ns": 7253131527854341,
+      "tpot_s": 0.0239441834,
+      "ttft_s": 1.684791118,
+      "jct_s": 2.043994949,
+      "first_frame_tokens": 1
+    },
+    {
+      "turn": 2,
+      "server_rid": "storef-ssd_l3-c8-kvserve:t2:s3",
+      "input_tokens": 66036,
+      "output_tokens": 16,
+      "actual_cached_tokens": 65536,
+      "started_ns": 7253129490627150,
+      "ended_ns": 7253131527634918,
+      "first_token_ns": 7253131168152913,
+      "last_token_ns": 7253131527575437,
+      "tpot_s": 0.0239615016,
+      "ttft_s": 1.677525763,
+      "jct_s": 2.037007768,
+      "first_frame_tokens": 1
+    },
+    {
+      "turn": 2,
+      "server_rid": "storef-ssd_l3-c8-kvserve:t2:s4",
+      "input_tokens": 66036,
+      "output_tokens": 16,
+      "actual_cached_tokens": 65536,
+      "started_ns": 7253129497437339,
+      "ended_ns": 7253131528089564,
+      "first_token_ns": 7253131168479658,
+      "last_token_ns": 7253131527972152,
+      "tpot_s": 0.023966166266666665,
+      "ttft_s": 1.671042319,
+      "jct_s": 2.030652225,
+      "first_frame_tokens": 1
+    },
+    {
+      "turn": 2,
+      "server_rid": "storef-ssd_l3-c8-kvserve:t2:s5",
+      "input_tokens": 66036,
+      "output_tokens": 16,
+      "actual_cached_tokens": 65536,
+      "started_ns": 7253129504262009,
+      "ended_ns": 7253131528232396,
+      "first_token_ns": 7253131168760091,
+      "last_token_ns": 7253131528059323,
+      "tpot_s": 0.023953282133333333,
+      "ttft_s": 1.664498082,
+      "jct_s": 2.023970387,
+      "first_frame_tokens": 1
+    },
+    {
+      "turn": 2,
+      "server_rid": "storef-ssd_l3-c8-kvserve:t2:s6",
+      "input_tokens": 66036,
+      "output_tokens": 16,
+      "actual_cached_tokens": 65536,
+      "started_ns": 7253129511560814,
+      "ended_ns": 7253131528402908,
+      "first_token_ns": 7253131168620089,
+      "last_token_ns": 7253131528360287,
+      "tpot_s": 0.02398267986666667,
+      "ttft_s": 1.657059275,
+      "jct_s": 2.016842094,
+      "first_frame_tokens": 1
+    },
+    {
+      "turn": 2,
+      "server_rid": "storef-ssd_l3-c8-kvserve:t2:s7",
+      "input_tokens": 66036,
+      "output_tokens": 16,
+      "actual_cached_tokens": 65536,
+      "started_ns": 7253129518332023,
+      "ended_ns": 7253131528278556,
+      "first_token_ns": 7253131168550298,
+      "last_token_ns": 7253131528202275,
+      "tpot_s": 0.023976798466666668,
+      "ttft_s": 1.650218275,
+      "jct_s": 2.009946533,
+      "first_frame_tokens": 1
+    },
+    {
+      "turn": 3,
+      "server_rid": "storef-ssd_l3-c8-kvserve:t3:s0",
+      "input_tokens": 66036,
+      "output_tokens": 16,
+      "actual_cached_tokens": 65536,
+      "started_ns": 7253132515891991,
+      "ended_ns": 7253134500858517,
+      "first_token_ns": 7253134140840526,
+      "last_token_ns": 7253134500793676,
+      "tpot_s": 0.023996876666666667,
+      "ttft_s": 1.624948535,
+      "jct_s": 1.984966526,
+      "first_frame_tokens": 1
+    },
+    {
+      "turn": 3,
+      "server_rid": "storef-ssd_l3-c8-kvserve:t3:s1",
+      "input_tokens": 66036,
+      "output_tokens": 16,
+      "actual_cached_tokens": 65536,
+      "started_ns": 7253132522663599,
+      "ended_ns": 7253134500683395,
+      "first_token_ns": 7253134140746615,
+      "last_token_ns": 7253134500548933,
+      "tpot_s": 0.0239868212,
+      "ttft_s": 1.618083016,
+      "jct_s": 1.978019796,
+      "first_frame_tokens": 1
+    },
+    {
+      "turn": 3,
+      "server_rid": "storef-ssd_l3-c8-kvserve:t3:s2",
+      "input_tokens": 66036,
+      "output_tokens": 16,
+      "actual_cached_tokens": 65536,
+      "started_ns": 7253132529623681,
+      "ended_ns": 7253134501058620,
+      "first_token_ns": 7253134140923497,
+      "last_token_ns": 7253134501012299,
+      "tpot_s": 0.024005920133333334,
+      "ttft_s": 1.611299816,
+      "jct_s": 1.971434939,
+      "first_frame_tokens": 1
+    },
+    {
+      "turn": 3,
+      "server_rid": "storef-ssd_l3-c8-kvserve:t3:s3",
+      "input_tokens": 66036,
+      "output_tokens": 16,
+      "actual_cached_tokens": 65536,
+      "started_ns": 7253132536358919,
+      "ended_ns": 7253134501893811,
+      "first_token_ns": 7253134141099989,
+      "last_token_ns": 7253134501646398,
+      "tpot_s": 0.024036427266666667,
+      "ttft_s": 1.60474107,
+      "jct_s": 1.965534892,
+      "first_frame_tokens": 1
+    },
+    {
+      "turn": 3,
+      "server_rid": "storef-ssd_l3-c8-kvserve:t3:s4",
+      "input_tokens": 66036,
+      "output_tokens": 16,
+      "actual_cached_tokens": 65536,
+      "started_ns": 7253132543089057,
+      "ended_ns": 7253134501677068,
+      "first_token_ns": 7253134141006918,
+      "last_token_ns": 7253134501546906,
+      "tpot_s": 0.024035999199999998,
+      "ttft_s": 1.597917861,
+      "jct_s": 1.958588011,
+      "first_frame_tokens": 1
+    },
+    {
+      "turn": 3,
+      "server_rid": "storef-ssd_l3-c8-kvserve:t3:s5",
+      "input_tokens": 66036,
+      "output_tokens": 16,
+      "actual_cached_tokens": 65536,
+      "started_ns": 7253132549904726,
+      "ended_ns": 7253134501855320,
+      "first_token_ns": 7253134141174450,
+      "last_token_ns": 7253134501474535,
+      "tpot_s": 0.024020005666666667,
+      "ttft_s": 1.591269724,
+      "jct_s": 1.951950594,
+      "first_frame_tokens": 1
+    },
+    {
+      "turn": 3,
+      "server_rid": "storef-ssd_l3-c8-kvserve:t3:s6",
+      "input_tokens": 66036,
+      "output_tokens": 16,
+      "actual_cached_tokens": 65536,
+      "started_ns": 7253132556693435,
+      "ended_ns": 7253134501935071,
+      "first_token_ns": 7253134141237951,
+      "last_token_ns": 7253134501747469,
+      "tpot_s": 0.024033967866666665,
+      "ttft_s": 1.584544516,
+      "jct_s": 1.945241636,
+      "first_frame_tokens": 1
+    },
+    {
+      "turn": 3,
+      "server_rid": "storef-ssd_l3-c8-kvserve:t3:s7",
+      "input_tokens": 66036,
+      "output_tokens": 16,
+      "actual_cached_tokens": 65536,
+      "started_ns": 7253132563986990,
+      "ended_ns": 7253134501967262,
+      "first_token_ns": 7253134141305382,
+      "last_token_ns": 7253134501821730,
+      "tpot_s": 0.0240344232,
+      "ttft_s": 1.577318392,
+      "jct_s": 1.937980272,
+      "first_frame_tokens": 1
+    },
+    {
+      "turn": 4,
+      "server_rid": "storef-ssd_l3-c8-kvserve:t4:s0",
+      "input_tokens": 66036,
+      "output_tokens": 16,
+      "actual_cached_tokens": 65536,
+      "started_ns": 7253135541698229,
+      "ended_ns": 7253137520798119,
+      "first_token_ns": 7253137163362101,
+      "last_token_ns": 7253137520741928,
+      "tpot_s": 0.0238253218,
+      "ttft_s": 1.621663872,
+      "jct_s": 1.97909989,
+      "first_frame_tokens": 1
+    },
+    {
+      "turn": 4,
+      "server_rid": "storef-ssd_l3-c8-kvserve:t4:s1",
+      "input_tokens": 66036,
+      "output_tokens": 16,
+      "actual_cached_tokens": 65536,
+      "started_ns": 7253135548473938,
+      "ended_ns": 7253137520667737,
+      "first_token_ns": 7253137163660845,
+      "last_token_ns": 7253137520608786,
+      "tpot_s": 0.0237965294,
+      "ttft_s": 1.615186907,
+      "jct_s": 1.972193799,
+      "first_frame_tokens": 1
+    },
+    {
+      "turn": 4,
+      "server_rid": "storef-ssd_l3-c8-kvserve:t4:s2",
+      "input_tokens": 66036,
+      "output_tokens": 16,
+      "actual_cached_tokens": 65536,
+      "started_ns": 7253135555714283,
+      "ended_ns": 7253137520294082,
+      "first_token_ns": 7253137163174019,
+      "last_token_ns": 7253137520195491,
+      "tpot_s": 0.02380143146666667,
+      "ttft_s": 1.607459736,
+      "jct_s": 1.964579799,
+      "first_frame_tokens": 1
+    },
+    {
+      "turn": 4,
+      "server_rid": "storef-ssd_l3-c8-kvserve:t4:s3",
+      "input_tokens": 66036,
+      "output_tokens": 16,
+      "actual_cached_tokens": 65536,
+      "started_ns": 7253135562449831,
+      "ended_ns": 7253137520532615,
+      "first_token_ns": 7253137163262960,
+      "last_token_ns": 7253137520476295,
+      "tpot_s": 0.023814222333333336,
+      "ttft_s": 1.600813129,
+      "jct_s": 1.958082784,
+      "first_frame_tokens": 1
+    },
+    {
+      "turn": 4,
+      "server_rid": "storef-ssd_l3-c8-kvserve:t4:s4",
+      "input_tokens": 66036,
+      "output_tokens": 16,
+      "actual_cached_tokens": 65536,
+      "started_ns": 7253135569241870,
+      "ended_ns": 7253137520949821,
+      "first_token_ns": 7253137163588194,
+      "last_token_ns": 7253137520895740,
+      "tpot_s": 0.023820503066666665,
+      "ttft_s": 1.594346324,
+      "jct_s": 1.951707951,
+      "first_frame_tokens": 1
+    },
+    {
+      "turn": 4,
+      "server_rid": "storef-ssd_l3-c8-kvserve:t4:s5",
+      "input_tokens": 66036,
+      "output_tokens": 16,
+      "actual_cached_tokens": 65536,
+      "started_ns": 7253135576193091,
+      "ended_ns": 7253137521137733,
+      "first_token_ns": 7253137163809187,
+      "last_token_ns": 7253137521040432,
+      "tpot_s": 0.023815416333333332,
+      "ttft_s": 1.587616096,
+      "jct_s": 1.944944642,
+      "first_frame_tokens": 1
+    },
+    {
+      "turn": 4,
+      "server_rid": "storef-ssd_l3-c8-kvserve:t4:s6",
+      "input_tokens": 66036,
+      "output_tokens": 16,
+      "actual_cached_tokens": 65536,
+      "started_ns": 7253135582997840,
+      "ended_ns": 7253137521210984,
+      "first_token_ns": 7253137163734016,
+      "last_token_ns": 7253137521116393,
+      "tpot_s": 0.023825491799999998,
+      "ttft_s": 1.580736176,
+      "jct_s": 1.938213144,
+      "first_frame_tokens": 1
+    },
+    {
+      "turn": 4,
+      "server_rid": "storef-ssd_l3-c8-kvserve:t4:s7",
+      "input_tokens": 66036,
+      "output_tokens": 16,
+      "actual_cached_tokens": 65536,
+      "started_ns": 7253135589821069,
+      "ended_ns": 7253137521342486,
+      "first_token_ns": 7253137163896508,
+      "last_token_ns": 7253137521304246,
+      "tpot_s": 0.02382718253333333,
+      "ttft_s": 1.574075439,
+      "jct_s": 1.931521417,
+      "first_frame_tokens": 1
+    }
+  ],
+  "forward": [
+    {
+      "rid": "storef-ssd_l3-c8-kvserve:t1:s0",
+      "start": 65536,
+      "length": 500,
+      "tp4_copies": 4
+    },
+    {
+      "rid": "storef-ssd_l3-c8-kvserve:t1:s1",
+      "start": 65536,
+      "length": 500,
+      "tp4_copies": 4
+    },
+    {
+      "rid": "storef-ssd_l3-c8-kvserve:t1:s2",
+      "start": 65536,
+      "length": 500,
+      "tp4_copies": 4
+    },
+    {
+      "rid": "storef-ssd_l3-c8-kvserve:t1:s3",
+      "start": 65536,
+      "length": 500,
+      "tp4_copies": 4
+    },
+    {
+      "rid": "storef-ssd_l3-c8-kvserve:t1:s4",
+      "start": 65536,
+      "length": 500,
+      "tp4_copies": 4
+    },
+    {
+      "rid": "storef-ssd_l3-c8-kvserve:t1:s5",
+      "start": 65536,
+      "length": 500,
+      "tp4_copies": 4
+    },
+    {
+      "rid": "storef-ssd_l3-c8-kvserve:t1:s6",
+      "start": 65536,
+      "length": 500,
+      "tp4_copies": 4
+    },
+    {
+      "rid": "storef-ssd_l3-c8-kvserve:t1:s7",
+      "start": 65536,
+      "length": 500,
+      "tp4_copies": 4
+    },
+    {
+      "rid": "storef-ssd_l3-c8-kvserve:t2:s0",
+      "start": 65536,
+      "length": 500,
+      "tp4_copies": 4
+    },
+    {
+      "rid": "storef-ssd_l3-c8-kvserve:t2:s1",
+      "start": 65536,
+      "length": 500,
+      "tp4_copies": 4
+    },
+    {
+      "rid": "storef-ssd_l3-c8-kvserve:t2:s2",
+      "start": 65536,
+      "length": 500,
+      "tp4_copies": 4
+    },
+    {
+      "rid": "storef-ssd_l3-c8-kvserve:t2:s3",
+      "start": 65536,
+      "length": 500,
+      "tp4_copies": 4
+    },
+    {
+      "rid": "storef-ssd_l3-c8-kvserve:t2:s4",
+      "start": 65536,
+      "length": 500,
+      "tp4_copies": 4
+    },
+    {
+      "rid": "storef-ssd_l3-c8-kvserve:t2:s5",
+      "start": 65536,
+      "length": 500,
+      "tp4_copies": 4
+    },
+    {
+      "rid": "storef-ssd_l3-c8-kvserve:t2:s6",
+      "start": 65536,
+      "length": 500,
+      "tp4_copies": 4
+    },
+    {
+      "rid": "storef-ssd_l3-c8-kvserve:t2:s7",
+      "start": 65536,
+      "length": 500,
+      "tp4_copies": 4
+    },
+    {
+      "rid": "storef-ssd_l3-c8-kvserve:t3:s0",
+      "start": 65536,
+      "length": 500,
+      "tp4_copies": 4
+    },
+    {
+      "rid": "storef-ssd_l3-c8-kvserve:t3:s1",
+      "start": 65536,
+      "length": 500,
+      "tp4_copies": 4
+    },
+    {
+      "rid": "storef-ssd_l3-c8-kvserve:t3:s2",
+      "start": 65536,
+      "length": 500,
+      "tp4_copies": 4
+    },
+    {
+      "rid": "storef-ssd_l3-c8-kvserve:t3:s3",
+      "start": 65536,
+      "length": 500,
+      "tp4_copies": 4
+    },
+    {
+      "rid": "storef-ssd_l3-c8-kvserve:t3:s4",
+      "start": 65536,
+      "length": 500,
+      "tp4_copies": 4
+    },
+    {
+      "rid": "storef-ssd_l3-c8-kvserve:t3:s5",
+      "start": 65536,
+      "length": 500,
+      "tp4_copies": 4
+    },
+    {
+      "rid": "storef-ssd_l3-c8-kvserve:t3:s6",
+      "start": 65536,
+      "length": 500,
+      "tp4_copies": 4
+    },
+    {
+      "rid": "storef-ssd_l3-c8-kvserve:t3:s7",
+      "start": 65536,
+      "length": 500,
+      "tp4_copies": 4
+    },
+    {
+      "rid": "storef-ssd_l3-c8-kvserve:t4:s0",
+      "start": 65536,
+      "length": 500,
+      "tp4_copies": 4
+    },
+    {
+      "rid": "storef-ssd_l3-c8-kvserve:t4:s1",
+      "start": 65536,
+      "length": 500,
+      "tp4_copies": 4
+    },
+    {
+      "rid": "storef-ssd_l3-c8-kvserve:t4:s2",
+      "start": 65536,
+      "length": 500,
+      "tp4_copies": 4
+    },
+    {
+      "rid": "storef-ssd_l3-c8-kvserve:t4:s3",
+      "start": 65536,
+      "length": 500,
+      "tp4_copies": 4
+    },
+    {
+      "rid": "storef-ssd_l3-c8-kvserve:t4:s4",
+      "start": 65536,
+      "length": 500,
+      "tp4_copies": 4
+    },
+    {
+      "rid": "storef-ssd_l3-c8-kvserve:t4:s5",
+      "start": 65536,
+      "length": 500,
+      "tp4_copies": 4
+    },
+    {
+      "rid": "storef-ssd_l3-c8-kvserve:t4:s6",
+      "start": 65536,
+      "length": 500,
+      "tp4_copies": 4
+    },
+    {
+      "rid": "storef-ssd_l3-c8-kvserve:t4:s7",
+      "start": 65536,
+      "length": 500,
+      "tp4_copies": 4
+    }
+  ]
+}

@@ -1,7 +1,7 @@
 {
   "base": "3c25f04",
   "scope": "same-card synchronized host-complete FP8 main attention KV",
-  "node": "f14r2n19",
+  "node": "node-b.example",
   "hcu": 0,
   "size_bytes": 17301504,
   "summary": {
