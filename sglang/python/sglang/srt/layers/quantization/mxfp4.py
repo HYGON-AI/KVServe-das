@@ -273,9 +273,7 @@ def dequant_mxfp4(
                 "The Quark package is required to use MX-FP4 models. Please install the Quark package."
             ) from err
         raise ImportError(
-            "The package `amd-quark` is required to use "
-            "MX-FP4 models. Please install it with `pip install "
-            "amd-quark`."
+            "The MX-FP4 quantization dependency is required to use MX-FP4 models. Please install the required MX-FP4 dependency."
         ) from err
 
     return mx.dq_mxfp4(x, scale, float_dtype)
@@ -293,9 +291,7 @@ def quant_dequant_mxfp4(
                 "The Quark package is required to use MX-FP4 models. Please install the Quark package."
             ) from err
         raise ImportError(
-            "The package `amd-quark` is required to use "
-            "MX-FP4 models. Please install it with `pip install "
-            "amd-quark`."
+            "The MX-FP4 quantization dependency is required to use MX-FP4 models. Please install the required MX-FP4 dependency."
         ) from err
 
     return mx.qdq_mxfp4(x, scale_calculation_mode)

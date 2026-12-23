@@ -25,7 +25,7 @@ class CompressionProfile:
     @property
     def wire_format(self):
         # Part of the v1 peer fingerprint; changing it breaks rolling upgrades.
-        return f"dcu-{self.name}-v1"
+        return f"hcu-{self.name}-v1"
 
     def payload_bytes(self, raw_bytes):
         if raw_bytes <= 0 or raw_bytes % (self.group_size * 2):

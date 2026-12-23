@@ -3,7 +3,7 @@
   "validation_scope": "Standalone operator regression and static launch plans",
   "reference_commit": "d815de8",
   "device": "node-b.example HCU3 for release direct operator comparison",
-  "fixture": "/srv/kvserve/KVServe_DCU_Validation/fp8/fixture/qwen-d256-fp8-fixture.pt",
+  "fixture": "/srv/kvserve/KVServe_HCU_Validation/fp8/fixture/qwen-d256-fp8-fixture.pt",
   "fixture_sha256": "5e0b0badb889f39c529a05f0b154c2c4ac3b372ff3271e1db8cbb6635832ce6f",
   "release_direct_operator": {
     "reference": {

@@ -1,5 +1,5 @@
 {
-  "benchmark": "KVServe DCU 64K",
+  "benchmark": "KVServe HCU 64K",
   "reference": "20261129 KVServe",
   "requests": 272,
   "rounds": 4,

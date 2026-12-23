@@ -12,7 +12,7 @@ p = prefill.read_text()
 d = decode.read_text()
 # Historical logs use the wire prefix. Compare the codec, version and fingerprint.
 match = (r"KVServe P/D compression active: "
-         r"(?:hcu|dcu)-((int4-g128|int8-g128|mixhq4-bitpack4|hadamard-mixhq4-bitpack4)-v1-[a-f0-9]+) pages=")
+         r"hcu-((int4-g128|int8-g128|mixhq4-bitpack4|hadamard-mixhq4-bitpack4)-v1-[a-f0-9]+) pages=")
 p_profile = re.search(match, p)
 d_profile = re.search(match, d)
 assert p_profile and d_profile and p_profile.group(1) == d_profile.group(1), (

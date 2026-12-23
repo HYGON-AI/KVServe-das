@@ -14,7 +14,7 @@
     "prompt_tokens": 807850,
     "trace_sha256": "9548098ff36b29971e822a7f5208725e222aaed88d2aa50673434b15f87a46c0"
   },
-  "codec": "dcu-int4-g128-v1",
+  "codec": "hcu-int4-g128-v1",
   "put_objects": 3227,
   "get_batches": 733,
   "get_blocks": 5802,

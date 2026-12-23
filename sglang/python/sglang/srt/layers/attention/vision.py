@@ -796,7 +796,7 @@ class VisionAiterAttention(nn.Module):
         **kwargs,
     ):
         if not _is_hip:
-            raise Exception("aiter_attn is only available for AMD or HCU")
+            raise Exception("aiter_attn requires a HIP backend")
         try:
             from aiter import flash_attn_varlen_func as aiter_flash_attn_varlen_func
         except ImportError as e:
@@ -805,7 +805,7 @@ class VisionAiterAttention(nn.Module):
                     "Please make sure aiter is installed on your HCU device."
                 ) from e
             raise ImportError(
-                "aiter is AMD specific kernel library. Please make sure aiter is installed on your AMD device."
+                "aiter is an optional HIP kernel library. Please make sure aiter is installed for the current device."
             ) from e
 
         self.flash_attn_varlen_func = aiter_flash_attn_varlen_func
