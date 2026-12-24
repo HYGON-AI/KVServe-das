@@ -129,6 +129,17 @@ def store_replay(get, key, reference, old, current, diff, archive, timings=None)
     else:
         near(reference['read_payload_bytes']/current['read_payload_bytes'],diff['compression_vs_archived_raw'],'SSD ratio')
 
+def public_runtime_key(path):
+    # The historical reference can use its original accelerator suffix.
+    # Normalize only the two QSA Store mounts to their public HCU names.
+    parent, _, name = path.rpartition('/')
+    if parent == 'store_model' and name.endswith('.py'):
+        stem = name[:-3].rsplit('_', 1)[0]
+        if stem in ('qsa_decode', 'qsa_indexer'):
+            return f'{parent}/{stem}_hcu.py'
+    return path
+
+
 def runtime_files(get, key, scene, md, mapping, reference_root):
     rec=json.loads(get(key+'/receipt.json'))
     cfg=rec['configuration']
@@ -153,6 +164,9 @@ def runtime_files(get, key, scene, md, mapping, reference_root):
             used.update(mapping[section])
         actual=cfg['fp8_store_runtime_sha256']
         source=cfg.get('fp8_store_source_sha256',actual)
+    public_used = {public_runtime_key(path): name for path, name in used.items()}
+    check(len(used) == len(public_used), ('duplicate public runtime key', key))
+    used = public_used
     check(set(used)==set(source)==set(actual),('incomplete runtime map',key))
     for path,name in used.items():
         check(md['files'][name]==digest((reference_root/name).read_bytes())==source[path],name)

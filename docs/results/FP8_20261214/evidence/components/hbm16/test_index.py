@@ -1,10 +1,10 @@
 """Repeat index transitions against full sweeps. Metadata only, no accelerators."""
-import sys,types,time,statistics,threading,importlib.util,random,collections,hashlib
+import os,sys,types,time,statistics,threading,importlib.util,random,collections,hashlib
 from pathlib import Path
 here=Path(__file__).resolve().parent
 sys.modules.setdefault('torch',types.ModuleType('torch'))
 if (here/'delta').is_dir():
-    base=here.parent/'KVServe_DCU_Compare_20261129/kvserve/adapters/store'
+    base=Path(os.environ.get('KVSERVE_REFERENCE_ROOT',here.parent/'reference'))/'kvserve/adapters/store'
     ext=here/'delta/kvserve/adapters/store/cpu_blocks'
     sys.path[:0]=[str(ext),str(base)]
     def bind(name,path):

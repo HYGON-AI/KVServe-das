@@ -13,7 +13,7 @@ if acc:
     from lc_ingress_cap import release_unique
 else:
     torch.set_num_threads(1)
-    p=here.parent/'KVServe_DCU_Compare_20261129/sglang/python/sglang/srt/mem_cache/allocator/paged.py'
+    p=Path(os.environ.get('KVSERVE_REFERENCE_ROOT',here.parent/'reference'))/'sglang/python/sglang/srt/mem_cache/allocator/paged.py'
     from p50_page import release_unique
 dev='cuda'if acc else'cpu'
 source=p.read_bytes()
