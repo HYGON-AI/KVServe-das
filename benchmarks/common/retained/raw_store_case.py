@@ -17,12 +17,14 @@ def client_command(w,tier,c,tag,rounds=4,smoke=False,length=65536):
     return cmd
 
 
-def run(scene,c,smoke=False,rounds=4,*,tp=4,length=65536,graph='decode',store_ip=None,store_interface='eno1'):
+def run(scene,c,smoke=False,rounds=4,*,tp=4,length=65536,graph='decode',store_ip=None,store_interface=None):
     # Validate before creating directories or starting a service.
     if not isinstance(rounds,int) or isinstance(rounds,bool) or not 1<=rounds<=4:
         raise ValueError('rounds must be 1..4')
     if not store_ip:
         raise ValueError('Store execution requires a resolved Store IP')
+    if store_interface is None:
+        store_interface = os.environ.get('KVSERVE_STORE_INTERFACE', 'eno1')
     measured_rounds=1 if smoke else rounds
     tier='ssd' if scene=='ssd_l3' else 'cpu'
     tag=os.environ['KVSERVE_COMPARE_CASE_TAG']

@@ -72,6 +72,35 @@ class DeliveryChecks(unittest.TestCase):
                 case.run_store_raw(c)
             fake.run.assert_called_once_with('ssd_l3',8,rounds=rounds)
 
+    def test_raw_store_interface_resolution_in_run_and_plan(self):
+        cases = [(None, None, 'eno1'), ('fabric0', None, 'fabric0'),
+                 ('fabric0', 'fabric1', 'fabric1')]
+        for inherited, explicit, expected in cases:
+            with self.subTest(inherited=inherited, explicit=explicit), tempfile.TemporaryDirectory() as directory:
+                work = Path(directory)
+                settings = {'SLURM_JOB_ID': '100001', 'KVSERVE_COMPARE_CASE_TAG': 'execute'}
+                options = {'store_interface': explicit} if explicit is not None else {}
+                with patch.dict(os.environ, settings):
+                    os.environ.pop('KVSERVE_STORE_INTERFACE', None)
+                    if inherited is not None:
+                        os.environ['KVSERVE_STORE_INTERFACE'] = inherited
+                    # Capture the real execution path at the launcher boundary without starting a service.
+                    with patch.object(raw, 'B', work), patch.object(raw.rt, 'collect'), \
+                         patch.object(raw.rt, 'checked', side_effect=RuntimeError('launcher boundary')) as launch:
+                        with self.assertRaisesRegex(RuntimeError, 'launcher boundary'):
+                            raw.run('hbm_cpu_offload', 8, store_ip='192.0.2.11', **options)
+                    command = launch.call_args.args[0]
+                    self.assertEqual(command[command.index('--interface') + 1], expected)
+                    self.assertNotIn('KVSERVE_STORE_INTERFACE', launch.call_args.kwargs['env'])
+
+                    config = dict(scene='hbm_cpu_offload', arm='raw', concurrency=8, tag='plan',
+                                  workdir=str(work/'plan'), length=65536, graph='decode', **options)
+                    with patch.object(sys, 'argv', ['case.py', '--config-json', json.dumps(config),
+                                                    '--materialize-only']), contextlib.redirect_stdout(io.StringIO()):
+                        case.main()
+                    docker = json.loads((work/'plan/RAW_DOCKER_COMMAND.json').read_text())
+                    self.assertIn('NCCL_SOCKET_IFNAME=' + expected, docker)
+
     def test_invalid_rounds_rejected_before_launch(self):
         for n in (0,5,True,'4'):
             with self.assertRaises(ValueError):raw.client_command(Path('/tmp/test'),'ssd',8,'case',rounds=n)

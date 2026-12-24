@@ -322,7 +322,8 @@ def main():
                     '--tag', c['tag'], '--tp', str(c.get('store_tp',4)),
                     '--length', str(c['length']), '--graph', c['graph'],
                     '--host', c.get('store_ip') or '192.0.2.11',
-                    '--interface', c.get('store_interface') or 'eno1', '--plan'], check=True)
+                    '--interface', c.get('store_interface') or os.environ.get('KVSERVE_STORE_INTERFACE', 'eno1'),
+                    '--plan'], check=True)
                 rt.write(w/'PREPARED_ONLY.json', dict(gpu_benchmark_started=False))
             else:
                 run_store_raw(c)
