@@ -569,23 +569,47 @@ struct LcScratch {
   long long* d_carry_generic = nullptr;        // 通用路径：沿用每次 memset
   long long carry_chunks = 0;
   byte* d_gscratch = nullptr;  // 编码非满块回退路径的第二块缓冲（16 KiB）；编码在返回前已同步
+
+  LcScratch() = default;
+  LcScratch(const LcScratch&) = delete;
+  LcScratch& operator=(const LcScratch&) = delete;
+
+  void release_current_device()
+  {
+    // A thread may exit without collecting its async encode result.
+    if (encode_pending && encode_done) hipEventSynchronize(encode_done);
+    if (encode_done) hipEventDestroy(encode_done);
+    if (d_outsize) hipFree(d_outsize);
+    for (long long* p : d_carry) if (p) hipFree(p);
+    if (d_carry_generic) hipFree(d_carry_generic);
+    if (d_gscratch) hipFree(d_gscratch);
+    if (h_outsize) hipHostFree(h_outsize);
+    device = -1;
+    encode_done = nullptr;
+    encode_pending = false;
+    d_outsize = h_outsize = d_outsize_mapped = nullptr;
+    d_carry[0] = d_carry[1] = d_carry_generic = nullptr;
+    parity = 0;
+    carry_chunks = 0;
+    d_gscratch = nullptr;
+  }
+
+  ~LcScratch()
+  {
+    if (device < 0) return;
+    const int owner = device;
+    int previous = -1;
+    if (hipGetDevice(&previous) != hipSuccess) previous = -1;
+    if (previous != owner && hipSetDevice(owner) != hipSuccess) return;
+    release_current_device();
+    if (previous >= 0 && previous != owner) hipSetDevice(previous);
+  }
 };
 
 static thread_local LcScratch g_scratch;
 
 // 非 P0 链回退到 lc.h 的通用 kernel，它依赖全局 g_chunk_counter，只能串行执行。
 static std::mutex g_generic_mutex;
-
-static void lc_free_scratch()
-{
-  if (g_scratch.encode_done) hipEventDestroy(g_scratch.encode_done);
-  if (g_scratch.d_outsize) hipFree(g_scratch.d_outsize);
-  if (g_scratch.h_outsize) hipHostFree(g_scratch.h_outsize);
-  for (long long* p : g_scratch.d_carry) if (p) hipFree(p);
-  if (g_scratch.d_carry_generic) hipFree(g_scratch.d_carry_generic);
-  if (g_scratch.d_gscratch) hipFree(g_scratch.d_gscratch);
-  g_scratch = LcScratch{};
-}
 
 static int lc_ensure_scratch(int dev, long long chunks, hipStream_t stream)
 {
@@ -594,7 +618,7 @@ static int lc_ensure_scratch(int dev, long long chunks, hipStream_t stream)
     // Free resources with their owning device current, then restore the caller's device.
     if (g_scratch.device >= 0) {
       if (hipSetDevice(g_scratch.device) != hipSuccess) return -2;
-      lc_free_scratch();
+      g_scratch.release_current_device();
       if (hipSetDevice(dev) != hipSuccess) return -2;
     }
     if (hipMalloc((void**)&g_scratch.d_outsize, sizeof(long long)) != hipSuccess ||
@@ -603,7 +627,7 @@ static int lc_ensure_scratch(int dev, long long chunks, hipStream_t stream)
                       hipHostMallocMapped | hipHostMallocCoherent) != hipSuccess ||
         hipHostGetDevicePointer((void**)&g_scratch.d_outsize_mapped,
                                 g_scratch.h_outsize, 0) != hipSuccess) {
-      lc_free_scratch();
+      g_scratch.release_current_device();
       return -2;
     }
     g_scratch.device = dev;
@@ -619,12 +643,12 @@ static int lc_ensure_scratch(int dev, long long chunks, hipStream_t stream)
     for (long long*& p : g_scratch.d_carry) {
       if (hipMalloc((void**)&p, bytes) != hipSuccess ||
           hipMemsetAsync(p, 0, bytes, stream) != hipSuccess) {
-        lc_free_scratch();
+        g_scratch.release_current_device();
         return -3;
       }
     }
     if (hipMalloc((void**)&g_scratch.d_carry_generic, bytes) != hipSuccess) {
-      lc_free_scratch();
+      g_scratch.release_current_device();
       return -3;
     }
     g_scratch.carry_chunks = chunks;
@@ -864,6 +888,9 @@ extern "C" void* lc_graphplan_create(unsigned long long chain,long long n) {
 extern "C" int lc_graphplan_encode(void* handle,const void* in,void* out,long long capacity,void* stream){
   auto* p=(LcGraphPlan*)handle;if(!p||!in||!out||capacity<lc_max_compressed_size(p->n))return -1;
   hipStream_t s=(hipStream_t)stream;
+  // Direct reuse clears the old length before enqueueing the next encoding.
+  // Graph replay resets its plans separately in lc_control_submit.
+  *(volatile long long*)p->h_size=-1;
   if(hipMemsetAsync(p->carry0,0,p->chunks*8,s)!=hipSuccess)return -2;
   d_encode_fx<TUPL8_1,BIT_8,RZE_2><<<p->enc_grid,TPB,0,s>>>((const byte*)in,p->n,(byte*)out,p->mapped,p->carry0,p->carry1,p->chunks,p->scratch);
   return hipGetLastError()==hipSuccess?0:-3;

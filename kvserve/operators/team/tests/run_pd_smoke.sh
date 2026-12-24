@@ -19,16 +19,28 @@ decode=${KVSERVE_PD_DECODE_NODE:-${nodes[1]:?A Decode node is required}}
 prefill_host=${KVSERVE_PD_PREFILL_IP:-$prefill}
 decode_host=${KVSERVE_PD_DECODE_IP:-$decode}
 pairs=("$prefill prefill" "$decode decode")
-started=()
+attempted=()
+run_token=$(python3 -c 'import secrets; print(secrets.token_hex(16))')
 [[ -f "$ROOT/run/mooncake_connector.py" ]]
 mkdir "$ROOT/run/$TAG"
 finish() {
   rc=$?
   trap - EXIT
-  for pair in "${started[@]}"; do
+  for pair in "${attempted[@]}"; do
     read -r node role <<<"$pair"
     srun --jobid="$job_id" -N1 -n1 -c1 --overlap --exact -w "$node" \
-      bash -lc "docker logs codex-kvsruntime-$TAG-$role > '$ROOT/run/$TAG/$role.log' 2>&1 || true; docker stop -t 10 codex-kvsruntime-$TAG-$role >/dev/null 2>&1 || true" </dev/null || true
+      bash -c '
+        name=$1; log=$2; token=$3; job=$4
+        info=$(docker inspect --format "{{.Id}}|{{index .Config.Labels \"kvserve.smoke.token\"}}|{{index .Config.Labels \"scnet.job\"}}" "$name" 2>/dev/null) || {
+          echo "No container found for $name" > "$log"; exit 0;
+        }
+        IFS="|" read -r container_id actual_token actual_job <<< "$info"
+        if [[ -z "$container_id" || "$actual_token" != "$token" || "$actual_job" != "$job" ]]; then
+          echo "Container ownership did not match this smoke run: $name" > "$log"; exit 0
+        fi
+        docker logs "$container_id" > "$log" 2>&1 || true
+        docker stop -t 10 "$container_id" >/dev/null 2>&1 || true
+      ' bash "codex-kvsruntime-$TAG-$role" "$ROOT/run/$TAG/$role.log" "$run_token" "$job_id" </dev/null || true
   done
   if (( rc == 0 )); then
     if [[ "$PROFILE" == raw ]]; then
@@ -51,9 +63,10 @@ trap finish EXIT
 for pair in "${pairs[@]}"; do
   read -r node role <<<"$pair"
   echo "Launching $PROFILE/$role on $node"
+  attempted+=("$pair")
   srun --jobid="$job_id" -N1 -n1 -c4 --overlap --exact -w "$node" \
-    env KVSERVE_PD_EXPECTED_NODE="$node" bash "$ROOT/vllm028/launch_pd.sh" "$role" "$TAG" "$PROFILE" </dev/null
-  started+=("$pair")
+    env KVSERVE_PD_EXPECTED_NODE="$node" KVSERVE_PD_SMOKE_TOKEN="$run_token" \
+    bash "$ROOT/vllm028/launch_pd.sh" "$role" "$TAG" "$PROFILE" </dev/null
 done
 srun --jobid="$job_id" -N1 -n1 -c1 --overlap --exact -w "$prefill" \
   bash -c 'set -e; for spec in "$@"; do ready=0; for n in $(seq 1 100); do if curl -fsS --max-time 2 "http://$spec/health" >/dev/null 2>&1; then ready=1; break; fi; sleep 3; done; if (( !ready )); then echo "NOT_READY $spec"; exit 3; fi; echo "READY $spec"; done' \
