@@ -873,7 +873,10 @@ extern "C" int lc_graphplan_decode(void* handle,const void* in,void* out,void* s
   d_decode_fx<TUPL8_1,BIT_8,RZE_2><<<p->dec_grid,TPB,0,(hipStream_t)stream>>>((const byte*)in,(byte*)out,p->d_size);
   return hipGetLastError()==hipSuccess?0:-2;
 }
-extern "C" unsigned long long lc_graphplan_host_size_ptr(void* handle){return (unsigned long long)((LcGraphPlan*)handle)->h_size;}
+extern "C" unsigned long long lc_graphplan_host_size_ptr(void* handle){
+  auto* p=(LcGraphPlan*)handle;
+  return p?(unsigned long long)p->h_size:0;
+}
 extern "C" long long lc_graphplan_result(void* handle){auto* p=(LcGraphPlan*)handle;return p?*(volatile long long*)p->h_size:-1;}
 extern "C" void lc_graphplan_destroy(void* handle){
   auto* p=(LcGraphPlan*)handle;if(!p)return;
@@ -913,20 +916,39 @@ extern "C" void* lc_control_create(){
   if(hipHostGetDevicePointer((void**)&p->mapped,p->host,0)!=hipSuccess){hipHostFree(p->host);delete p;return nullptr;}
   for(int i=0;i<8;i++)p->host[i]=0;return p;
 }
-extern "C" unsigned long long lc_control_host(void* h){return (unsigned long long)((LcControl*)h)->host;}
-extern "C" unsigned long long lc_control_mapped(void* h){return (unsigned long long)((LcControl*)h)->mapped;}
-extern "C" void lc_control_commit(void* h){auto* p=(LcControl*)h;__atomic_add_fetch(p->host+6,1LL,__ATOMIC_RELEASE);}
+extern "C" unsigned long long lc_control_host(void* h){
+  auto* p=(LcControl*)h;
+  return p?(unsigned long long)p->host:0;
+}
+extern "C" unsigned long long lc_control_mapped(void* h){
+  auto* p=(LcControl*)h;
+  return p?(unsigned long long)p->mapped:0;
+}
+extern "C" void lc_control_commit(void* h){
+  auto* p=(LcControl*)h;
+  if(p)__atomic_add_fetch(p->host+6,1LL,__ATOMIC_RELEASE);
+}
 extern "C" int lc_control_submit(void* executable,void* stream,void* control,int phase,void* kplan,void* vplan){
-  auto* p=(LcControl*)control;if(!p||!executable||phase<0||phase>2)return -1;
+  auto* p=(LcControl*)control;
+  auto* kp=(LcGraphPlan*)kplan;
+  auto* vp=(LcGraphPlan*)vplan;
+  if(!p||!executable||phase<0||phase>2)return -1;
+  // Encode and combined phases need both plans. Decode-only does not.
+  if(phase!=1&&(!kp||!vp))return -1;
   if(phase!=1){
     __atomic_store_n(p->host+4,0LL,__ATOMIC_RELEASE);
-    ((LcGraphPlan*)kplan)->h_size[0]=-1;((LcGraphPlan*)vplan)->h_size[0]=-1;
+    kp->h_size[0]=-1;vp->h_size[0]=-1;
     lc_control_commit(p);
   }
   if(phase!=0)__atomic_store_n(p->host+5,0LL,__ATOMIC_RELEASE);
   return (int)hipGraphLaunch((hipGraphExec_t)executable,(hipStream_t)stream);
 }
-extern "C" int lc_control_query(void* h,int phase){auto* p=(LcControl*)h;return __atomic_load_n(p->host+4+phase,__ATOMIC_ACQUIRE)==1;}
+extern "C" int lc_control_query(void* h,int phase){
+  auto* p=(LcControl*)h;
+  // Preserve the boolean completion contract for an invalid query.
+  if(!p||phase<0||phase>1)return 0;
+  return __atomic_load_n(p->host+4+phase,__ATOMIC_ACQUIRE)==1;
+}
 extern "C" int lc_control_wait(void* h,int phase){
   auto* p=(LcControl*)h;if(!p||phase<0||phase>1)return -1;
   const auto deadline=std::chrono::steady_clock::now()+std::chrono::seconds(30);unsigned count=0;
@@ -1376,7 +1398,7 @@ extern "C" int p0_stage_compact(const void* k,const void* v,const void* ks,const
     using namespace p0_chunk_stage;
     const auto* kp=static_cast<LcGraphPlan*>(kh);
     const auto* vp=static_cast<LcGraphPlan*>(vh);
-    if (part<0 || part>2 || kp->n!=Bytes || vp->n!=Bytes) return -1;
+    if (!kp || !vp || part<0 || part>2 || kp->n!=Bytes || vp->n!=Bytes) return -1;
     compact_chunks<<<part==2?2*Chunks:Chunks,TPB,0,stream>>>((const byte*)k,(const byte*)v,
         (const unsigned short*)ks,(const unsigned short*)vs,(byte*)ko,(byte*)vo,
         kp->mapped,vp->mapped,part);
@@ -1482,7 +1504,7 @@ extern "C" int p0_stage_compact_both(const void* k,const void* v,const void* ks,
     using namespace p0_chunk_stage;
     const auto* kp=static_cast<LcGraphPlan*>(kh);
     const auto* vp=static_cast<LcGraphPlan*>(vh);
-    if (kp->n!=Bytes || vp->n!=Bytes || mode<1 || mode>2) return -1;
+    if (!kp || !vp || kp->n!=Bytes || vp->n!=Bytes || mode<1 || mode>2) return -1;
     if (mode==2) {
         scan_chunks<<<2,TPB,0,stream>>>((const unsigned short*)ks,(const unsigned short*)vs,
             (byte*)ko,(byte*)vo,kp->mapped,vp->mapped,(int*)offsets);
@@ -1597,6 +1619,10 @@ __global__ __launch_bounds__(Threads) void p0_compact_fast(
 extern "C" int p0_encode_aligned_copy(const void* k,const void* v,void* kp,void* vp,
         void* ks,void* vs,hipStream_t stream) {
     using namespace p0_chunk_stage;
+    if(!k||!v||!kp||!vp||!ks||!vs)return -1;
+    // This stage writes K/V chunk payloads and lengths into kp/vp and ks/vs.
+    // Only the Fused=true specialization reads tables, sections, maps and pages.
+    // Headers and compact frame lengths are written by the later compact stage.
     p0_encode_compact_aligned<false,true><<<Chunks*2,TPB,0,stream>>>((const byte*)k,(byte*)kp,
         (unsigned short*)ks,nullptr,nullptr,nullptr,nullptr,(const byte*)v,(byte*)vp,
         (unsigned short*)vs);
@@ -1608,7 +1634,7 @@ extern "C" int p0_compact_copy_launch(const void* k,const void* v,const void* ks
     using namespace p0_chunk_stage;
     const auto* kp=static_cast<LcGraphPlan*>(kh);
     const auto* vp=static_cast<LcGraphPlan*>(vh);
-    if (kp->n!=Bytes || vp->n!=Bytes) return -1;
+    if (!kp || !vp || kp->n!=Bytes || vp->n!=Bytes) return -1;
     const auto* a=(const byte*)k;
     const auto* b=(const byte*)v;
     const auto* sa=(const unsigned short*)ks;
@@ -1814,7 +1840,7 @@ extern "C" int p0_compact_direct_launch(const void* k,const void* v,const void* 
     using namespace p0_chunk_stage;
     const auto* kp=static_cast<LcGraphPlan*>(kh);
     const auto* vp=static_cast<LcGraphPlan*>(vh);
-    if (kp->n!=Bytes || vp->n!=Bytes) return -1;
+    if (!kp || !vp || kp->n!=Bytes || vp->n!=Bytes) return -1;
     const auto* a=(const byte*)k;
     const auto* b=(const byte*)v;
     const auto* sa=(const unsigned short*)ks;

@@ -841,7 +841,10 @@ extern "C" int lc_graphplan_decode(void* handle,const void* in,void* out,void* s
   d_decode_fx<TUPL8_1,BIT_8,RZE_2><<<p->dec_grid,TPB,0,(hipStream_t)stream>>>((const byte*)in,(byte*)out,p->d_size);
   return hipGetLastError()==hipSuccess?0:-2;
 }
-extern "C" unsigned long long lc_graphplan_host_size_ptr(void* handle){return (unsigned long long)((LcGraphPlan*)handle)->h_size;}
+extern "C" unsigned long long lc_graphplan_host_size_ptr(void* handle){
+  auto* p=(LcGraphPlan*)handle;
+  return p?(unsigned long long)p->h_size:0;
+}
 extern "C" long long lc_graphplan_result(void* handle){auto* p=(LcGraphPlan*)handle;return p?*(volatile long long*)p->h_size:-1;}
 extern "C" void lc_graphplan_destroy(void* handle){
   auto* p=(LcGraphPlan*)handle;if(!p)return;
@@ -881,20 +884,39 @@ extern "C" void* lc_control_create(){
   if(hipHostGetDevicePointer((void**)&p->mapped,p->host,0)!=hipSuccess){hipHostFree(p->host);delete p;return nullptr;}
   for(int i=0;i<8;i++)p->host[i]=0;return p;
 }
-extern "C" unsigned long long lc_control_host(void* h){return (unsigned long long)((LcControl*)h)->host;}
-extern "C" unsigned long long lc_control_mapped(void* h){return (unsigned long long)((LcControl*)h)->mapped;}
-extern "C" void lc_control_commit(void* h){auto* p=(LcControl*)h;__atomic_add_fetch(p->host+6,1LL,__ATOMIC_RELEASE);}
+extern "C" unsigned long long lc_control_host(void* h){
+  auto* p=(LcControl*)h;
+  return p?(unsigned long long)p->host:0;
+}
+extern "C" unsigned long long lc_control_mapped(void* h){
+  auto* p=(LcControl*)h;
+  return p?(unsigned long long)p->mapped:0;
+}
+extern "C" void lc_control_commit(void* h){
+  auto* p=(LcControl*)h;
+  if(p)__atomic_add_fetch(p->host+6,1LL,__ATOMIC_RELEASE);
+}
 extern "C" int lc_control_submit(void* executable,void* stream,void* control,int phase,void* kplan,void* vplan){
-  auto* p=(LcControl*)control;if(!p||!executable||phase<0||phase>2)return -1;
+  auto* p=(LcControl*)control;
+  auto* kp=(LcGraphPlan*)kplan;
+  auto* vp=(LcGraphPlan*)vplan;
+  if(!p||!executable||phase<0||phase>2)return -1;
+  // Encode and combined phases need both plans. Decode-only does not.
+  if(phase!=1&&(!kp||!vp))return -1;
   if(phase!=1){
     __atomic_store_n(p->host+4,0LL,__ATOMIC_RELEASE);
-    ((LcGraphPlan*)kplan)->h_size[0]=-1;((LcGraphPlan*)vplan)->h_size[0]=-1;
+    kp->h_size[0]=-1;vp->h_size[0]=-1;
     lc_control_commit(p);
   }
   if(phase!=0)__atomic_store_n(p->host+5,0LL,__ATOMIC_RELEASE);
   return (int)hipGraphLaunch((hipGraphExec_t)executable,(hipStream_t)stream);
 }
-extern "C" int lc_control_query(void* h,int phase){auto* p=(LcControl*)h;return __atomic_load_n(p->host+4+phase,__ATOMIC_ACQUIRE)==1;}
+extern "C" int lc_control_query(void* h,int phase){
+  auto* p=(LcControl*)h;
+  // Preserve the boolean completion contract for an invalid query.
+  if(!p||phase<0||phase>1)return 0;
+  return __atomic_load_n(p->host+4+phase,__ATOMIC_ACQUIRE)==1;
+}
 extern "C" int lc_control_wait(void* h,int phase){
   auto* p=(LcControl*)h;if(!p||phase<0||phase>1)return -1;
   const auto deadline=std::chrono::steady_clock::now()+std::chrono::seconds(30);unsigned count=0;
