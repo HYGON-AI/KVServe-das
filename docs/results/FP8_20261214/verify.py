@@ -1,5 +1,5 @@
 """Recompute the published per-request, byte and timing comparisons offline."""
-import argparse, hashlib, json, re, tarfile
+import argparse, hashlib, importlib.util, json, re, tarfile, tempfile
 from collections import Counter
 from pathlib import Path
 from proof import validate, check, near, union_ns, pd_timing, cpu_write_summary, hbm_timings
@@ -140,6 +140,34 @@ def public_runtime_key(path):
     return path
 
 
+def verify_parent_materialization(cfg, md, mapping, used, reference_root):
+    """Rebuild the recorded SSD parent overlay from its exact measured source."""
+    target = 'overlay/parent_completed.py'
+    detail = cfg['fp8_store_runtime_materialization'][target]
+    steps = ['benchmarks/common/retained/apply_lc_ple.py',
+             'benchmarks/common/retained/apply_lc_ingress100.py']
+    check(detail['source'] == used[target] and detail['steps'] == steps and detail['reason'],
+          'SSD parent materialization provenance')
+    sources = dict(mapping['store'])
+    sources.update(used)
+    with tempfile.TemporaryDirectory() as directory:
+        work = Path(directory)
+        (work/'overlay').mkdir()
+        for rel in (target, 'overlay/profile_factory.py', 'overlay/qwen38_linker_base.py'):
+            source = sources[rel]
+            data = (reference_root/source).read_bytes()
+            check(digest(data) == md['files'][source], source)
+            (work/rel).write_bytes(data)
+        release = DIR.parents[2]
+        for step in steps:
+            spec = importlib.util.spec_from_file_location(Path(step).stem, release/step)
+            module = importlib.util.module_from_spec(spec)
+            spec.loader.exec_module(module)
+            module.apply(work)
+        check(digest((work/target).read_bytes()) == cfg['fp8_store_runtime_sha256'][target],
+              'reproduced SSD parent runtime hash')
+
+
 def runtime_files(get, key, scene, md, mapping, reference_root):
     rec=json.loads(get(key+'/receipt.json'))
     cfg=rec['configuration']
@@ -172,6 +200,7 @@ def runtime_files(get, key, scene, md, mapping, reference_root):
         check(md['files'][name]==digest((reference_root/name).read_bytes())==source[path],name)
         if source[path]!=actual[path]:
             check(scene=='ssd_l3' and path=='overlay/parent_completed.py','unexpected materialization change')
+            verify_parent_materialization(cfg, md, mapping, used, reference_root)
     return cfg
 
 def component_proof(get):

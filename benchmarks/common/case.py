@@ -225,6 +225,14 @@ def prepare_store_runtime(w, plan, window, profile='legacy'):
             assert parent.count(binding) == 1, binding
         plan['fp8_store_source_sha256'] = dict(plan['fp8_store_runtime_sha256'])
         plan['fp8_store_runtime_sha256']['overlay/parent_completed.py'] = rt.digest(p)
+        plan['fp8_store_runtime_materialization'] = {
+            'overlay/parent_completed.py': {
+                'source': 'kvserve/adapters/store/ssd_state_first/parent_completed.py',
+                'steps': ['benchmarks/common/retained/apply_lc_ple.py',
+                          'benchmarks/common/retained/apply_lc_ingress100.py'],
+                'reason': 'Install lossless PLE state bindings and the LC ingress hook in the isolated runtime.',
+            },
+        }
     plan['env']['KVSERVE_LC_INGRESS_WAIT_MS'] = str(window)
     rt.write(w/'PLAN.json', plan)
     m = rt.read(w/'LC_BURST_COMPAT.json')

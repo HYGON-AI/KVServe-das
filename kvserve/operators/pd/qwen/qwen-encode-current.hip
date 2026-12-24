@@ -1111,7 +1111,7 @@ __device__ __forceinline__ uint8_t quantize(float val, float lo, float scale,
     } else {
         ratio = rounded(diff / scale);
     }
-    return uint8_t(min(levels, max(0, __float2int_rn(ratio))));
+    return uint8_t(min(min(levels, 255), max(0, __float2int_rn(ratio))));
 }
 
 

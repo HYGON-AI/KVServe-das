@@ -81,7 +81,8 @@ __device__ __forceinline__ float store_scale(
 
 __device__ __forceinline__ uint8_t code(float value, float lo, float scale, int levels) {
     const float ratio = bf_round(bf_round(value - lo) / scale);
-    return static_cast<uint8_t>(min(levels, max(0, __float2int_rn(ratio))));
+    // Keep the legacy low-precision bound, but a byte cannot represent 256.
+    return static_cast<uint8_t>(min(min(levels, 255), max(0, __float2int_rn(ratio))));
 }
 
 template<bool ChannelMajor>
@@ -224,7 +225,8 @@ extern "C" int qwen_pack(const int64_t* pointers, const int64_t* pages,
         const uint16_t* signs, const int* precision, const uint16_t* fp8_bf16,
         uint8_t* codes, uint16_t* minimum, uint16_t* scales,
         int layers, int groups, int key, int channel_major, hipStream_t stream) {
-    if (layers != 12 || groups <= 0) return -1;
+    // The adapter validates the per-layer device precision table at initialization.
+    if (layers != 12 || groups <= 0 || !precision) return -1;
     int lg = layers * groups;
     if (key && channel_major)
         pack_key<true><<<lg,512,0,stream>>>(pointers,pages,signs,precision,fp8_bf16,codes,minimum,scales,groups);

@@ -154,7 +154,7 @@ class SplitFrames:
         lo, hi = torch.aminmax(values, dim=axis, keepdim=True)
         step = (hi - lo).clamp_min(1e-5) / (levels - 1)
         codes = ((values - lo) / step).round().clamp_min(0)
-        return torch.minimum(codes, levels), lo, step
+        return torch.minimum(codes, levels).clamp_max(255), lo, step
 
     def _pack(self, part, indices, shape, candidate=False):
         groups, pages, symbols, aux, tail = shape

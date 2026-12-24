@@ -618,7 +618,16 @@ static bool lc_launch_encode_fixed(unsigned long long chain, int dev, int cus, h
                                    long long* outsize, long long* carry, long long* next_carry,
                                    long long carry_cap)
 {
-  return false;
+  if (chain == LC_CHAIN3(BIT_8, RZE_2, TUPL8_1)) {
+    LC_ENC_CASE(BIT_8, RZE_2, TUPL8_1)
+  } else if (chain == LC_CHAIN3(TUPL8_1, BIT_8, RZE_2)) {
+    LC_ENC_CASE(TUPL8_1, BIT_8, RZE_2)
+  } else if (chain == LC_CHAIN2(BIT_8, RZE_2)) {
+    LC_ENC_CASE(BIT_8, RZE_2, 0)
+  } else {
+    return false;
+  }
+  return true;
 }
 
 #define LC_DEC_CASE(a, b, c)                                                              \

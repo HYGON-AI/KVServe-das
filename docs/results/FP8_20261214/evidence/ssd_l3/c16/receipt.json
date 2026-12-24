@@ -75,6 +75,16 @@
       "overlay/parent_completed.py": "5661c7e174912b9039d606a09bfce3bdff747d193cac5540e7b9cf2ea5c1121c",
       "overlay/native_restore_pipeline.py": "aa2d433c7064b63171bbfa736d76d36babdefc3f91d3f1c5ff4e5dd11ec1ec1b",
       "overlay/compact_indices.py": "2c3069f0202e0796f9069e7fd3dc2937b9db5875ee1f027c999f5e995ea34bf7"
+    },
+    "fp8_store_runtime_materialization": {
+      "overlay/parent_completed.py": {
+        "source": "kvserve/adapters/store/ssd_state_first/parent_completed.py",
+        "steps": [
+          "benchmarks/common/retained/apply_lc_ple.py",
+          "benchmarks/common/retained/apply_lc_ingress100.py"
+        ],
+        "reason": "Install lossless PLE state bindings and the LC ingress hook in the isolated runtime."
+      }
     }
   },
   "deployed_manifest_sha256": "8b611f1574dac43aa057e0bb86e4469f6412e480de87c07b0509c5bba788c885",
