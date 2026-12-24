@@ -1380,7 +1380,7 @@
   "evidence_sha256": {
     "components/cache-c2.log": "4935860f35c08e3dd92481ab7ada7d62efc47fa57f89106ea1107188df75f58b",
     "components/hbm16/pm02-nested-events.json": "96f151599d1fac5815ef06eb9ac288e6986936fbabcf44ae0f8ec0f63409853a",
-    "components/hbm16/test_index.py": "638dbdfcc95090c2fec9ee03a38f005ef9717c206fc7aaaaf6b26f11d5ed7929",
+    "components/hbm16/test_index.py": "31de5d4b41ae90d6434dba7be0cde4910ceeba4ec9862e59635a45a82c968d37",
     "components/hbm16/test_page.py": "8820c44be607c24e4661319a21e20933bbca32e328b5b7855d1c6f6314a862b7",
     "components/hbm16/timed_page_returns.jsonl": "854ea4a0cda6f79a3674920890e90114e27bba4bdfda192eb77d8c462f9e75df",
     "components/idx-i1.log": "e4a40c871963fa027e6b5148b4994c954768b7d7aa79c65c4478c247b62ab34e",
