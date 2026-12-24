@@ -4,8 +4,8 @@
 //  1. 按编译期链特化 kernel，去掉 67 路 switch 带来的寄存器溢出和 scratch；
 //  2. 原 __launch_bounds__(TPB, 2) 在 LDS 只够 1 block/CU 时反而压低寄存器预算造成溢出；
 //     现 LDS 足够 2 block/CU，寄存器预算 128 也够用，不再溢出；
-//  3. chunk 改为按 blockIdx 静态轮转分配，去掉全局原子计数器和 d_reset kernel，
-//     跨调用不再残留任何设备端状态；grid 按实际 occupancy 取满驻留数；
+//  3. chunk 由每次提交独立的计数器分配；计数器随 carry 清零，不需要 d_reset kernel。
+//     grid 按实际 occupancy 设定，多个流之间无需独占 GPU；
 //  4. 设备属性只查一次；carry 清零与输出长度回读都改为流上异步。
 //  5. BIT_8 + RZE_2 融合（lc_fused_p0.h），TUPL8_1 合并进读写两端，g2s 不再借第二块 LDS：
 //     LDS 从 48 KiB 降到约 26 KiB，每 CU 驻留 1 -> 2 个 block。
@@ -278,7 +278,7 @@ void d_encode_fx(const byte* const __restrict__ input, const long long insize,
                  const long long carry_cap, byte* const __restrict__ gscratch)
 {
   // 清零下一次调用要用的 carry 块（本次不读它）
-  for (long long i = (long long)blockIdx.x * TPB + threadIdx.x; i < carry_cap; i += (long long)gridDim.x * TPB) {
+  for (long long i = (long long)blockIdx.x * TPB + threadIdx.x; i <= carry_cap; i += (long long)gridDim.x * TPB) {
     next_carry[i] = 0;
   }
 
@@ -316,10 +316,24 @@ void d_encode_fx(const byte* const __restrict__ input, const long long insize,
       }
     }
   };
-  prefetch(blockIdx.x);
-
-  // 静态轮转分配：grid 恰为可同时驻留的 block 数，propagate_carry 等待前序 chunk 不会死锁。
-  for (long long chunkID = blockIdx.x; chunkID * (long long)CS < insize; chunkID += gridDim.x) {
+  // Only resident blocks acquire chunk IDs. A reserved prefetch ID belongs to
+  // a resident block whose current ID is smaller, so every carry dependency
+  // can make progress even when streams share the device or the grid is oversized.
+  // The ticket lives after the carry entries and is reset with them.
+  if (blockIdx.x >= chunks) return;
+  __shared__ unsigned long long ticket;
+  auto claim_chunk = [&]() -> long long {
+    if (tid == 0) {
+      ticket = atomicAdd(reinterpret_cast<unsigned long long*>(fullcarry + carry_cap), 1ULL);
+    }
+    __syncthreads();
+    const long long id = ticket;
+    __syncthreads();
+    return id;
+  };
+  long long chunkID = claim_chunk();
+  prefetch(chunkID);
+  while (chunkID < chunks) {
     __syncthreads();  // 上一轮写出读完 A、temp 后才可复用
     PROF_MARK(0)
 
@@ -330,10 +344,12 @@ void d_encode_fx(const byte* const __restrict__ input, const long long insize,
     int csize = osize;
     bool good = true;
     const byte* res = A;  // 压缩结果所在缓冲
+    long long following = chunks;
 
     if (full) {
       unsigned long long cur[4] = {pf[0], pf[1], pf[2], pf[3]};
-      prefetch(chunkID + gridDim.x);
+      following = claim_chunk();
+      prefetch(following);
       if constexpr (Ch::kTuplBitRze) {
         if constexpr (ReadMode & 1) p0_tupl_store_perm(A, cur);
         else fx_tupl8_store_full(A, cur);
@@ -408,6 +424,7 @@ void d_encode_fx(const byte* const __restrict__ input, const long long insize,
       *outsize = &data_out[fullcarry[chunkID]] - output;  // 映射的主机内存
       __threadfence_system();
     }
+    chunkID = following;
   }
   PROF_FLUSH()
 }
@@ -544,7 +561,7 @@ static int lc_device_info(int& dev, LcDev*& info)
   return 0;
 }
 
-// 静态分配要求 grid 内所有 block 同时驻留，否则 propagate_carry 会死等。
+// Occupancy sets the preferred grid size; dynamic chunk assignment does not require full residency.
 template <typename K>
 static int fx_grid(K kernel, int cus)
 {
@@ -639,7 +656,8 @@ static int lc_ensure_scratch(int dev, long long chunks, hipStream_t stream)
     }
     if (g_scratch.d_carry_generic) hipFree(g_scratch.d_carry_generic);
     g_scratch.d_carry_generic = nullptr;
-    const size_t bytes = chunks * sizeof(long long);
+    // The final word of each fixed-chain carry buffer is its submission ticket.
+    const size_t bytes = (chunks + 1) * sizeof(long long);
     for (long long*& p : g_scratch.d_carry) {
       if (hipMalloc((void**)&p, bytes) != hipSuccess ||
           hipMemsetAsync(p, 0, bytes, stream) != hipSuccess) {
@@ -647,7 +665,7 @@ static int lc_ensure_scratch(int dev, long long chunks, hipStream_t stream)
         return -3;
       }
     }
-    if (hipMalloc((void**)&g_scratch.d_carry_generic, bytes) != hipSuccess) {
+    if (hipMalloc((void**)&g_scratch.d_carry_generic, chunks * sizeof(long long)) != hipSuccess) {
       g_scratch.release_current_device();
       return -3;
     }
@@ -879,7 +897,7 @@ extern "C" void* lc_graphplan_create(unsigned long long chain,long long n) {
   auto* p=new LcGraphPlan{};p->device=dev;p->cus=info->cus;p->chain=chain;p->n=n;p->chunks=(n+CS-1)/CS;
   p->enc_grid=fx_grid(d_encode_fx<TUPL8_1,BIT_8,RZE_2>,p->cus);
   p->dec_grid=fx_grid(d_decode_fx<TUPL8_1,BIT_8,RZE_2>,p->cus);
-  if(hipMalloc((void**)&p->carry0,p->chunks*8)!=hipSuccess||hipMalloc((void**)&p->carry1,p->chunks*8)!=hipSuccess||
+  if(hipMalloc((void**)&p->carry0,(p->chunks+1)*8)!=hipSuccess||hipMalloc((void**)&p->carry1,(p->chunks+1)*8)!=hipSuccess||
      hipMalloc((void**)&p->d_size,8)!=hipSuccess||hipMalloc((void**)&p->scratch,CS+64)!=hipSuccess||
      hipHostMalloc((void**)&p->h_size,8,hipHostMallocMapped|hipHostMallocCoherent)!=hipSuccess||
      hipHostGetDevicePointer((void**)&p->mapped,p->h_size,0)!=hipSuccess){lc_graphplan_release(p);return nullptr;}
@@ -891,7 +909,7 @@ extern "C" int lc_graphplan_encode(void* handle,const void* in,void* out,long lo
   // Direct reuse clears the old length before enqueueing the next encoding.
   // Graph replay resets its plans separately in lc_control_submit.
   *(volatile long long*)p->h_size=-1;
-  if(hipMemsetAsync(p->carry0,0,p->chunks*8,s)!=hipSuccess)return -2;
+  if(hipMemsetAsync(p->carry0,0,(p->chunks+1)*8,s)!=hipSuccess)return -2;
   d_encode_fx<TUPL8_1,BIT_8,RZE_2><<<p->enc_grid,TPB,0,s>>>((const byte*)in,p->n,(byte*)out,p->mapped,p->carry0,p->carry1,p->chunks,p->scratch);
   return hipGetLastError()==hipSuccess?0:-3;
 }
@@ -1015,7 +1033,7 @@ extern "C" int p0_lc_encode_variant(void* handle, const byte* input, byte* outpu
   auto* p = static_cast<LcGraphPlan*>(handle);
   if (!p || p->n != 4194304 || !input || !output || capacity < lc_max_compressed_size(p->n)
       || mode < 0 || mode > 3 || grid <= 0 || (reinterpret_cast<uintptr_t>(input)&15)) return -1;
-  if (hipMemsetAsync(p->carry0,0,p->chunks*8,stream)!=hipSuccess) return -2;
+  if (hipMemsetAsync(p->carry0,0,(p->chunks+1)*8,stream)!=hipSuccess) return -2;
   switch (mode) {
     case 0: return p0_lc_encode_mode<0>(p,input,output,grid,stream);
     case 1: return p0_lc_encode_mode<1>(p,input,output,grid,stream);

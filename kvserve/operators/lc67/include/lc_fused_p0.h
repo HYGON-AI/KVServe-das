@@ -148,7 +148,11 @@ static __device__ inline int fx_re_tail_encode_wave(const byte* const bm2, byte*
 
   // 第 3 级：输入为上面的 16 个 bitmap 字节，元素 l 在 lane 4l
   const int x = __shfl(v, 4 * (lane & 15)) & 0xFF;
-  const int px = (lane == 0) ? 0 : (__shfl(v, 4 * ((lane - 1) & 15)) & 0xFF);
+  // Lane 1 reads lane 0. Keep lane 0 active during the shuffle, then
+  // substitute zero for its own predecessor. A divergent shuffle loses
+  // the first nonzero-to-zero transition in the third-level bitmap.
+  const int previous = __shfl(v, 4 * ((lane - 1) & 15)) & 0xFF;
+  const int px = previous & -int(lane != 0);
   const bool nr = (lane < 16) && (x != px);
   const int m3 = (int)(__ballot(nr) & 0xFFFFULL);
   const int total3 = __popc(m3);
