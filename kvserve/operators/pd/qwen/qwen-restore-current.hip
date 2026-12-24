@@ -484,7 +484,7 @@ void d_decode_fx(const byte* const __restrict__ input, byte* const __restrict__ 
     PROF_SYNC_MARK(6)
   }
 
-  if ((blockIdx.x == 0) && (tid == 0)) *g_outsize = outsize;
+  if (g_outsize != nullptr && (blockIdx.x == 0) && (tid == 0)) *g_outsize = outsize;
   PROF_FLUSH()
 }
 
@@ -496,11 +496,12 @@ struct LcDev {
   bool ready = false;
 };
 
-static LcDev g_dev[16];
+static constexpr int LC_MAX_DEVICES = 16;
+static thread_local LcDev g_dev[LC_MAX_DEVICES];
 
 static int lc_device_info(int& dev, LcDev*& info)
 {
-  if (hipGetDevice(&dev) != hipSuccess || dev < 0 || dev >= 16) return -1;
+  if (hipGetDevice(&dev) != hipSuccess || dev < 0 || dev >= LC_MAX_DEVICES) return -1;
   info = &g_dev[dev];
   if (!info->ready) {
     hipDeviceProp_t prop;
@@ -527,6 +528,8 @@ static int fx_grid(K kernel, int cus)
 
 struct LcScratch {
   int device = -1;
+  hipEvent_t encode_done = nullptr;
+  bool encode_pending = false;
   long long* d_outsize = nullptr;      // 解码 / 通用路径用
   long long* h_outsize = nullptr;      // 编码压缩长度：映射到设备的锁页主机内存，kernel 直接写
   long long* d_outsize_mapped = nullptr;
@@ -544,6 +547,7 @@ static std::mutex g_generic_mutex;
 
 static void lc_free_scratch()
 {
+  if (g_scratch.encode_done) hipEventDestroy(g_scratch.encode_done);
   if (g_scratch.d_outsize) hipFree(g_scratch.d_outsize);
   if (g_scratch.h_outsize) hipHostFree(g_scratch.h_outsize);
   for (long long* p : g_scratch.d_carry) if (p) hipFree(p);
@@ -554,25 +558,44 @@ static void lc_free_scratch()
 
 static int lc_ensure_scratch(int dev, long long chunks, hipStream_t stream)
 {
+  if (g_scratch.encode_pending) return -1;
   if (g_scratch.device != dev) {
-    lc_free_scratch();
+    // Free resources with their owning device current, then restore the caller's device.
+    if (g_scratch.device >= 0) {
+      if (hipSetDevice(g_scratch.device) != hipSuccess) return -2;
+      lc_free_scratch();
+      if (hipSetDevice(dev) != hipSuccess) return -2;
+    }
+    if (hipMalloc((void**)&g_scratch.d_outsize, sizeof(long long)) != hipSuccess ||
+        hipMalloc((void**)&g_scratch.d_gscratch, CS + 64) != hipSuccess ||
+        hipHostMalloc((void**)&g_scratch.h_outsize, sizeof(long long),
+                      hipHostMallocMapped | hipHostMallocCoherent) != hipSuccess ||
+        hipHostGetDevicePointer((void**)&g_scratch.d_outsize_mapped,
+                                g_scratch.h_outsize, 0) != hipSuccess) {
+      lc_free_scratch();
+      return -2;
+    }
     g_scratch.device = dev;
-    if (hipMalloc((void**)&g_scratch.d_outsize, sizeof(long long)) != hipSuccess) return -2;
-    if (hipMalloc((void**)&g_scratch.d_gscratch, CS + 64) != hipSuccess) return -2;
-    if (hipHostMalloc((void**)&g_scratch.h_outsize, sizeof(long long),
-                      hipHostMallocMapped | hipHostMallocCoherent) != hipSuccess) return -2;
-    if (hipHostGetDevicePointer((void**)&g_scratch.d_outsize_mapped, g_scratch.h_outsize, 0) != hipSuccess) return -2;
   }
   if (chunks > g_scratch.carry_chunks) {
-    for (long long*& p : g_scratch.d_carry) { if (p) hipFree(p); p = nullptr; }
+    for (long long*& p : g_scratch.d_carry) {
+      if (p) hipFree(p);
+      p = nullptr;
+    }
     if (g_scratch.d_carry_generic) hipFree(g_scratch.d_carry_generic);
     g_scratch.d_carry_generic = nullptr;
     const size_t bytes = chunks * sizeof(long long);
     for (long long*& p : g_scratch.d_carry) {
-      if (hipMalloc((void**)&p, bytes) != hipSuccess) return -3;
-      if (hipMemsetAsync(p, 0, bytes, stream) != hipSuccess) return -3;  // 只在扩容时清零
+      if (hipMalloc((void**)&p, bytes) != hipSuccess ||
+          hipMemsetAsync(p, 0, bytes, stream) != hipSuccess) {
+        lc_free_scratch();
+        return -3;
+      }
     }
-    if (hipMalloc((void**)&g_scratch.d_carry_generic, bytes) != hipSuccess) return -3;
+    if (hipMalloc((void**)&g_scratch.d_carry_generic, bytes) != hipSuccess) {
+      lc_free_scratch();
+      return -3;
+    }
     g_scratch.carry_chunks = chunks;
     g_scratch.parity = 0;
   }
@@ -585,12 +608,13 @@ static int lc_ensure_scratch(int dev, long long chunks, hipStream_t stream)
 #define LC_ENC_CASE(a, b, c)                                                              \
   {                                                                                       \
     auto k = d_encode_fx<a, b, c>;                                                        \
-    static int grid = 0;                                                                  \
+    static thread_local int grids[LC_MAX_DEVICES] = {};                                 \
+    int& grid = grids[dev];                                                              \
     if (grid == 0) grid = fx_grid(k, cus);                                                \
     k<<<grid, TPB, 0, s>>>(in, insize, out, outsize, carry, next_carry, carry_cap, g_scratch.d_gscratch);                              \
   }
 
-static bool lc_launch_encode_fixed(unsigned long long chain, int cus, hipStream_t s,
+static bool lc_launch_encode_fixed(unsigned long long chain, int dev, int cus, hipStream_t s,
                                    const byte* in, long long insize, byte* out,
                                    long long* outsize, long long* carry, long long* next_carry,
                                    long long carry_cap)
@@ -610,12 +634,13 @@ static bool lc_launch_encode_fixed(unsigned long long chain, int cus, hipStream_
 #define LC_DEC_CASE(a, b, c)                                                              \
   {                                                                                       \
     auto k = d_decode_fx<a, b, c>;                                                        \
-    static int grid = 0;                                                                  \
+    static thread_local int grids[LC_MAX_DEVICES] = {};                                 \
+    int& grid = grids[dev];                                                              \
     if (grid == 0) grid = fx_grid(k, cus);                                                \
     k<<<grid, TPB, 0, s>>>(in, out, outsize);                                             \
   }
 
-static bool lc_launch_decode_fixed(unsigned long long chain, int cus, hipStream_t s,
+static bool lc_launch_decode_fixed(unsigned long long chain, int dev, int cus, hipStream_t s,
                                    const byte* in, byte* out, long long* outsize)
 {
   if (chain == LC_CHAIN3(BIT_8, RZE_2, TUPL8_1)) {
@@ -635,6 +660,7 @@ static int lc_encode_launch(unsigned long long chain, const void* input, long lo
                             void* output, long long output_capacity, hipStream_t stream)
 {
   if (input == nullptr || output == nullptr || insize <= 0) return -1;
+  if (g_scratch.encode_pending) return -7;
   const long long chunks = (insize + CS - 1) / CS;
   if (output_capacity < lc_max_compressed_size(insize)) return -2;
 
@@ -647,8 +673,14 @@ static int lc_encode_launch(unsigned long long chain, const void* input, long lo
   // 省掉每次的 memset；压缩长度由 kernel 直接写进映射的锁页内存，省掉 D2H 拷贝。
   long long* const cur = g_scratch.d_carry[g_scratch.parity];
   long long* const nxt = g_scratch.d_carry[g_scratch.parity ^ 1];
-  if (lc_launch_encode_fixed(chain, info->cus, stream, (const byte*)input, insize, (byte*)output,
+  if (lc_launch_encode_fixed(chain, dev, info->cus, stream, (const byte*)input, insize, (byte*)output,
                              g_scratch.d_outsize_mapped, cur, nxt, g_scratch.carry_chunks)) {
+    if (hipGetLastError() != hipSuccess) {
+      // Initial carry zeroing may already be queued even if launch failed.
+      hipStreamSynchronize(stream);
+      g_scratch.carry_chunks = 0;
+      return -6;
+    }
     g_scratch.parity ^= 1;
   } else {
     // 通用 kernel 共用全局 g_chunk_counter：加锁并在锁内等它跑完，避免不同流并发时互相踩。
@@ -657,9 +689,11 @@ static int lc_encode_launch(unsigned long long chain, const void* input, long lo
     d_reset<<<1, 1, 0, stream>>>();
     d_encode<<<info->blocks_generic, TPB, 0, stream>>>(
         chain, (const byte*)input, insize, (byte*)output, g_scratch.d_outsize_mapped, g_scratch.d_carry_generic);
-    if (hipGetLastError() != hipSuccess || hipStreamSynchronize(stream) != hipSuccess) return -6;
+    const hipError_t launch_status = hipGetLastError();
+    const hipError_t completion_status = hipStreamSynchronize(stream);
+    if (launch_status != hipSuccess || completion_status != hipSuccess) return -6;
   }
-  return hipGetLastError() == hipSuccess ? 0 : -6;
+  return 0;
 }
 
 static int lc_encode_impl(unsigned long long chain, const void* input, long long insize,
@@ -669,7 +703,10 @@ static int lc_encode_impl(unsigned long long chain, const void* input, long long
   if (host_outsize == nullptr) return -1;
   const int rc = lc_encode_launch(chain, input, insize, output, output_capacity, stream);
   if (rc != 0) return rc;
-  if (hipStreamSynchronize(stream) != hipSuccess) return -6;
+  if (hipStreamSynchronize(stream) != hipSuccess) {
+    g_scratch.carry_chunks = 0;
+    return -6;
+  }
   *host_outsize = *(volatile long long*)g_scratch.h_outsize;
   return 0;
 }
@@ -683,16 +720,19 @@ static int lc_decode_impl(unsigned long long chain, const void* input, long long
 
   int dev; LcDev* info;
   if (lc_device_info(dev, info) != 0) return -4;
-  if (lc_ensure_scratch(dev, 1, stream) != 0) return -5;
-
-  if (!lc_launch_decode_fixed(chain, info->cus, stream, (const byte*)input,
-                              (byte*)output, g_scratch.d_outsize)) {
+  // The legacy decode ABI reports the supplied output size. Fixed decode
+  // needs no shared scratch and can be submitted to independent streams.
+  if (!lc_launch_decode_fixed(chain, dev, info->cus, stream, (const byte*)input,
+                              (byte*)output, nullptr)) {
+    if (lc_ensure_scratch(dev, 1, stream) != 0) return -5;
     // 通用 kernel 共用全局 g_chunk_counter：加锁并在锁内等它跑完（同编码）。
     std::lock_guard<std::mutex> lock(g_generic_mutex);
     d_reset<<<1, 1, 0, stream>>>();
     d_decode<<<info->blocks_generic, TPB, 0, stream>>>(
         chain, (const byte*)input, (byte*)output, g_scratch.d_outsize);
-    if (hipGetLastError() != hipSuccess || hipStreamSynchronize(stream) != hipSuccess) return -6;
+    const hipError_t launch_status = hipGetLastError();
+    const hipError_t completion_status = hipStreamSynchronize(stream);
+    if (launch_status != hipSuccess || completion_status != hipSuccess) return -6;
   }
 
   hipError_t err = hipGetLastError();
@@ -730,17 +770,37 @@ extern "C" int lc_decode_device_stream(unsigned long long chain, const void* inp
 }
 
 // 异步编码入口：调用方先在同一流上记录事件并等待，再用 lc_encode_result 取压缩长度。
-// 这样调用方等的那个事件就是唯一一次 GPU 往返。约束：须与 lc_encode_result 在同一主机线程调用，
-// 且同一主机线程同时只能有一次异步编码未完成（压缩长度与 carry 缓冲按线程各一份）。
-// LCRuntimeCodec.encode 在返回前已等待完成，满足该约束。
+// Scratch is thread-local. A thread must collect the previous async result
+// before encoding again or using a generic decoder that can replace its scratch.
+// Keep fixed encode asynchronous while protecting carry and the mapped result
+// even when the next call comes from the same thread on a different stream.
 extern "C" int lc_encode_device_async(unsigned long long chain, const void* input, long long insize,
                                       void* output, long long output_capacity, void* stream)
 {
-  return lc_encode_launch(chain, input, insize, output, output_capacity, (hipStream_t)stream);
+  const auto s = (hipStream_t)stream;
+  const int rc = lc_encode_launch(chain, input, insize, output, output_capacity, s);
+  if (rc != 0) return rc;
+  if ((g_scratch.encode_done == nullptr &&
+       hipEventCreateWithFlags(&g_scratch.encode_done, hipEventDisableTiming) != hipSuccess) ||
+      hipEventRecord(g_scratch.encode_done, s) != hipSuccess) {
+    if (hipStreamSynchronize(s) != hipSuccess) g_scratch.carry_chunks = 0;
+    return -6;
+  }
+  g_scratch.encode_pending = true;
+  return 0;
 }
 
 extern "C" long long lc_encode_result()
 {
+  if (g_scratch.encode_pending) {
+    const hipError_t status = hipEventQuery(g_scratch.encode_done);
+    if (status == hipErrorNotReady) return -1;
+    g_scratch.encode_pending = false;
+    if (status != hipSuccess) {
+      g_scratch.carry_chunks = 0;
+      return -1;
+    }
+  }
   return g_scratch.h_outsize ? *(volatile long long*)g_scratch.h_outsize : -1;
 }
 

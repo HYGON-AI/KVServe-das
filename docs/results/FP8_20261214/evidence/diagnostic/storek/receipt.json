@@ -136,7 +136,8 @@
     "STORE_KV_GATHER rank_device=0 batch=12 length=66036 dtype=e5m2 head=1",
     "STORE_KV_GATHER rank_device=2 batch=4 length=66036 dtype=e5m2 head=1",
     "STORE_KV_GATHER rank_device=3 batch=4 length=66036 dtype=e5m2 head=1",
-    "STORE_KV_GATHER rank_device=1 batch=4 length=66036 dtype=e5m2 head=1STORE_KV_GATHER rank_device=0 batch=4 length=66036 dtype=e5m2 head=1"
+    "STORE_KV_GATHER rank_device=1 batch=4 length=66036 dtype=e5m2 head=1",
+    "STORE_KV_GATHER rank_device=0 batch=4 length=66036 dtype=e5m2 head=1"
   ],
   "source_sha256": {
     "evidence-kvserve-q38-lcfull-storek-hbm_cpu_offload-c16-kvserve/model.log": "5efe9e4c77c1f66ec6d9645bb2b30ef05db62f53a71c132198b450e8c1969042",
