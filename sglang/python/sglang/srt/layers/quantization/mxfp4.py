@@ -270,7 +270,7 @@ def dequant_mxfp4(
     except ImportError as err:
         if _is_hcu:
             raise ImportError(
-                "The Quark package is required to use MX-FP4 models. Please install the Quark package."
+                "The MX-FP4 quantization dependency is required to use MX-FP4 models. Please install the required MX-FP4 dependency."
             ) from err
         raise ImportError(
             "The MX-FP4 quantization dependency is required to use MX-FP4 models. Please install the required MX-FP4 dependency."
@@ -288,7 +288,7 @@ def quant_dequant_mxfp4(
     except ImportError as err:
         if _is_hcu:
             raise ImportError(
-                "The Quark package is required to use MX-FP4 models. Please install the Quark package."
+                "The MX-FP4 quantization dependency is required to use MX-FP4 models. Please install the required MX-FP4 dependency."
             ) from err
         raise ImportError(
             "The MX-FP4 quantization dependency is required to use MX-FP4 models. Please install the required MX-FP4 dependency."

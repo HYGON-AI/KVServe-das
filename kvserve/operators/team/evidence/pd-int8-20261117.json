@@ -1,5 +1,5 @@
 {
-  "profile": "hcu-int8-g128-v1-3b15a03c20f78e6b1343b9d8",
+  "profile": "hcu-int8-g128-v2-3b15a03c20f78e6b1343b9d8",
   "mode": "int8",
   "model": "Qwen3-8B",
   "backend": "SCNet vLLM 0.28.1 HCU gfx936",

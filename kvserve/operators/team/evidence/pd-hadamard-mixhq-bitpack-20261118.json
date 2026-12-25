@@ -1,7 +1,7 @@
 {
   "experiment": "true_two_node_mooncake_pd_composed_hip",
   "model": "Qwen3-8B BF16",
-  "profile": "dcu-hadamard-mixhq4-bitpack4-v1-fd7112107b261ee663e5e502",
+  "profile": "hcu-hadamard-mixhq4-bitpack4-v2-fd7112107b261ee663e5e502",
   "status": "passed",
   "requests": 3,
   "matched_answer": 3,
