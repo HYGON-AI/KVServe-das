@@ -14,14 +14,14 @@ bash benchmarks/pd/run.sh --tp 8 --job-id "$JOB_ID" \
 
 | 配置 | `--tp 8` 默认值 |
 |---|---|
-| 节点、卡 | `f14r2n18` Prefill、`f14r2n19` Decode，各用卡 `0,1,2,3,4,5,6,7` |
+| 节点、卡 | Slurm 作业中的前两个节点分别运行 Prefill 和 Decode，各用卡 `0,1,2,3,4,5,6,7` |
 | NUMA | 两端都按卡序 `0,3,2,1,4,7,6,5` |
 | 四 HCA | 每端 GPU 0–1 → `shca_0`，2–3 → `shca_1`，4–5 → `shca_2`，6–7 → `shca_3` |
 | 请求 | 总输入 32,768 token，共享前缀 32,640 token，每条新增 128 token，输出 4 token |
 | 并发和波次 | 40 并发，建立前缀后预热 6 波，正式计时 4 波，每组计 160 条请求 |
 | 计算和传输 | Prefill / Decode Graph 均关闭，Decode 缓存关闭；KVServe 用 selected153、packet127、bulk256 和前缀帧复用 |
 
-更换节点或卡顺序时，需显式提供两端的 NUMA 和 `--pd-ib`，并检查 `--prefill-ip`、`--decode-ip`。`--pd-ib` 可用一个 HCA 名称，或用带引号的 JSON 为每个逻辑 GPU 指定一个 HCA。同一张映射用于两端；节点拓扑不同的场景应先校验映射。改动默认长度、并发、预热、Graph 或网络的结果应单独记录。旧入口和 P/D `--compare` 的 TP2 默认口径保持不变，Store 继续沿用原有 TP4 预设。
+用 `--node` 和 `--decode-node` 指定作业中的两个节点。脚本默认从两端 `ib0` 读取 IPv4。可用 `--pd-interface` 选择网卡，也可用 `--prefill-ip` 和 `--decode-ip` 指定地址。若卡顺序或硬件拓扑与表中不同，请传入两端的 NUMA 映射及 `--pd-ib`。`--pd-ib` 可用一个 HCA 名称，或用带引号的 JSON 为每个逻辑 GPU 指定一个 HCA。同一张映射用于两端。
 
 ## 运行时与验收
 

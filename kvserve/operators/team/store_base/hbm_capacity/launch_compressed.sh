@@ -2,7 +2,8 @@
 # Modified by Hygon Information Technology Co., Ltd., 2026.
 # One HBM compressed residency pool + BF16 model working set, LRU only.
 set -euo pipefail
-[[ "$(hostname -s)" == f14r2n18 && "${SLURM_JOB_ID:-}" == 983290 ]]
+[[ "${SLURM_JOB_ID:-}" =~ ^[0-9]+$ ]] || { echo "Run inside a Slurm allocation." >&2; exit 2; }
+[[ -z "${KVSERVE_NODE:-}" || "$(hostname -s)" == "${KVSERVE_NODE%%.*}" ]]
 : "${RUN_TAG:?fresh unique tag}"
 [[ "$RUN_TAG" =~ ^[a-z0-9-]+$ ]]
 work=$(cd "$(dirname "$0")/.." && pwd -P)
@@ -14,7 +15,7 @@ case "$profile" in
  *) echo "Unsupported KVServe HBM codec" >&2; exit 2 ;;
 esac
 port=${PORT:-18460}
-name="kvserve-hbm-compressed-$RUN_TAG-983290"
+name="kvserve-hbm-compressed-$RUN_TAG-${SLURM_JOB_ID}"
 budget=${TOTAL_HBM_BYTES:-25769803776}
 active=${ACTIVE_KV_BYTES:-12884901888}
 batch=${HBM_BATCH_SIZE:-8}
@@ -47,7 +48,7 @@ print(json.dumps({"kv_connector":"MooncakeStoreConnector","kv_role":"kv_both",
 PY
 )
 docker run -d --name "$name" --restart=no --network host --ipc host \
-  --label scnet.job=983290 --label scnet.role=single-budget-hbm-lru \
+  --label "scnet.job=${SLURM_JOB_ID:?}" --label scnet.role=single-budget-hbm-lru \
   --memory=90g --memory-swap=90g --cpus=16 --group-add video \
   --cap-add SYS_PTRACE --cap-add IPC_LOCK --ulimit memlock=-1:-1 \
   --security-opt seccomp=unconfined --device /dev/kfd --device /dev/mkfd --device /dev/dri \

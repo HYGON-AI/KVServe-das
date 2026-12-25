@@ -127,7 +127,7 @@
         "output": 16,
         "rounds": 1,
         "nodes": [
-          "f14r2n18"
+          "node-a.example"
         ],
         "physical_cards": [
           "0,1,2,3"
@@ -303,7 +303,7 @@
         "output": 16,
         "rounds": 1,
         "nodes": [
-          "f14r2n19"
+          "node-b.example"
         ],
         "physical_cards": [
           "4,5,6,7"

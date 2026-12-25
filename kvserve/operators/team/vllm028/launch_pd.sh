@@ -4,7 +4,7 @@ set -euo pipefail
 role=${1:?prefill or decode}
 tag=${2:?unique test tag}
 mode=${3:-int4}
-[[ "$tag" =~ ^[a-z0-9-]+$ && "${SLURM_JOB_ID:-}" == 983290 ]]
+[[ "$tag" =~ ^[a-z0-9-]+$ && "${SLURM_JOB_ID:-}" =~ ^[0-9]+$ ]]
 [[ "$mode" == int4 || "$mode" == int8 || "$mode" == raw || "$mode" == mixhq4 || "$mode" == mixhq4plain ]]
 root=$(cd "$(dirname "$0")/.." && pwd -P)
 image=${KVSERVE_VLLM_IMAGE:-sha256:58279db9e5bb9fe6c0e5c682c7be4c1987eca3102081e82f6c3a241a7c702e6f}
@@ -13,11 +13,11 @@ connector=/integration/kvserve_mooncake_connector.py
 hcu="$site/vllm_hcu/patch/platform"
 fix="$root/vllm028/hcu_compat"
 case "$role" in
-    prefill) expected=f14r2n18; port=18660; kv_role=kv_producer ;;
-    decode) expected=f14r2n19; port=18661; kv_role=kv_consumer; image=zedong/scnet-pd-stack:vllm028-kvserve-native-store-hook-20261104 ;;
+    prefill) port=18660; kv_role=kv_producer ;;
+    decode) port=18661; kv_role=kv_consumer; image=${KVSERVE_VLLM_DECODE_IMAGE:-sha256:bf3eb0aa7fa8f736d1cdaf9fd8b8845e46320823cfe6c9e0162d8b4d2d1c63b2} ;;
     *) exit 2 ;;
 esac
-[[ "$(hostname -s)" == "$expected" ]]
+[[ -z "${KVSERVE_PD_EXPECTED_NODE:-}" || "$(hostname -s)" == "${KVSERVE_PD_EXPECTED_NODE%%.*}" ]]
 gpu=5
 /usr/local/hyhal/bin/hy-smi | awk -v card="$gpu" '$1 == card {ok=($6 == "0%" && $7 == "0.0%")} END {exit !ok}'
 for p in "$port" 19660; do
@@ -31,6 +31,11 @@ if [[ "$mode" == mixhq4 || "$mode" == mixhq4plain ]]; then
 fi
 name="codex-kvsruntime-$tag-$role"
 if docker inspect "$name" >/dev/null 2>&1; then exit 2; fi
+smoke_labels=()
+if [[ -n "${KVSERVE_PD_SMOKE_TOKEN:-}" ]]; then
+  [[ "$KVSERVE_PD_SMOKE_TOKEN" =~ ^[a-f0-9]{32}$ ]] || exit 2
+  smoke_labels=(--label "kvserve.smoke.token=$KVSERVE_PD_SMOKE_TOKEN" --label "scnet.job=$SLURM_JOB_ID")
+fi
 mkdir -p "$root/run/$tag"
 overlays=(
     -v "$root/run/mooncake_connector.py:$connector:ro"
@@ -49,4 +54,4 @@ case "$mode" in
   mixhq4plain) profile=mixhq4-bitpack4 ;;
 esac
 config="{\"kv_connector\":\"KVServeMooncakeConnector\",\"kv_connector_module_path\":\"kvserve_mooncake_connector\",\"kv_role\":\"$kv_role\",\"kv_load_failure_policy\":\"fail\",\"kv_connector_extra_config\":{\"mooncake_protocol\":\"tcp\",\"num_workers\":1,\"kvserve_profile\":\"$profile\",\"kvserve_pages\":64}}"
-docker run -d --pull=never --name "$name" --network host --ipc host --workdir /integration --memory 56g --cpus 4   --group-add video --cap-add IPC_LOCK --ulimit memlock=-1:-1 --ulimit stack=67108864:67108864   --device /dev/kfd --device /dev/mkfd --device /dev/dri --security-opt seccomp=unconfined   -e ROCR_VISIBLE_DEVICES="$gpu" -e HIP_VISIBLE_DEVICES=0   -e HF_HUB_OFFLINE=1 -e TRANSFORMERS_OFFLINE=1 -e VLLM_MOONCAKE_BOOTSTRAP_PORT=19660   -e OMP_NUM_THREADS=1 -e MKL_NUM_THREADS=1 -e OPENBLAS_NUM_THREADS=1   -e PYTHONPATH=/integration:/library -e PYTHONDONTWRITEBYTECODE=1   -v /opt/hyhal:/opt/hyhal:ro -v /usr/local/hyhal:/usr/local/hyhal:ro   -v /srv/kvserve/models/Qwen3-8B:/model:ro "${overlays[@]}"   --entrypoint vllm "$image" serve /model --host 0.0.0.0 --port "$port"   --served-model-name qwen3-8b --dtype bfloat16 --tensor-parallel-size 1   --distributed-executor-backend uni --max-model-len 4096 --max-num-seqs 1   --max-num-batched-tokens 4096 --kv-cache-memory-bytes 6442450944   --enforce-eager --trust-remote-code --kv-transfer-config "$config"
+docker run -d --pull=never --name "$name" "${smoke_labels[@]}" --network host --ipc host --workdir /integration --memory 56g --cpus 4   --group-add video --cap-add IPC_LOCK --ulimit memlock=-1:-1 --ulimit stack=67108864:67108864   --device /dev/kfd --device /dev/mkfd --device /dev/dri --security-opt seccomp=unconfined   -e ROCR_VISIBLE_DEVICES="$gpu" -e HIP_VISIBLE_DEVICES=0   -e HF_HUB_OFFLINE=1 -e TRANSFORMERS_OFFLINE=1 -e VLLM_MOONCAKE_BOOTSTRAP_PORT=19660   -e OMP_NUM_THREADS=1 -e MKL_NUM_THREADS=1 -e OPENBLAS_NUM_THREADS=1   -e PYTHONPATH=/integration:/library -e PYTHONDONTWRITEBYTECODE=1   -v /opt/hyhal:/opt/hyhal:ro -v /usr/local/hyhal:/usr/local/hyhal:ro   -v /srv/kvserve/models/Qwen3-8B:/model:ro "${overlays[@]}"   --entrypoint vllm "$image" serve /model --host 0.0.0.0 --port "$port"   --served-model-name qwen3-8b --dtype bfloat16 --tensor-parallel-size 1   --distributed-executor-backend uni --max-model-len 4096 --max-num-seqs 1   --max-num-batched-tokens 4096 --kv-cache-memory-bytes 6442450944   --enforce-eager --trust-remote-code --kv-transfer-config "$config"

@@ -1,0 +1,48 @@
+{
+  "scene": "pd",
+  "arm": "kvserve",
+  "test_group": "kvserve",
+  "runtime_arm": "lc",
+  "concurrency": 20,
+  "requests": 80,
+  "input_token_s": 671970.7869928469,
+  "fresh_input_token_s": 1312.442943345404,
+  "output_token_s": 41.01384197954388,
+  "ttft_mean_s": 1.480521600375,
+  "ttft_p50_s": 1.47361479,
+  "tpot_mean_ms": 56.0629655,
+  "full_wall_s": 7.802243939,
+  "read_or_send_api_s": 0.46758292,
+  "read_or_send_scope": "Sender native transfer API activity union over both TP ranks and all formal waves; not pure IB hardware time",
+  "cached_historical_tokens": 5232640,
+  "recomputed_historical_tokens": 0,
+  "graph_requested": {
+    "decode": true,
+    "prefill": false
+  },
+  "actual_graph": {
+    "evidence-kvserve-unified-tp2c-pd-c20-kvserve-decode": {
+      "prefill_capture_count": 0,
+      "decode_capture_count": 14,
+      "prefill_actual_graph_seen": false,
+      "decode_actual_graph_seen": true,
+      "ib_requested": true,
+      "ib_log_mentions": 19,
+      "network_backend_proven_by_counters": false
+    },
+    "evidence-kvserve-unified-tp2c-pd-c20-kvserve-prefill": {
+      "prefill_capture_count": 0,
+      "decode_capture_count": 14,
+      "prefill_actual_graph_seen": false,
+      "decode_actual_graph_seen": false,
+      "ib_requested": true,
+      "ib_log_mentions": 2777,
+      "network_backend_proven_by_counters": false
+    }
+  },
+  "qualification_passed": true,
+  "input_recipe_sha256": "aa52ba316a21319548b909082f3d2fed05d5c11534e7f2e0b8e1e3a73cd1047c",
+  "transmitted_payload_bytes": 11718768342,
+  "evidence": "evidence.tar.gz#pd",
+  "accuracy_verified": false
+}

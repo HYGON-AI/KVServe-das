@@ -1,11 +1,10 @@
 # SPDX-License-Identifier: Apache-2.0
 
-"""Static checks for native release artifacts and supplier receipts."""
+"""Static checks for native release artifacts."""
 import gzip
 import hashlib
 import io
 import ipaddress
-import json
 import re
 import subprocess
 import tarfile
@@ -81,50 +80,3 @@ def check_exports(path, required):
     missing = set(required) - names
     if missing:
         raise ValueError(f'{path}: missing exports {sorted(missing)}')
-
-
-def approved_external_files(directory, lock_path, specs):
-    """Read pinned binaries once so checked bytes are the ones installed."""
-    if directory is None or lock_path is None:
-        raise ValueError(
-            'Full build requires --external-libs and --external-lock. Missing approved libraries:\n  '
-            + '\n  '.join(specs)
-        )
-    lock_data = lock_path.read_bytes()
-    lock = json.loads(lock_data)
-    if (not isinstance(lock, dict) or lock.get('format') != 1 or lock.get('arch') != 'gfx936'
-            or not isinstance(lock.get('version'), str)
-            or not re.fullmatch(r'[A-Za-z0-9][A-Za-z0-9._+-]{0,79}', lock['version'])
-            or not isinstance(lock.get('sha256'), dict)):
-        raise ValueError('Invalid external lock: expected format 1, arch gfx936, a version and SHA-256 pins')
-    pins = lock['sha256']
-    binaries, errors = {}, []
-    for name, spec in specs.items():
-        pin = pins.get(name)
-        if not isinstance(pin, str) or not SHA256.fullmatch(pin):
-            errors.append(f'{name}: missing or invalid approved SHA-256')
-            continue
-        if pin == spec['reference_sha256']:
-            errors.append(f'{name}: pin identifies the withdrawn artifact')
-            continue
-        path = directory / name
-        if not path.is_file() or path.is_symlink():
-            errors.append(f'{name}: missing regular file')
-            continue
-        data = path.read_bytes()
-        if hashlib.sha256(data).hexdigest() != pin:
-            errors.append(f'{name}: SHA-256 mismatch')
-            continue
-        try:
-            check_native(name, data)
-        except ValueError as exc:
-            errors.append(str(exc))
-            continue
-        binaries[name] = data
-    if pins.keys() - specs.keys():
-        errors.append('The external lock contains undeclared library names')
-    if errors:
-        raise ValueError('External library preflight failed:\n  ' + '\n  '.join(errors))
-    receipt = {'version': lock['version'], 'lock_sha256': hashlib.sha256(lock_data).hexdigest(),
-               'sha256': pins}
-    return binaries, receipt

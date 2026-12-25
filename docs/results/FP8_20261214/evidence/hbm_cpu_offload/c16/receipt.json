@@ -1,0 +1,164 @@
+{
+  "configuration": {
+    "scene": "hbm_cpu_offload",
+    "length": 65536,
+    "output": 16,
+    "physical_cards": [
+      "4,5,6,7"
+    ],
+    "nodes": [
+      "node-a.example"
+    ],
+    "test_group": "kvserve",
+    "runtime_arm": "lc",
+    "graph_requested": {
+      "prefill": false,
+      "decode": true
+    },
+    "image": "sha256:461f8146292d3ca327f0b44350cbe2f29650783d2fa4b1d9179b21fc8a190ec5",
+    "store_profile": "fp8-1214-slab",
+    "fp8_store_runtime_sha256": {
+      "native/libstore-r40.so": "28dcdc6056312d2bdc8cc6fb24974192f5d11e88cf12b860991d6cc25221bf39",
+      "overlay/r40table.bin": "45af28c7ba78072ccb9baf557517d618c8ef1b9ab6875f4737425d9cba0aa3c0",
+      "overlay/fp8_headmix_reference117.py": "3ee2c10ebcdbc0ab5e39e4d9384df481a75f3cf99d59e66b9bcfb683e33f356d",
+      "overlay/selected153-env.json": "f70883692348dc3bae2f909ee48c9e2441ad7a82e26f2855b481289f4e0a2176",
+      "overlay/storage_selected153.py": "f5691fa4be5721f4e287f6303934184857504e9e9463fe02344b3c3c600c9913",
+      "store_model/fused_moe_c_decode.py": "6d7ad8f1323036fc5d2dbd4b9331687d409f599496fade41374465f1856e8404",
+      "store_model/hc_mix_triton_split.py": "e032df1774295cfef717dcc1b8e2b945753855a9afdaa631dc988f88ff11c25b",
+      "store_model/hc_split_candidate.py": "de18d0b81e0f334fe503c1291c36b0fa46efa7c2f167fec9619fdccdeadb57ac",
+      "store_model/slimquant_w4a8_marlin.py": "4f2a0102370812a744219efb12c20ce95a33cd8480904b428ba80f37004492a6",
+      "store_model/qsa_decode_hcu.py": "969cf90877102aef190b3b1c0e4113c0d81f99b16bf052ab0c7558d7efc06689",
+      "store_model/qwen_sparse_attn_backend.py": "8111cfc5e18279585f1e4dcfc6590049b332cfb72584f09070d9e652432031bb",
+      "store_model/qsa_indexer_hcu.py": "2703027b063938639fdea1951c057f7bac1da2268ff4348796098c29eca67d77",
+      "store_model/slimquant_w4a8.py": "55ddd0c75704a76a8bd65adf34a190405ed52d4feb92cfc827dd413518eae1d3",
+      "store_model/gemv28.so": "fedf72b933afc8bb34b2dd69c7afc47ba64fc01b89844446c86c307f7d71d67a",
+      "store_model/g44.so": "aaffc857cce629633d64494c5ff033e610e92f2a7a1b14a7a324a1e2935f13f4",
+      "store_model/g46.so": "ecb6e26abde32df9b6155b6598bdbcd4f788af71d8364bf5a77edfaef9ac7799",
+      "overlay/hbm_arena.py": "6979985ea3734df93b5a41d5703f5c3f3aa79b1197a47eb34c17879f98e15a5b",
+      "overlay/cpu_memory_io.py": "34b087c3f25628ce3f027943443f30e099725b89ed11fa8ac7b3378667776823",
+      "overlay/pinned_blocks.py": "58e1697712dedcc887e045206552f055f8313bdc873bbc38cdfb016d40894549",
+      "overlay/cpu_memory_io_core.py": "4cca9b49816c7bad448278aa20b69a6c2ee424de42cae33bf06bb31560fc09de",
+      "overlay/grouped_storage_core.py": "2aa5b2bd509174c60e2c0be58df550a371702abbbcec3c4fee4ea131780ea9f0",
+      "overlay/grouped_storage_io.py": "f3a28118187e68d3b295791d3c7248d180a7e785f53366c203309ad3952991d7",
+      "store_model/kvserve_fp8_history.py": "ed391c8346fc38ec5ecff8eba767b9b2613f6c45bdafbb1d2e54840451ff882d",
+      "store_model/libcache-nd.so": "dbd787c58ceb36a3fe57fe77974635c121426383c30d2f02f8d2ffaf515b2c1b"
+    },
+    "lc_ingress_ms": 220,
+    "lc_ingress_sha256": "b081f678aa6af42110fb6a5bd4b130238d20b0293d8cf08d172ea220643a336c",
+    "lc_ingress_path": "benchmarks/common/retained/lc_ingress_cap.py"
+  },
+  "deployed_manifest_sha256": "9cce38c3c342da31fbe83efe5245ec186af5e06acb6bb5ac19a559f958d03d42",
+  "dispatch": {
+    "store_profile": "fp8-1214-slab",
+    "bound_ranks": [
+      0,
+      1,
+      2,
+      3
+    ],
+    "write_markers": 8,
+    "model_dispatch_markers": {
+      "QSA": 4,
+      "MOE": 4,
+      "HC": 4
+    },
+    "passed": true,
+    "accuracy_verified": false,
+    "fp8_history_gather": [
+      [
+        1,
+        12,
+        66036
+      ],
+      [
+        3,
+        12,
+        66036
+      ],
+      [
+        0,
+        12,
+        66036
+      ],
+      [
+        2,
+        12,
+        66036
+      ],
+      [
+        3,
+        4,
+        66036
+      ],
+      [
+        0,
+        4,
+        66036
+      ],
+      [
+        1,
+        4,
+        66036
+      ],
+      [
+        2,
+        4,
+        66036
+      ]
+    ]
+  },
+  "dispatch_log": [
+    "STORE_MODEL_HIT MOE",
+    "STORE_MODEL_HIT MOE",
+    "STORE_MODEL_HIT MOE",
+    "STORE_MODEL_HIT MOE",
+    "STORE_MODEL_HIT HC",
+    "STORE_MODEL_HIT HC",
+    "STORE_MODEL_HIT HC",
+    "STORE_MODEL_HIT HC",
+    "STORE_MODEL_HIT QSA",
+    "STORE_MODEL_HIT QSA",
+    "STORE_MODEL_HIT QSA",
+    "STORE_MODEL_HIT QSA",
+    "STORE_R40_BIND rank=1 head=0 levels=2,3 layers=12 grouped=4 table=45af28c7ba78",
+    "STORE_R40_WRITE head=0 pages=1",
+    "STORE_R40_BIND rank=2 head=1 levels=2,3 layers=12 grouped=4 table=45af28c7ba78",
+    "STORE_R40_BIND rank=3 head=1 levels=2,3 layers=12 grouped=4 table=45af28c7ba78",
+    "STORE_R40_WRITE head=1 pages=1",
+    "STORE_R40_BIND rank=0 head=0 levels=2,3 layers=12 grouped=4 table=45af28c7ba78",
+    "STORE_R40_WRITE head=1 pages=1",
+    "STORE_R40_WRITE head=0 pages=1",
+    "STORE_R40_BIND rank=1 head=0 levels=2,3 layers=12 grouped=4 table=45af28c7ba78",
+    "STORE_R40_BIND rank=2 head=1 levels=2,3 layers=12 grouped=4 table=45af28c7ba78",
+    "STORE_R40_BIND rank=3 head=1 levels=2,3 layers=12 grouped=4 table=45af28c7ba78",
+    "STORE_R40_BIND rank=0 head=0 levels=2,3 layers=12 grouped=4 table=45af28c7ba78",
+    "STORE_R40_WRITE head=1 pages=32",
+    "STORE_R40_WRITE head=0 pages=32",
+    "STORE_R40_WRITE head=1 pages=32",
+    "STORE_R40_WRITE head=0 pages=32",
+    "STORE_KV_GATHER rank_device=1 batch=12 length=66036 dtype=e5m2 head=1",
+    "STORE_KV_GATHER rank_device=3 batch=12 length=66036 dtype=e5m2 head=1",
+    "STORE_KV_GATHER rank_device=0 batch=12 length=66036 dtype=e5m2 head=1",
+    "STORE_KV_GATHER rank_device=2 batch=12 length=66036 dtype=e5m2 head=1",
+    "STORE_KV_GATHER rank_device=3 batch=4 length=66036 dtype=e5m2 head=1",
+    "STORE_KV_GATHER rank_device=0 batch=4 length=66036 dtype=e5m2 head=1",
+    "STORE_KV_GATHER rank_device=1 batch=4 length=66036 dtype=e5m2 head=1",
+    "STORE_KV_GATHER rank_device=2 batch=4 length=66036 dtype=e5m2 head=1"
+  ],
+  "source_sha256": {
+    "evidence-kvserve-q38-lcfull-pm03-hbm_cpu_offload-c16-kvserve/model.log": "0d103fd0a2413221c59968764bf3951e3958c9ce160ae6012767e1106e29cab0",
+    "evidence-kvserve-q38-lcfull-pm03-hbm_cpu_offload-c16-kvserve/forward.jsonl": "63146ce002c8f86bd904317122539c55f4aee06f21e3ee1ddf4dcf17ff3fab4c",
+    "run-pm03-hbm_cpu_offload-c16-kvserve/requests.jsonl": "847dc1af330bc04635cd5c5777947062487a76c21eab7af4f6f452dcd43416fc",
+    "run-pm03-hbm_cpu_offload-c16-kvserve/summary.json": "e1ddff113923772d06bd7f42f7c007f73e3fbde0a4595dee0eb0922bdd68e0e3",
+    "RESULT.json": "c288f38debd204eb0d7e569d69518c325ae30a56157a6542887e8eb526a45611",
+    "QUALIFICATION.json": "94bc45a5533f0450856e9849f2f8e78289add1a6e11286325d9d8fbcad061a64",
+    "BUILD_RECEIPT.json": "920b9031e0ae1dd251d3f6d87ec1ada997559d393a13c5624c8fd0041be08ad7",
+    "evidence-kvserve-q38-lcfull-pm03-hbm_cpu_offload-c16-kvserve/rank0.jsonl": "11ca30d665a53842ecbbc10e6feae6bacc789ce15bde681367e404505c7bbfc0",
+    "evidence-kvserve-q38-lcfull-pm03-hbm_cpu_offload-c16-kvserve/rank1.jsonl": "48f2f1a767b0bc6a602bd3d18db5b94c521916bef513ad7a973249880a3a911c",
+    "evidence-kvserve-q38-lcfull-pm03-hbm_cpu_offload-c16-kvserve/rank2.jsonl": "b0eaa2b780b902a07dcbb377468e4f8de36bebe6e3e943ff6c1a12f071509985",
+    "evidence-kvserve-q38-lcfull-pm03-hbm_cpu_offload-c16-kvserve/rank3.jsonl": "4591210ab9286a2aaacc10c64780719c36a50ed2d5da22d1f956079449536537"
+  },
+  "qualification_passed": true,
+  "ple_startup_passed": true,
+  "accuracy_verified": false
+}

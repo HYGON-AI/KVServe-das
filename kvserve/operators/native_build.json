@@ -445,6 +445,18 @@
         "qwen_lc_tuned"
       ]
     },
+    "libgdn130.so": {
+      "paths": [
+        "kvserve/native/store/libgdn130.so"
+      ],
+      "reference_sha256": "227fb2671d0bf9f3e9ae7b2b2ee92107949a5f3c869f1aa0d243c0df53b4f40e",
+      "required_exports": [
+        "gdn_decode",
+        "gdn_encode"
+      ],
+      "builder": "hip",
+      "source": "store_r40/gdn.hip"
+    },
     "libgroup127-packet.so": {
       "paths": [
         "kvserve/native/pd/packet127/libgroup127-packet.so"
@@ -501,6 +513,64 @@
         "qwen_lc_encode",
         "qwen_lc_inline",
         "qwen_lc_tuned"
+      ]
+    },
+    "libgroup127-restore.so": {
+      "paths": [
+        "kvserve/native/pd/packet127/libgroup127-restore.so"
+      ],
+      "reference_sha256": "cd0a77094b75ae596bafd5b57e2ad42245fb67a4548085c52ba6aec403881433",
+      "required_exports": [
+        "headmix_test_conversion",
+        "lc67_restore",
+        "lc67_restore_fused",
+        "lc67_restore_resident",
+        "lc67_restore_resident_layers",
+        "lc67_restore_resident_layers_fused",
+        "lc_control_commit",
+        "lc_control_create",
+        "lc_control_destroy",
+        "lc_control_host",
+        "lc_control_mapped",
+        "lc_control_query",
+        "lc_control_submit",
+        "lc_control_wait",
+        "lc_decode_device",
+        "lc_decode_device_stream",
+        "lc_encode_device",
+        "lc_encode_device_async",
+        "lc_encode_device_stream",
+        "lc_encode_result",
+        "lc_event_wait",
+        "lc_graph_submit",
+        "lc_graphplan_create",
+        "lc_graphplan_decode",
+        "lc_graphplan_destroy",
+        "lc_graphplan_encode",
+        "lc_graphplan_host_size_ptr",
+        "lc_graphplan_result",
+        "lc_max_compressed_size",
+        "p0_decode_handoff_launch",
+        "p0_decode_inverse_launch",
+        "p0_launch_restore_sign_check",
+        "p0_lc_decode_scan",
+        "p0_lc_decode_scatter",
+        "p0_schedule_restore",
+        "qwen_joint_restore"
+      ],
+      "builder": "hip",
+      "source": "pd/packet127/source/group127_restore.hip",
+      "flags": [
+        "-DPACKET_MODE=1",
+        "-DLUT_KEY=1",
+        "-DLUT_VALUE=1",
+        "-DREGISTER_KEY=0",
+        "-DREGISTER_VALUE=1",
+        "-DRESTORE_OCC=2",
+        "-DFRAME_SCAN=1",
+        "-DINGRESS_MODE=1",
+        "-DLC_LAYOUT=1",
+        "-DRESTORE_ORDER=2"
       ]
     },
     "libkvserve_hcu_p1_bitpack4.so": {
@@ -813,6 +883,39 @@
         "p0_schedule_restore",
         "qwen_joint_restore"
       ]
+    },
+    "liblc_runtime_opt.so": {
+      "paths": [
+        "kvserve/native/pd/lc-build/liblc_runtime_opt.so"
+      ],
+      "reference_sha256": "5dc57ec4f7f649e0358dc8e3c4a014bfc08a206a3d5b5ba5111453ffd75900e2",
+      "required_exports": [
+        "lc_control_commit",
+        "lc_control_create",
+        "lc_control_destroy",
+        "lc_control_host",
+        "lc_control_mapped",
+        "lc_control_query",
+        "lc_control_submit",
+        "lc_control_wait",
+        "lc_decode_device",
+        "lc_decode_device_stream",
+        "lc_encode_device",
+        "lc_encode_device_async",
+        "lc_encode_device_stream",
+        "lc_encode_result",
+        "lc_event_wait",
+        "lc_graph_submit",
+        "lc_graphplan_create",
+        "lc_graphplan_decode",
+        "lc_graphplan_destroy",
+        "lc_graphplan_encode",
+        "lc_graphplan_host_size_ptr",
+        "lc_graphplan_result",
+        "lc_max_compressed_size"
+      ],
+      "builder": "hip",
+      "source": "lc67/lc_runtime_opt.hip"
     },
     "libmain140-compact3.so": {
       "paths": [
@@ -1139,6 +1242,63 @@
       "reference_sha256": "b01e4f7f0c9031c52dc80870bacbf340454c4247739cb18edb3bb596a8099877",
       "builder": "fp8"
     },
+    "libqwen-encode-current.so": {
+      "paths": [
+        "kvserve/native/pd/libqwen-encode-current.so"
+      ],
+      "reference_sha256": "125e6363df6ac7dad59ff5509d6bcac76e0f080f57b0dc2fd00e0c89f8f35112",
+      "required_exports": [
+        "lc_control_commit",
+        "lc_control_create",
+        "lc_control_destroy",
+        "lc_control_host",
+        "lc_control_mapped",
+        "lc_control_query",
+        "lc_control_submit",
+        "lc_control_wait",
+        "lc_decode_device",
+        "lc_decode_device_stream",
+        "lc_encode_device",
+        "lc_encode_device_async",
+        "lc_encode_device_stream",
+        "lc_encode_result",
+        "lc_event_wait",
+        "lc_graph_submit",
+        "lc_graphplan_create",
+        "lc_graphplan_decode",
+        "lc_graphplan_destroy",
+        "lc_graphplan_encode",
+        "lc_graphplan_host_size_ptr",
+        "lc_graphplan_result",
+        "lc_max_compressed_size",
+        "p0_compact_copy_launch",
+        "p0_compact_direct_launch",
+        "p0_encode_aligned_copy",
+        "p0_encode_direct_launch",
+        "p0_lc_encode_variant",
+        "p0_lc_variant_grid",
+        "p0_reset_status_launch",
+        "p0_stage_compact",
+        "p0_stage_compact_both",
+        "p0_stage_encode",
+        "p0_stage_encode_both",
+        "qwen_lc_encode"
+      ],
+      "builder": "hip",
+      "source": "pd/qwen/qwen-encode-current.hip"
+    },
+    "libqwen-fused-base.so": {
+      "paths": [
+        "kvserve/native/pd/libqwen-fused-base.so"
+      ],
+      "reference_sha256": "16559749df852583238fd01472836ce01af2d4397d55232cbe6ad4e0e48a2388",
+      "required_exports": [
+        "qwen_pack",
+        "qwen_restore"
+      ],
+      "builder": "hip",
+      "source": "pd/qwen/qwen-fused-base.hip"
+    },
     "libqwen-fused-page-base.so": {
       "paths": [
         "kvserve/native/pd/d256/libqwen-fused-page-base.so"
@@ -1150,6 +1310,18 @@
         "qwen_pack",
         "qwen_pack_key_split"
       ]
+    },
+    "libqwen-fused.so": {
+      "paths": [
+        "kvserve/native/pd/libqwen-fused.so"
+      ],
+      "reference_sha256": "f2467fd84562cf2df06b33f5e085a5e02670d3dc4d0d0dbc9249106ff40a82df",
+      "required_exports": [
+        "qwen_pack",
+        "qwen_restore"
+      ],
+      "builder": "hip",
+      "source": "pd/qwen/qwen-fused.hip"
     },
     "libqwen-pair.so": {
       "paths": [
@@ -1202,6 +1374,46 @@
         "qwen_lc_tuned"
       ]
     },
+    "libqwen-restore-current.so": {
+      "paths": [
+        "kvserve/native/pd/libqwen-restore-current.so"
+      ],
+      "reference_sha256": "cfd6a5da793902607e96a2f9b089d709b20e3d88c5b1354e5f2c1eadec201001",
+      "required_exports": [
+        "lc_control_commit",
+        "lc_control_create",
+        "lc_control_destroy",
+        "lc_control_host",
+        "lc_control_mapped",
+        "lc_control_query",
+        "lc_control_submit",
+        "lc_control_wait",
+        "lc_decode_device",
+        "lc_decode_device_stream",
+        "lc_encode_device",
+        "lc_encode_device_async",
+        "lc_encode_device_stream",
+        "lc_encode_result",
+        "lc_event_wait",
+        "lc_graph_submit",
+        "lc_graphplan_create",
+        "lc_graphplan_decode",
+        "lc_graphplan_destroy",
+        "lc_graphplan_encode",
+        "lc_graphplan_host_size_ptr",
+        "lc_graphplan_result",
+        "lc_max_compressed_size",
+        "p0_decode_handoff_launch",
+        "p0_decode_inverse_launch",
+        "p0_launch_restore_sign_check",
+        "p0_lc_decode_scan",
+        "p0_lc_decode_scatter",
+        "p0_schedule_restore",
+        "qwen_lc_writeback"
+      ],
+      "builder": "hip",
+      "source": "pd/qwen/qwen-restore-current.hip"
+    },
     "libqwen-restore.so": {
       "paths": [
         "kvserve/native/pd/d256/libqwen-restore.so"
@@ -1241,6 +1453,40 @@
         "qwen_lc_writeback",
         "qwen_lc_writeback_direct"
       ]
+    },
+    "libqwen-writeback-base.so": {
+      "paths": [
+        "kvserve/native/pd/libqwen-writeback-base.so"
+      ],
+      "reference_sha256": "49fde40a7940e5ee71c25811b0bd85b0c7ccfc53840b4c9a2670b32c6521ffcb",
+      "required_exports": [
+        "lc_control_commit",
+        "lc_control_create",
+        "lc_control_destroy",
+        "lc_control_host",
+        "lc_control_mapped",
+        "lc_control_query",
+        "lc_control_submit",
+        "lc_control_wait",
+        "lc_decode_device",
+        "lc_decode_device_stream",
+        "lc_encode_device",
+        "lc_encode_device_async",
+        "lc_encode_device_stream",
+        "lc_encode_result",
+        "lc_event_wait",
+        "lc_graph_submit",
+        "lc_graphplan_create",
+        "lc_graphplan_decode",
+        "lc_graphplan_destroy",
+        "lc_graphplan_encode",
+        "lc_graphplan_host_size_ptr",
+        "lc_graphplan_result",
+        "lc_max_compressed_size",
+        "qwen_lc_writeback"
+      ],
+      "builder": "hip",
+      "source": "pd/qwen/qwen-writeback.hip"
     },
     "libstorage-group153.so": {
       "paths": [
@@ -1486,242 +1732,6 @@
       ],
       "required_exports": [
         "PyInit_scnet_native_submit"
-      ]
-    }
-  },
-  "external": {
-    "libgdn130.so": {
-      "paths": [
-        "kvserve/native/store/libgdn130.so"
-      ],
-      "reference_sha256": "227fb2671d0bf9f3e9ae7b2b2ee92107949a5f3c869f1aa0d243c0df53b4f40e",
-      "reason": "missing_source",
-      "unit": "gdn.hip",
-      "required_exports": [
-        "gdn_decode",
-        "gdn_encode"
-      ]
-    },
-    "libgroup127-restore.so": {
-      "paths": [
-        "kvserve/native/pd/packet127/libgroup127-restore.so"
-      ],
-      "reference_sha256": "cd0a77094b75ae596bafd5b57e2ad42245fb67a4548085c52ba6aec403881433",
-      "reason": "unconfirmed_flags",
-      "unit": "pd/packet127/source/group127_restore.hip",
-      "required_exports": [
-        "headmix_test_conversion",
-        "lc67_restore",
-        "lc67_restore_fused",
-        "lc67_restore_resident",
-        "lc67_restore_resident_layers",
-        "lc67_restore_resident_layers_fused",
-        "lc_control_commit",
-        "lc_control_create",
-        "lc_control_destroy",
-        "lc_control_host",
-        "lc_control_mapped",
-        "lc_control_query",
-        "lc_control_submit",
-        "lc_control_wait",
-        "lc_decode_device",
-        "lc_decode_device_stream",
-        "lc_encode_device",
-        "lc_encode_device_async",
-        "lc_encode_device_stream",
-        "lc_encode_result",
-        "lc_event_wait",
-        "lc_graph_submit",
-        "lc_graphplan_create",
-        "lc_graphplan_decode",
-        "lc_graphplan_destroy",
-        "lc_graphplan_encode",
-        "lc_graphplan_host_size_ptr",
-        "lc_graphplan_result",
-        "lc_max_compressed_size",
-        "p0_decode_handoff_launch",
-        "p0_decode_inverse_launch",
-        "p0_launch_restore_sign_check",
-        "p0_lc_decode_scan",
-        "p0_lc_decode_scatter",
-        "p0_schedule_restore",
-        "qwen_joint_restore"
-      ]
-    },
-    "liblc_runtime_opt.so": {
-      "paths": [
-        "kvserve/native/pd/lc-build/liblc_runtime_opt.so"
-      ],
-      "reference_sha256": "5dc57ec4f7f649e0358dc8e3c4a014bfc08a206a3d5b5ba5111453ffd75900e2",
-      "reason": "missing_source",
-      "unit": "lc_runtime_opt.hip",
-      "required_exports": [
-        "lc_control_commit",
-        "lc_control_create",
-        "lc_control_destroy",
-        "lc_control_host",
-        "lc_control_mapped",
-        "lc_control_query",
-        "lc_control_submit",
-        "lc_control_wait",
-        "lc_decode_device",
-        "lc_decode_device_stream",
-        "lc_encode_device",
-        "lc_encode_device_async",
-        "lc_encode_device_stream",
-        "lc_encode_result",
-        "lc_event_wait",
-        "lc_graph_submit",
-        "lc_graphplan_create",
-        "lc_graphplan_decode",
-        "lc_graphplan_destroy",
-        "lc_graphplan_encode",
-        "lc_graphplan_host_size_ptr",
-        "lc_graphplan_result",
-        "lc_max_compressed_size"
-      ]
-    },
-    "libqwen-encode-current.so": {
-      "paths": [
-        "kvserve/native/pd/libqwen-encode-current.so"
-      ],
-      "reference_sha256": "125e6363df6ac7dad59ff5509d6bcac76e0f080f57b0dc2fd00e0c89f8f35112",
-      "reason": "missing_source",
-      "unit": "qwen-encode-current.hip",
-      "required_exports": [
-        "lc_control_commit",
-        "lc_control_create",
-        "lc_control_destroy",
-        "lc_control_host",
-        "lc_control_mapped",
-        "lc_control_query",
-        "lc_control_submit",
-        "lc_control_wait",
-        "lc_decode_device",
-        "lc_decode_device_stream",
-        "lc_encode_device",
-        "lc_encode_device_async",
-        "lc_encode_device_stream",
-        "lc_encode_result",
-        "lc_event_wait",
-        "lc_graph_submit",
-        "lc_graphplan_create",
-        "lc_graphplan_decode",
-        "lc_graphplan_destroy",
-        "lc_graphplan_encode",
-        "lc_graphplan_host_size_ptr",
-        "lc_graphplan_result",
-        "lc_max_compressed_size",
-        "p0_compact_copy_launch",
-        "p0_compact_direct_launch",
-        "p0_encode_aligned_copy",
-        "p0_encode_direct_launch",
-        "p0_lc_encode_variant",
-        "p0_lc_variant_grid",
-        "p0_reset_status_launch",
-        "p0_stage_compact",
-        "p0_stage_compact_both",
-        "p0_stage_encode",
-        "p0_stage_encode_both",
-        "qwen_lc_encode"
-      ]
-    },
-    "libqwen-fused-base.so": {
-      "paths": [
-        "kvserve/native/pd/libqwen-fused-base.so"
-      ],
-      "reference_sha256": "16559749df852583238fd01472836ce01af2d4397d55232cbe6ad4e0e48a2388",
-      "reason": "missing_source",
-      "unit": "qwen-fused.hip",
-      "required_exports": [
-        "qwen_pack",
-        "qwen_restore"
-      ]
-    },
-    "libqwen-fused.so": {
-      "paths": [
-        "kvserve/native/pd/libqwen-fused.so"
-      ],
-      "reference_sha256": "f2467fd84562cf2df06b33f5e085a5e02670d3dc4d0d0dbc9249106ff40a82df",
-      "reason": "missing_source",
-      "unit": "qwen-fused.hip",
-      "required_exports": [
-        "qwen_pack",
-        "qwen_restore"
-      ]
-    },
-    "libqwen-restore-current.so": {
-      "paths": [
-        "kvserve/native/pd/libqwen-restore-current.so"
-      ],
-      "reference_sha256": "cfd6a5da793902607e96a2f9b089d709b20e3d88c5b1354e5f2c1eadec201001",
-      "reason": "missing_source",
-      "unit": "qwen-restore-current.hip",
-      "required_exports": [
-        "lc_control_commit",
-        "lc_control_create",
-        "lc_control_destroy",
-        "lc_control_host",
-        "lc_control_mapped",
-        "lc_control_query",
-        "lc_control_submit",
-        "lc_control_wait",
-        "lc_decode_device",
-        "lc_decode_device_stream",
-        "lc_encode_device",
-        "lc_encode_device_async",
-        "lc_encode_device_stream",
-        "lc_encode_result",
-        "lc_event_wait",
-        "lc_graph_submit",
-        "lc_graphplan_create",
-        "lc_graphplan_decode",
-        "lc_graphplan_destroy",
-        "lc_graphplan_encode",
-        "lc_graphplan_host_size_ptr",
-        "lc_graphplan_result",
-        "lc_max_compressed_size",
-        "p0_decode_handoff_launch",
-        "p0_decode_inverse_launch",
-        "p0_launch_restore_sign_check",
-        "p0_lc_decode_scan",
-        "p0_lc_decode_scatter",
-        "p0_schedule_restore",
-        "qwen_lc_writeback"
-      ]
-    },
-    "libqwen-writeback-base.so": {
-      "paths": [
-        "kvserve/native/pd/libqwen-writeback-base.so"
-      ],
-      "reference_sha256": "49fde40a7940e5ee71c25811b0bd85b0c7ccfc53840b4c9a2670b32c6521ffcb",
-      "reason": "missing_source",
-      "unit": "qwen-writeback.hip",
-      "required_exports": [
-        "lc_control_commit",
-        "lc_control_create",
-        "lc_control_destroy",
-        "lc_control_host",
-        "lc_control_mapped",
-        "lc_control_query",
-        "lc_control_submit",
-        "lc_control_wait",
-        "lc_decode_device",
-        "lc_decode_device_stream",
-        "lc_encode_device",
-        "lc_encode_device_async",
-        "lc_encode_device_stream",
-        "lc_encode_result",
-        "lc_event_wait",
-        "lc_graph_submit",
-        "lc_graphplan_create",
-        "lc_graphplan_decode",
-        "lc_graphplan_destroy",
-        "lc_graphplan_encode",
-        "lc_graphplan_host_size_ptr",
-        "lc_graphplan_result",
-        "lc_max_compressed_size",
-        "qwen_lc_writeback"
       ]
     }
   }

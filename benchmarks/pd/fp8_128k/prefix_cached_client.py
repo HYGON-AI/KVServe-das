@@ -35,9 +35,9 @@ def invoke(a,http,ids,room,salt,index,output,barrier):
 
 def main():
     p=argparse.ArgumentParser(description=__doc__)
-    p.add_argument('--prefill',default='http://12.6.14.38:41820')
-    p.add_argument('--decode',default='http://12.6.14.39:41821')
-    p.add_argument('--bootstrap-host',default='12.6.14.38')
+    p.add_argument('--prefill',required=True)
+    p.add_argument('--decode',required=True)
+    p.add_argument('--bootstrap-host',required=True)
     p.add_argument('--bootstrap-port',type=int,default=41822)
     p.add_argument('--dataset',required=True)
     p.add_argument('--input-tokens',type=int,default=131072)

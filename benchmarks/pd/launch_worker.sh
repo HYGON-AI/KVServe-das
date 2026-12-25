@@ -19,20 +19,23 @@ if [[ $profile == mixhq-qsa-pipeline || $profile == mixhq-qsa-local || $profile 
   max_prefill=${QWEN_BENCH_MAX_PREFILL:-16384}
   mem_fraction=${QWEN_BENCH_PREFILL_MEM_FRACTION:-0.80}
 fi
-port=40202
-ip=12.6.14.38
+interface=${KVSERVE_PD_INTERFACE:-ib0}
 case "$role" in
   prefill) card_pair="${KVSERVE_PHYSICAL_CARDS:?}"; port="${KVSERVE_PORT:?}"; ip="${KVSERVE_PD_PREFILL_IP:?}" ;;
   decode) pipeline=off; card_pair="${KVSERVE_PD_DECODE_CARDS:?}"; numa=(0 3); port=$((KVSERVE_PORT+1)); ip="${KVSERVE_PD_DECODE_IP:?}" ;;
   *) exit 2 ;;
 esac
+no_proxy=127.0.0.1,localhost
+for peer_ip in "${KVSERVE_PD_PREFILL_IP:-}" "${KVSERVE_PD_DECODE_IP:-}"; do
+  [[ -z "$peer_ip" ]] || no_proxy+=",$peer_ip"
+done
 if [[ $role == decode && $tp == 8 ]]; then mem_fraction=0.80; fi
 if [[ -n "${KVSERVE_PD_NUMA:-}" ]];then read -ra numa <<< "${KVSERVE_PD_NUMA//,/ }";fi
 if [[ ( $role == prefill && $card_pair != 6,7 ) || ( $role == decode && $card_pair != 0,1 ) ]];then
  [[ -n "${KVSERVE_PD_NUMA:-}" ]] || { echo 'Changed P/D cards require explicit KVSERVE_PD_NUMA topology mapping' >&2;exit 2; }
 fi
 if [[ "${KVSERVE_PLAN_ONLY:-0}" != 1 ]];then
-test -n "$(ip -o -4 addr show dev ib0 | awk -v target="$ip" '$4 ~ ("^" target "/")')"
+test -n "$(ip -o -4 addr show dev "$interface" | awk -v target="$ip" 'split($4, address, "/") && address[1] == target')"
 if [[ $ib == \{* ]]; then
  mapfile -t rails < <(python3 -c 'import json,sys; print(*sorted(set(json.loads(sys.argv[1]).values())), sep="\n")' "$ib")
 else
@@ -352,5 +355,5 @@ if [[ $role == prefill && ${KVSERVE_PD_PREFIX_HIT:-0} == 1 ]];then
    cache_args+=(--max-mamba-cache-size "${KVSERVE_PD_MAMBA_SLOTS:-120}")
  fi
 fi
-cmd=(docker run --init --rm --pull=never --name "$name" --label "scnet.role=${KVSERVE_ROLE:?}" --label "kvserve.run=${KVSERVE_RUN_TAG:?}" --network host --ipc host   --group-add video --cap-add IPC_LOCK --ulimit memlock=-1:-1 --ulimit stack=67108864   --device /dev/kfd --device /dev/mkfd --device /dev/dri --device /dev/infiniband   --security-opt seccomp=unconfined   -v /opt/hyhal:/opt/hyhal:ro -v /usr/local/hyhal:/usr/local/hyhal:ro   -v "$model:/model:ro" -v "$PWD:/capture:ro"    -e "ROCR_VISIBLE_DEVICES=$card_pair" -e "HIP_VISIBLE_DEVICES=$visible" -e "CUDA_VISIBLE_DEVICES=$visible"   -e "SGLANG_HOST_IP=$ip" -e "NO_PROXY=127.0.0.1,localhost,12.6.14.38,12.6.14.39"   -e HF_HUB_OFFLINE=1 -e TRANSFORMERS_OFFLINE=1 -e PYTHONUNBUFFERED=1 -e OMP_NUM_THREADS=4   -e NCCL_SOCKET_IFNAME=ib0   -e SGLANG_USE_LIGHTOP=1 -e SGLANG_USE_FUSED_TOPK_SOFTMAX=1 -e SGLANG_USE_CAUSAL_CONV1D=1   -e SGLANG_USE_AITER_LINEAR_ATTN=1 -e SGLANG_USE_AITER_AR=1 -e W8A8_SUPPORT_METHODS=3   -e SGLANG_W4A8_TPMOE_BACKEND=aiter -e SGLANG_FORCE_AITER_MOE_C=1   -e SGLANG_ROCM_USE_AITER_MOE=0 -e SGLANG_DP_USE_GATHERV=1 -e SGLANG_ENABLE_DP_GATHER_INT8=1   -e SGLANG_PLE_ETP_REDUCE_SCATTER=1   "${ple[@]}" "${extra[@]}" --entrypoint python3 "$image" -u -m sglang.launch_server   --model-path /model --host "$ip" --port "$port" --trust-remote-code   --quantization slimquant_w4a8_marlin --tp-size "$tp" --dp-size 1 --ep-size "$tp"   --moe-runner-backend triton --dtype bfloat16   --attention-backend fa3 --mem-fraction-static "$mem_fraction" --context-length "${KVSERVE_PD_CONTEXT_LENGTH:-24576}"   --chunked-prefill-size "$chunked_prefill" --max-prefill-tokens "$max_prefill" --enable-request-time-stats-logging --max-running-requests "${QWEN_4K_MAX_RUNNING:-20}" --page-size 64   --kv-cache-dtype fp8_e5m2 "${graph_args[@]}" "${cache_args[@]}"   --skip-server-warmup --ple-offload-embedding --numa-node "${numa[@]}" "${pd_args[@]}" "${batch_args[@]}")
+cmd=(docker run --init --rm --pull=never --name "$name" --label "scnet.role=${KVSERVE_ROLE:?}" --label "kvserve.run=${KVSERVE_RUN_TAG:?}" --network host --ipc host   --group-add video --cap-add IPC_LOCK --ulimit memlock=-1:-1 --ulimit stack=67108864   --device /dev/kfd --device /dev/mkfd --device /dev/dri --device /dev/infiniband   --security-opt seccomp=unconfined   -v /opt/hyhal:/opt/hyhal:ro -v /usr/local/hyhal:/usr/local/hyhal:ro   -v "$model:/model:ro" -v "$PWD:/capture:ro"    -e "ROCR_VISIBLE_DEVICES=$card_pair" -e "HIP_VISIBLE_DEVICES=$visible" -e "CUDA_VISIBLE_DEVICES=$visible"   -e "SGLANG_HOST_IP=$ip" -e "NO_PROXY=$no_proxy"   -e HF_HUB_OFFLINE=1 -e TRANSFORMERS_OFFLINE=1 -e PYTHONUNBUFFERED=1 -e OMP_NUM_THREADS=4   -e "NCCL_SOCKET_IFNAME=$interface"   -e SGLANG_USE_LIGHTOP=1 -e SGLANG_USE_FUSED_TOPK_SOFTMAX=1 -e SGLANG_USE_CAUSAL_CONV1D=1   -e SGLANG_USE_AITER_LINEAR_ATTN=1 -e SGLANG_USE_AITER_AR=1 -e W8A8_SUPPORT_METHODS=3   -e SGLANG_W4A8_TPMOE_BACKEND=aiter -e SGLANG_FORCE_AITER_MOE_C=1   -e SGLANG_ROCM_USE_AITER_MOE=0 -e SGLANG_DP_USE_GATHERV=1 -e SGLANG_ENABLE_DP_GATHER_INT8=1   -e SGLANG_PLE_ETP_REDUCE_SCATTER=1   "${ple[@]}" "${extra[@]}" --entrypoint python3 "$image" -u -m sglang.launch_server   --model-path /model --host "$ip" --port "$port" --trust-remote-code   --quantization slimquant_w4a8_marlin --tp-size "$tp" --dp-size 1 --ep-size "$tp"   --moe-runner-backend triton --dtype bfloat16   --attention-backend fa3 --mem-fraction-static "$mem_fraction" --context-length "${KVSERVE_PD_CONTEXT_LENGTH:-24576}"   --chunked-prefill-size "$chunked_prefill" --max-prefill-tokens "$max_prefill" --enable-request-time-stats-logging --max-running-requests "${QWEN_4K_MAX_RUNNING:-20}" --page-size 64   --kv-cache-dtype fp8_e5m2 "${graph_args[@]}" "${cache_args[@]}"   --skip-server-warmup --ple-offload-embedding --numa-node "${numa[@]}" "${pd_args[@]}" "${batch_args[@]}")
 if [[ "${KVSERVE_PLAN_ONLY:-0}" == 1 ]];then python3 -c 'import json,sys;print(json.dumps(sys.argv[1:]))' "${cmd[@]}";else "${cmd[@]}" > "$profile-$role.log" 2>&1 & wait "$!";fi

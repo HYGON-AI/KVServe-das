@@ -51,7 +51,7 @@ def arguments(c):
                  '--pd-ib', c.get('pd_ib', 'shca_0'), '--pd-warmups', str(c.get('pd_warmups', 3)), '--decode-node', c['decode_node'],
                  '--decode-cards', c['decode_cards'], '--prefill-numa', c['prefill_numa'],
                  '--decode-numa', c['decode_numa'], '--prefill-ip', c['prefill_ip'],
-                 '--decode-ip', c['decode_ip']]
+                 '--decode-ip', c['decode_ip'], '--pd-interface', c.get('pd_interface', 'ib0')]
         if c['arm'] == 'kvserve':
             argv += ['--pd-lc-submit', 'bulk', '--pd-lc-frame-pages', str(c.get('pd_frame_pages', 256))]
     else:
@@ -60,6 +60,8 @@ def arguments(c):
             argv += ['--cpu-gib', str(c.get('rank_cpu_gib') or 16)]
         if c.get('store_ip'):
             argv += ['--store-ip', c['store_ip']]
+        if c.get('store_interface'):
+            argv += ['--store-interface', c['store_interface']]
     return argv
 
 
@@ -70,6 +72,8 @@ def prepare_pd(c, r):
                 'prefill_numa','decode_numa','prefill_ip','decode_ip')}
     topology.update(port=a.port, pd_tp=a.pd_tp, pd_ib=a.pd_ib,
                     pd_warmups=a.pd_warmups, pd_frame_pages=a.pd_lc_frame_pages)
+    if c.get('pd_interface'):
+        topology['pd_interface'] = a.pd_interface
     existing = Path(c['workdir'])/'PLAN.json'
     if existing.is_file():
         # A shared work directory was already materialized by the P controller.
@@ -83,7 +87,10 @@ def prepare_pd(c, r):
         assert plan.get('test_group') == c['test_group']
         if c['arm'] == 'kvserve':
             assert plan.get('pd_codec_profile', 'legacy') == c.get('pd_codec_profile', 'legacy')
-        assert plan.get('launch_topology') == topology, 'Existing work has different nodes/cards/network/NUMA'
+        previous_topology = dict(plan.get('launch_topology') or {})
+        if 'pd_interface' in topology:
+            previous_topology.setdefault('pd_interface', 'ib0')
+        assert previous_topology == topology, 'Existing work has different nodes/cards/network/NUMA'
         return a, existing.parent, plan
     w, plan = rt.prepare(a, pd_profile=c.get('pd_codec_profile', 'legacy'))
     if c['arm'] == 'raw':
@@ -218,6 +225,14 @@ def prepare_store_runtime(w, plan, window, profile='legacy'):
             assert parent.count(binding) == 1, binding
         plan['fp8_store_source_sha256'] = dict(plan['fp8_store_runtime_sha256'])
         plan['fp8_store_runtime_sha256']['overlay/parent_completed.py'] = rt.digest(p)
+        plan['fp8_store_runtime_materialization'] = {
+            'overlay/parent_completed.py': {
+                'source': 'kvserve/adapters/store/ssd_state_first/parent_completed.py',
+                'steps': ['benchmarks/common/retained/apply_lc_ple.py',
+                          'benchmarks/common/retained/apply_lc_ingress100.py'],
+                'reason': 'Install lossless PLE state bindings and the LC ingress hook in the isolated runtime.',
+            },
+        }
     plan['env']['KVSERVE_LC_INGRESS_WAIT_MS'] = str(window)
     rt.write(w/'PLAN.json', plan)
     m = rt.read(w/'LC_BURST_COMPAT.json')
@@ -258,7 +273,7 @@ def run_store_kvserve(c, materialize_only=False):
         return
     r.execute_store(a, w, plan)
     checks = []
-    evidence = w/('evidence-zedong-q38-lcfull-'+c['tag'])
+    evidence = w/('evidence-kvserve-q38-lcfull-'+c['tag'])
     if profile != 'legacy':
         from store_updates import qualify
         qualify(w, evidence)
@@ -282,8 +297,9 @@ def run_store_raw(c):
     options = {'rounds': c['rounds']}
     if c.get('store_tp',4)==8:
         options.update(tp=8, length=c['length'], graph=c['graph'])
-        if c.get('store_ip'):
-            options['store_ip'] = c['store_ip']
+    for key in ('store_ip', 'store_interface'):
+        if c.get(key):
+            options[key] = c[key]
     raw_store_case.run(c['scene'], c['concurrency'], **options)
     w = Path(c['workdir'])
     plan = rt.read(w/'PLAN.json')
@@ -313,7 +329,9 @@ def main():
                     'ssd' if c['scene'] == 'ssd_l3' else 'cpu', '--concurrency', str(c['concurrency']),
                     '--tag', c['tag'], '--tp', str(c.get('store_tp',4)),
                     '--length', str(c['length']), '--graph', c['graph'],
-                    '--host', c.get('store_ip') or rt.STORE_HOSTS['f14r2n18'], '--plan'], check=True)
+                    '--host', c.get('store_ip') or '192.0.2.11',
+                    '--interface', c.get('store_interface') or os.environ.get('KVSERVE_STORE_INTERFACE', 'eno1'),
+                    '--plan'], check=True)
                 rt.write(w/'PREPARED_ONLY.json', dict(gpu_benchmark_started=False))
             else:
                 run_store_raw(c)

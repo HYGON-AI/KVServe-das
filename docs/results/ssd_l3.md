@@ -4,7 +4,7 @@
 
 ## 条件
 
-- 单节点 f14r2n18，物理 4–7 号卡，TP4/EP4、DP1。0–3 号卡有其他任务，主机 CPU、内存和存储等资源仍共享，不能视作独占节点结果。
+- 单节点 node-a.example，物理 4–7 号卡，TP4/EP4、DP1。0–3 号卡有其他任务，主机 CPU、内存和存储等资源仍共享，不能视作独占节点结果。
 - 旧 HCU SGLang 镜像 `sha256:461f8146292d3ca327f0b44350cbe2f29650783d2fa4b1d9179b21fc8a190ec5`。
 - 模型 Qwen3.8-Flash-Next-w4a8-slimquant-ngram-int8-mtp。
 - 本地 SSD / Mooncake L3 直通恢复。两路都开启 Prefill breakable graph 和非推测 Decode breakable graph。

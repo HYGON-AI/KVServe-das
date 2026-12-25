@@ -1,5 +1,5 @@
 {
-  "node": "f14r2n19",
+  "node": "node-b.example",
   "physical_hcu": 4,
   "image": "sha256:57a6e53c35fa6d82760d4d7eeee704a6016040866ebd8ab7a499a23dc85096a2",
   "mode": "ingress-scan-broadcast-tail",

@@ -157,7 +157,7 @@ __device__ __forceinline__ float store_scale(
 // Existing BF16 affine coefficients allow reuse of the FP32 reciprocal.
 __device__ __forceinline__ uint8_t code(float value,float lo,float inverse,int levels) {
     const float ratio=bf_round(bf_round(value-lo)*inverse);
-    return static_cast<uint8_t>(min(levels,max(0,__float2int_rn(ratio))));
+    return static_cast<uint8_t>(min(min(levels,255),max(0,__float2int_rn(ratio))));
 }
 
 template<class F,int... Indices>
@@ -334,7 +334,7 @@ extern "C" int qwen_pack(const int64_t* pointers,const int64_t* pages,
         const uint16_t* signs,const int* precision,const uint16_t* lookup,
         uint8_t* codes,uint16_t* minimum,uint16_t* scales,
         int layers,int groups,int key,int channel_major,hipStream_t stream) {
-    if (layers!=12 || groups<=0 || groups>80) return -1;
+    if (layers!=12 || groups<=0 || groups>80 || !precision) return -1;
     const int tiles=layers*groups;
     const QuantPart q{pointers,precision,codes,minimum,scales};
     if (key && channel_major)

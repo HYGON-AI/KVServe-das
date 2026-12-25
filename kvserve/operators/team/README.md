@@ -25,25 +25,28 @@
 ## 执行（SCNet 登录节点）
 
 ```bash
-# 首次克隆仓库后，复用已有 Slurm 作业的 f14r2n18 / 物理 HCU4
-srun --jobid=983290 -N1 -n1 -c4 --overlap --exact -w f14r2n18 \
+# 使用 Slurm 作业中的第一个节点和物理 HCU4
+: "${SLURM_JOB_ID:?Set the Slurm allocation ID}"
+mapfile -t NODES < <(scontrol show hostnames "$(squeue --noheader --jobs "$SLURM_JOB_ID" --format '%N')")
+PREFILL_NODE=${PREFILL_NODE:-${NODES[0]:?No node in this allocation}}
+srun --jobid="$SLURM_JOB_ID" -N1 -n1 -c4 --overlap --exact -w "$PREFILL_NODE" \
   bash "$PWD/vllm028/prepare.sh" </dev/null
 
 # 快速验证：每组 8 预热 + 8 测量请求。此结果不是正式性能加速比
-srun --jobid=983290 -N1 -n1 -c16 --overlap --exact -w f14r2n18 \
+srun --jobid="$SLURM_JOB_ID" -N1 -n1 -c16 --overlap --exact -w "$PREFILL_NODE" \
   bash "$PWD/store/run.sh" arm ssd-int4 smoke-ssd-01 8 --smoke </dev/null
-srun --jobid=983290 -N1 -n1 -c16 --overlap --exact -w f14r2n18 \
+srun --jobid="$SLURM_JOB_ID" -N1 -n1 -c16 --overlap --exact -w "$PREFILL_NODE" \
   bash "$PWD/store/run.sh" arm hbm-int4 smoke-hbm-01 8 --smoke </dev/null
 
 # 正式配对回放：raw、融合 INT4、Hadamard+MixHQ+BitPack4，逐臂冷启动
-srun --jobid=983290 -N1 -n1 -c16 --overlap --exact -w f14r2n18 \
+srun --jobid="$SLURM_JOB_ID" -N1 -n1 -c16 --overlap --exact -w "$PREFILL_NODE" \
   bash "$PWD/store/run.sh" benchmark ssd ssd-study-01 8 </dev/null
 bash store/run.sh compare ssd ssd-study-01
-srun --jobid=983290 -N1 -n1 -c16 --overlap --exact -w f14r2n18 \
+srun --jobid="$SLURM_JOB_ID" -N1 -n1 -c16 --overlap --exact -w "$PREFILL_NODE" \
   bash "$PWD/store/run.sh" benchmark hbm hbm-study-01 8 </dev/null
 bash store/run.sh compare hbm hbm-study-01
 
-# P/D Connector 的组合 codec 单独端到端验证（node18/19 HCU5）
+# P/D Connector 的组合 codec 单独端到端验证（两节点各用 HCU5）
 bash tests/run_pd_smoke.sh mixhq4 pd-mixhq-01
 ```
 
@@ -99,24 +102,28 @@ INT4 使用每 128 个 BF16 值 64 B 码流、4 B FP32 scale，固定页 payload
 
 基础版本是 SCNet 的 vLLM 0.28.1+das.77acaf6.dtk2604。P/D 延续 PR #61085 的 runtime/connector 职责划分，使用对旧版 HCU 源文件做 SHA-256 检查的挂载补丁。vLLM 主 PR 后续需单独接入该 profile。两种路径的 GPU/主机缓冲各自持有。
 
-先把包解压到可写目录，从登录节点进入该目录。确认使用原有作业、实验端口和目标卡空闲。当前 Store 固定在 node18 的 HCU4，P/D 使用两节点的 HCU5。以下命令使用运行方自己的 tag。
+把包解压到可写目录，从登录节点进入该目录。确认作业内的端口和目标卡空闲。Store 使用执行节点的 HCU4，P/D 使用两节点各自的 HCU5。先在当前 shell 选择 Slurm 节点，再用独立的测试 tag 启动。
 
 ```bash
-srun --jobid=983290 -N1 -n1 -c1 -w f14r2n18 --overlap --exact \
+: "${SLURM_JOB_ID:?Set the Slurm allocation ID}"
+mapfile -t NODES < <(scontrol show hostnames "$(squeue --noheader --jobs "$SLURM_JOB_ID" --format '%N')")
+PREFILL_NODE=${PREFILL_NODE:-${NODES[0]:?A Prefill node is required}}
+DECODE_NODE=${DECODE_NODE:-${NODES[1]:?A Decode node is required}}
+srun --jobid="$SLURM_JOB_ID" -N1 -n1 -c1 -w "$PREFILL_NODE" --overlap --exact \
   bash "$PWD/vllm028/prepare.sh" </dev/null
 
 # Store int4 arm，脚本负责停止本次启动的 Store 服务
-srun --jobid=983290 -N1 -n1 -c8 -w f14r2n18 --overlap --exact \
+srun --jobid="$SLURM_JOB_ID" -N1 -n1 -c8 -w "$PREFILL_NODE" --overlap --exact \
   bash "$PWD/store/run.sh" arm store-int4 test-store-01 8 </dev/null
 python3 vllm028/check_store.py store test-store-01
 
 # P/D 在两个终端分别启动，等待两个 /health
-srun --jobid=983290 -N1 -n1 -c4 -w f14r2n18 --overlap --exact \
+srun --jobid="$SLURM_JOB_ID" -N1 -n1 -c4 -w "$PREFILL_NODE" --overlap --exact \
   bash "$PWD/vllm028/launch_pd.sh" prefill test-pd-01 int4 </dev/null
-srun --jobid=983290 -N1 -n1 -c4 -w f14r2n19 --overlap --exact \
+srun --jobid="$SLURM_JOB_ID" -N1 -n1 -c4 -w "$DECODE_NODE" --overlap --exact \
   bash "$PWD/vllm028/launch_pd.sh" decode test-pd-01 int4 </dev/null
-python3 vllm028/check_pd.py http://f14r2n18:18660 http://f14r2n19:18661 \
-  http://f14r2n18:19660 run/test-pd-01/results.json
+python3 vllm028/check_pd.py "http://$PREFILL_NODE:18660" "http://$DECODE_NODE:18661" \
+  "http://$PREFILL_NODE:19660" run/test-pd-01/results.json
 ```
 
 保存两端 Docker 日志到 P/D 运行目录后，运行 `verify_pd_logs.py results.json prefill.log decode.log`，逐请求核对压缩发送与恢复。结束时只停止 `codex-kvsruntime-<tag>-prefill/decode` 这两个测试容器，保留 Slurm 作业。`prepare.sh` 会校验 `KVSERVE_STORE_HANDOFF_DIR` 中的 Store 交接包（默认为 `${KVSERVE_SHARED_DIR:-/srv/kvserve}/vllm-performance-dependencies`）并在工作副本生成适配器。该包提供已有的 Store 和复测脚本，实际压缩从当前版本的 `src/` 加载。模型和镜像使用 SCNet 已有版本。

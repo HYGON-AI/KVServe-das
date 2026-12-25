@@ -35,11 +35,9 @@ def parse():
     p.add_argument('--force-cpu-restore',action='store_true',help='Smoke only: flush active HBM after preparing history, preserving CPU cache.')
     p.add_argument('--prefill-buckets')
     p.add_argument('--job-id',default=os.environ.get('SLURM_JOB_ID'))
-    p.add_argument('--node',default='f14r2n18');p.add_argument('--decode-node',default='f14r2n19')
+    rt.add_topology_arguments(p)
     p.add_argument('--cards',default='4,5,6,7');p.add_argument('--decode-cards',default='0,1')
     p.add_argument('--prefill-numa');p.add_argument('--decode-numa')
-    p.add_argument('--prefill-ip',default='12.6.14.38');p.add_argument('--decode-ip',default='12.6.14.39')
-    p.add_argument('--store-ip',default='10.6.14.38')
     p.add_argument('--port',type=int,default=18978)
     p.add_argument('--model',default=rt.MODEL)
     p.add_argument('--tag',default='ku-'+time.strftime('%Y%m%d-%H%M%S'))
@@ -100,6 +98,10 @@ def parse():
         try:values=[int(x) for x in cards.split(',')]
         except ValueError:p.error('cards must be comma-separated integers')
         if len(values)!=count or len(set(values))!=count or any(v not in range(8) for v in values):p.error('Invalid card topology')
+    try:
+        rt.resolve_topology(a, pd=a.scene=='pd')
+    except (ValueError,OSError,subprocess.SubprocessError) as exc:
+        p.error(f'Cannot resolve deployment topology: {exc}')
     return a
 
 def srun(a,node,cmd):return ['srun','--jobid='+a.job_id,'--overlap','--exact','--cpu-bind=none','--input=none','-N1','-n1','-c8','-w',node,*map(str,cmd)]
@@ -107,7 +109,7 @@ def srun(a,node,cmd):return ['srun','--jobid='+a.job_id,'--overlap','--exact','-
 def execute_store(a,work,plan):
     env=rt.environment(plan);env['KVSERVE_RELEASE_COMMON']=str(rt.ROOT/'benchmarks/common')
     store_profile = 'composed' if a.arm == 'kvserve' else a.arm
-    model='zedong-q38-lcfull-'+a.tag;master='kvserve-unified-master-'+a.tag
+    model='kvserve-q38-lcfull-'+a.tag;master='kvserve-unified-master-'+a.tag
     for name in (model,master):
         if subprocess.run(['docker','inspect',name],capture_output=True).returncode==0:raise RuntimeError('Container name already exists: '+name)
     control=work/('control-'+a.tag);control.mkdir(exist_ok=False)
@@ -173,7 +175,7 @@ def main(a=None):
     if a.arm=='raw':raise SystemExit('Retired RAW entry: use benchmarks/run.py or the three scene run.sh scripts; no fallback to optimized RAW.')
     if a.execute and not a.job_id:raise SystemExit('--job-id or SLURM_JOB_ID is required for execution')
     if a.execute and a.scene!='pd' and not a.on_node:
-        argv=sys.argv[1:]+['--on-node']
+        argv=sys.argv[1:]+['--node',a.node,'--store-ip',a.store_ip,'--store-interface',a.store_interface,'--on-node']
         os.execvp('srun',srun(a,a.node,['python3',Path(__file__).resolve(),*argv]))
     # A missing job is harmless for offline planning and is visible in the plan.
     a.job_id=a.job_id or 'SET_JOB_ID'

@@ -1,7 +1,7 @@
 {
   "scene": "pd",
   "tag": "pd127-64k-lc-c8",
-  "workdir": "/public/home/zedong_liu/scnet-workbench/release-pd64k-20261128/formal-lc-c8",
+  "workdir": "/work/kvserve/scnet-workbench/release-pd64k-20261128/formal-lc-c8",
   "role": "kvserve-unified-20261126",
   "image": "sha256:461f8146292d3ca327f0b44350cbe2f29650783d2fa4b1d9179b21fc8a190ec5",
   "model": "/srv/kvserve/models/Qwen3.8-Flash-Next-w4a8-slimquant-ngram-int8-mtp",
@@ -13,10 +13,10 @@
   "output": 8,
   "concurrency": 8,
   "rounds": 3,
-  "job_id": "983290",
+  "job_id": "100001",
   "nodes": [
-    "f14r2n18",
-    "f14r2n19"
+    "node-a.example",
+    "node-b.example"
   ],
   "physical_cards": [
     "0,1",
@@ -35,10 +35,10 @@
   "env": {
     "KVOPT_VARIANT": "graph",
     "KVSERVE_PREFILL_GRAPH": "0",
-    "KVSERVE_JOB_ID": "983290",
+    "KVSERVE_JOB_ID": "100001",
     "KVSERVE_ROLE": "kvserve-unified-20261126",
     "KVSERVE_PORT": "40332",
-    "KVSERVE_BENEFIT_NODE": "f14r2n18",
+    "KVSERVE_BENEFIT_NODE": "node-a.example",
     "KVSERVE_PHYSICAL_CARDS": "0,1",
     "KVSERVE_NODE_RANK": "0",
     "KVSERVE_PREFIX_TOKENS": "65536",
@@ -57,7 +57,7 @@
     "KVSERVE_SSD_KV_WIDTH": "32",
     "KVSERVE_SSD_READERS": "2",
     "KVSERVE_NUMA_TRANSPORT": "local",
-    "KVSERVE_MC_MASTER_HOST": "10.6.14.38",
+    "KVSERVE_MC_MASTER_HOST": "198.51.100.11",
     "KVSERVE_MODEL_PATH": "/srv/kvserve/models/Qwen3.8-Flash-Next-w4a8-slimquant-ngram-int8-mtp",
     "KVSERVE_CACHE_TIER": "ssd",
     "QWEN_TEST_DECODE_NORMAL": "1",
@@ -87,10 +87,10 @@
     "QWEN_BENCH_PREFILL_MEM_FRACTION": "0.65",
     "QWEN_BENCH_FRAME_MIB": "98",
     "QWEN_BENCH_PIPELINE": "on",
-    "KVSERVE_PD_PREFILL_IP": "12.6.14.38",
-    "KVSERVE_PD_DECODE_IP": "12.6.14.39",
-    "KVSERVE_PD_PREFILL_URL": "http://12.6.14.38:40332",
-    "KVSERVE_PD_DECODE_URL": "http://12.6.14.39:40333",
+    "KVSERVE_PD_PREFILL_IP": "192.0.2.11",
+    "KVSERVE_PD_DECODE_IP": "192.0.2.12",
+    "KVSERVE_PD_PREFILL_URL": "http://192.0.2.11:40332",
+    "KVSERVE_PD_DECODE_URL": "http://192.0.2.12:40333",
     "KVSERVE_PD_BOOTSTRAP_PORT": "40334",
     "KVSERVE_PD_DECODE_CARDS": "0,1",
     "KVSERVE_PD_REQUESTS": "8",
@@ -111,8 +111,8 @@
   "commands": {
     "server": [
       "bash",
-      "/public/home/zedong_liu/scnet-workbench/release-pd64k-20261128/formal-lc-c8/worker.sh",
-      "/public/home/zedong_liu/scnet-workbench/release-pd64k-20261128/formal-lc-c8",
+      "/work/kvserve/scnet-workbench/release-pd64k-20261128/formal-lc-c8/worker.sh",
+      "/work/kvserve/scnet-workbench/release-pd64k-20261128/formal-lc-c8",
       "mixhq-qsa-frame48"
     ]
   }

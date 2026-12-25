@@ -24,7 +24,7 @@ def reference(codec,rows):
             span=torch.maximum(rounded(hi-lo),torch.tensor(1e-5,device=data.device,dtype=torch.bfloat16).float())
             scale=rounded(span/(levels[:,None,None]-1))
         q=rounded(rounded(x-lo)/scale).round().clamp_min(0)
-        q=torch.minimum(q,levels.reshape((12,)+(1,)*(q.ndim-1)))
+        q=torch.minimum(q,levels.reshape((12,)+(1,)*(q.ndim-1))).clamp_max(255)
         dequant=rounded(rounded(q*scale)+lo).reshape(12,padded*64,256)
         restored=rounded(had(dequant)*(.0625*codec.signs.float()[:,None,:])).reshape(12,padded,64,256)
         out.append(restored[:,:len(rows)].clamp(-57344,57344).to(torch.float8_e5m2).view(torch.uint8));codes.append(q.reshape(-1).to(torch.uint8));stats.append((lo.reshape(-1).to(torch.bfloat16),scale.reshape(-1).to(torch.bfloat16)))

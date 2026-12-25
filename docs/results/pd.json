@@ -3,8 +3,8 @@
   "sglang": "HCU SGLang 0.5.18",
   "image": "sha256:461f8146292d3ca327f0b44350cbe2f29650783d2fa4b1d9179b21fc8a190ec5",
   "cards": {
-    "prefill": "f14r2n18 HCU6,7",
-    "decode": "f14r2n19 HCU0,1"
+    "prefill": "node-a.example HCU6,7",
+    "decode": "node-b.example HCU0,1"
   },
   "context_limit": 24576,
   "prefill_token_budget": 32768,
@@ -8319,10 +8319,10 @@
     "prefill-tune/candidate.py": "8eaff2fe953ce41bd033e14616f0318294d28b16e01d053f19da811d24d02535",
     "hc-control/mode.json": "3dd977398bae58a070449f174c8f6281c5cba84d840b58a46584256710071cd0"
   },
-  "remote_directory": "/public/home/zedong_liu/scnet-workbench/deploy-qwen/sglang-0518-crossnode-tp4-20261111/qwen-hotpotqa-tp2-20261116-qkl2-length-sweep",
+  "remote_directory": "/work/kvserve/scnet-workbench/deploy-qwen/sglang-0518-crossnode-tp4-20261111/qwen-hotpotqa-tp2-20261116-qkl2-length-sweep",
   "cleanup": {
     "benchmark_containers_removed": true,
-    "f14r2n18": {
+    "node-a.example": {
       "0": 21,
       "1": 21,
       "2": 21,
@@ -8332,7 +8332,7 @@
       "6": 0,
       "7": 0
     },
-    "f14r2n19": {
+    "node-b.example": {
       "0": 0,
       "1": 0,
       "2": 0,

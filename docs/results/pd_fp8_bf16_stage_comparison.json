@@ -1,5 +1,5 @@
 {
-  "node": "f14r2n19",
+  "node": "node-b.example",
   "physical_hcu": 2,
   "profiler": "PyTorch ROCm",
   "samples": 48,

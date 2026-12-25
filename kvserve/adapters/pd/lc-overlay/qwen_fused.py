@@ -26,7 +26,12 @@ class FusedMixHQ:
             part: torch.tensor([view.data_ptr() for view in views], dtype=torch.int64, device=device)
             for part, views in frames.views.items()
         }
-        self.levels = {part: levels.to(torch.int32).contiguous() for part, levels in frames.levels.items()}
+        self.levels = {}
+        for part, levels in frames.levels.items():
+            table = levels.to(torch.int32).contiguous()
+            if table.numel() != frames.count or torch.any((table < 2) | (table > 256) | (table != levels)).item():
+                raise ValueError("Qwen fused precision requires one integer level count in [2, 256] per layer")
+            self.levels[part] = table
         self.fp8_bf16 = (torch.arange(256, device=device, dtype=torch.int16).to(torch.uint8)
                         .view(torch.float8_e5m2).to(torch.bfloat16))
         limit = torch.finfo(torch.float8_e5m2).max

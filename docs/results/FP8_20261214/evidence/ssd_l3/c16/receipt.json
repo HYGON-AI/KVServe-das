@@ -1,0 +1,238 @@
+{
+  "configuration": {
+    "scene": "ssd_l3",
+    "length": 65536,
+    "output": 16,
+    "physical_cards": [
+      "4,5,6,7"
+    ],
+    "nodes": [
+      "node-a.example"
+    ],
+    "test_group": "kvserve",
+    "runtime_arm": "lc",
+    "graph_requested": {
+      "prefill": false,
+      "decode": true
+    },
+    "image": "sha256:461f8146292d3ca327f0b44350cbe2f29650783d2fa4b1d9179b21fc8a190ec5",
+    "store_profile": "fp8-1214-split",
+    "fp8_store_runtime_sha256": {
+      "native/libstore-r40.so": "28dcdc6056312d2bdc8cc6fb24974192f5d11e88cf12b860991d6cc25221bf39",
+      "overlay/r40table.bin": "45af28c7ba78072ccb9baf557517d618c8ef1b9ab6875f4737425d9cba0aa3c0",
+      "overlay/fp8_headmix_reference117.py": "3ee2c10ebcdbc0ab5e39e4d9384df481a75f3cf99d59e66b9bcfb683e33f356d",
+      "overlay/selected153-env.json": "f70883692348dc3bae2f909ee48c9e2441ad7a82e26f2855b481289f4e0a2176",
+      "overlay/storage_selected153.py": "f5691fa4be5721f4e287f6303934184857504e9e9463fe02344b3c3c600c9913",
+      "store_model/fused_moe_c_decode.py": "6d7ad8f1323036fc5d2dbd4b9331687d409f599496fade41374465f1856e8404",
+      "store_model/hc_mix_triton_split.py": "e032df1774295cfef717dcc1b8e2b945753855a9afdaa631dc988f88ff11c25b",
+      "store_model/hc_split_candidate.py": "de18d0b81e0f334fe503c1291c36b0fa46efa7c2f167fec9619fdccdeadb57ac",
+      "store_model/slimquant_w4a8_marlin.py": "4f2a0102370812a744219efb12c20ce95a33cd8480904b428ba80f37004492a6",
+      "store_model/qsa_decode_hcu.py": "969cf90877102aef190b3b1c0e4113c0d81f99b16bf052ab0c7558d7efc06689",
+      "store_model/qwen_sparse_attn_backend.py": "8111cfc5e18279585f1e4dcfc6590049b332cfb72584f09070d9e652432031bb",
+      "store_model/qsa_indexer_hcu.py": "2703027b063938639fdea1951c057f7bac1da2268ff4348796098c29eca67d77",
+      "store_model/slimquant_w4a8.py": "55ddd0c75704a76a8bd65adf34a190405ed52d4feb92cfc827dd413518eae1d3",
+      "store_model/gemv28.so": "fedf72b933afc8bb34b2dd69c7afc47ba64fc01b89844446c86c307f7d71d67a",
+      "store_model/g44.so": "aaffc857cce629633d64494c5ff033e610e92f2a7a1b14a7a324a1e2935f13f4",
+      "store_model/g46.so": "ecb6e26abde32df9b6155b6598bdbcd4f788af71d8364bf5a77edfaef9ac7799",
+      "store_model/kvserve_fp8_history.py": "ed391c8346fc38ec5ecff8eba767b9b2613f6c45bdafbb1d2e54840451ff882d",
+      "store_model/libcache-nd.so": "dbd787c58ceb36a3fe57fe77974635c121426383c30d2f02f8d2ffaf515b2c1b",
+      "overlay/grouped_storage_io.py": "dc28171e162487712ffb67dc5c77db457d62ddd879386b81a9f4b02fee56fd53",
+      "overlay/native_mooncake_io.py": "bfa716000397851eeb58b4df1e31ed1f140b59d9fddfe0ea546c7a3cf5bb2d84",
+      "store_model/libpage-rows.so": "2d9ec089362f9662ed3df0709e95af976f37a5c5482b54bbbfa4d582bd9b7dda",
+      "overlay/idx_rows.py": "0036fea6dac701227c72f3a43b49070fb2ad6e4742e07388c8d945e6c9815d25",
+      "overlay/native_l3_linker.py": "825c7daaf7f2ed59609df51a3456e3d936ebf326a36242dba391297c70b66453",
+      "overlay/parent_completed.py": "7a959dc65633075253d3e8b8f77fd46ee822751ffd624e3cf08c79353461fdea",
+      "overlay/native_restore_pipeline.py": "aa2d433c7064b63171bbfa736d76d36babdefc3f91d3f1c5ff4e5dd11ec1ec1b",
+      "overlay/compact_indices.py": "2c3069f0202e0796f9069e7fd3dc2937b9db5875ee1f027c999f5e995ea34bf7"
+    },
+    "lc_ingress_ms": 100,
+    "lc_ingress_sha256": "c7e1031c5bcf7e6380dc11746412d23a4e0f818618fa9ec15ad14e1999742bda",
+    "lc_ingress_path": "benchmarks/common/retained/lc_ingress100.py",
+    "fp8_store_source_sha256": {
+      "native/libstore-r40.so": "28dcdc6056312d2bdc8cc6fb24974192f5d11e88cf12b860991d6cc25221bf39",
+      "overlay/r40table.bin": "45af28c7ba78072ccb9baf557517d618c8ef1b9ab6875f4737425d9cba0aa3c0",
+      "overlay/fp8_headmix_reference117.py": "3ee2c10ebcdbc0ab5e39e4d9384df481a75f3cf99d59e66b9bcfb683e33f356d",
+      "overlay/selected153-env.json": "f70883692348dc3bae2f909ee48c9e2441ad7a82e26f2855b481289f4e0a2176",
+      "overlay/storage_selected153.py": "f5691fa4be5721f4e287f6303934184857504e9e9463fe02344b3c3c600c9913",
+      "store_model/fused_moe_c_decode.py": "6d7ad8f1323036fc5d2dbd4b9331687d409f599496fade41374465f1856e8404",
+      "store_model/hc_mix_triton_split.py": "e032df1774295cfef717dcc1b8e2b945753855a9afdaa631dc988f88ff11c25b",
+      "store_model/hc_split_candidate.py": "de18d0b81e0f334fe503c1291c36b0fa46efa7c2f167fec9619fdccdeadb57ac",
+      "store_model/slimquant_w4a8_marlin.py": "4f2a0102370812a744219efb12c20ce95a33cd8480904b428ba80f37004492a6",
+      "store_model/qsa_decode_hcu.py": "969cf90877102aef190b3b1c0e4113c0d81f99b16bf052ab0c7558d7efc06689",
+      "store_model/qwen_sparse_attn_backend.py": "8111cfc5e18279585f1e4dcfc6590049b332cfb72584f09070d9e652432031bb",
+      "store_model/qsa_indexer_hcu.py": "2703027b063938639fdea1951c057f7bac1da2268ff4348796098c29eca67d77",
+      "store_model/slimquant_w4a8.py": "55ddd0c75704a76a8bd65adf34a190405ed52d4feb92cfc827dd413518eae1d3",
+      "store_model/gemv28.so": "fedf72b933afc8bb34b2dd69c7afc47ba64fc01b89844446c86c307f7d71d67a",
+      "store_model/g44.so": "aaffc857cce629633d64494c5ff033e610e92f2a7a1b14a7a324a1e2935f13f4",
+      "store_model/g46.so": "ecb6e26abde32df9b6155b6598bdbcd4f788af71d8364bf5a77edfaef9ac7799",
+      "store_model/kvserve_fp8_history.py": "ed391c8346fc38ec5ecff8eba767b9b2613f6c45bdafbb1d2e54840451ff882d",
+      "store_model/libcache-nd.so": "dbd787c58ceb36a3fe57fe77974635c121426383c30d2f02f8d2ffaf515b2c1b",
+      "overlay/grouped_storage_io.py": "dc28171e162487712ffb67dc5c77db457d62ddd879386b81a9f4b02fee56fd53",
+      "overlay/native_mooncake_io.py": "bfa716000397851eeb58b4df1e31ed1f140b59d9fddfe0ea546c7a3cf5bb2d84",
+      "store_model/libpage-rows.so": "2d9ec089362f9662ed3df0709e95af976f37a5c5482b54bbbfa4d582bd9b7dda",
+      "overlay/idx_rows.py": "0036fea6dac701227c72f3a43b49070fb2ad6e4742e07388c8d945e6c9815d25",
+      "overlay/native_l3_linker.py": "825c7daaf7f2ed59609df51a3456e3d936ebf326a36242dba391297c70b66453",
+      "overlay/parent_completed.py": "5661c7e174912b9039d606a09bfce3bdff747d193cac5540e7b9cf2ea5c1121c",
+      "overlay/native_restore_pipeline.py": "aa2d433c7064b63171bbfa736d76d36babdefc3f91d3f1c5ff4e5dd11ec1ec1b",
+      "overlay/compact_indices.py": "2c3069f0202e0796f9069e7fd3dc2937b9db5875ee1f027c999f5e995ea34bf7"
+    },
+    "fp8_store_runtime_materialization": {
+      "overlay/parent_completed.py": {
+        "source": "kvserve/adapters/store/ssd_state_first/parent_completed.py",
+        "steps": [
+          "benchmarks/common/retained/apply_lc_ple.py",
+          "benchmarks/common/retained/apply_lc_ingress100.py"
+        ],
+        "reason": "Install lossless PLE state bindings and the LC ingress hook in the isolated runtime."
+      }
+    }
+  },
+  "deployed_manifest_sha256": "8b611f1574dac43aa057e0bb86e4469f6412e480de87c07b0509c5bba788c885",
+  "dispatch": {
+    "store_profile": "fp8-1214-split",
+    "bound_ranks": [
+      0,
+      1,
+      2,
+      3
+    ],
+    "write_markers": 8,
+    "model_dispatch_markers": {
+      "QSA": 4,
+      "MOE": 4,
+      "HC": 4
+    },
+    "passed": true,
+    "accuracy_verified": false,
+    "fp8_history_gather": [
+      [
+        2,
+        12,
+        66036
+      ],
+      [
+        1,
+        12,
+        66036
+      ],
+      [
+        0,
+        12,
+        66036
+      ],
+      [
+        3,
+        12,
+        66036
+      ],
+      [
+        1,
+        4,
+        66036
+      ],
+      [
+        2,
+        4,
+        66036
+      ],
+      [
+        0,
+        4,
+        66036
+      ],
+      [
+        3,
+        4,
+        66036
+      ]
+    ],
+    "compact_page_indices": [
+      [
+        0,
+        12288
+      ],
+      [
+        3,
+        12288
+      ],
+      [
+        2,
+        12288
+      ],
+      [
+        1,
+        12288
+      ],
+      [
+        1,
+        4096
+      ],
+      [
+        3,
+        4096
+      ],
+      [
+        0,
+        4096
+      ],
+      [
+        2,
+        4096
+      ]
+    ]
+  },
+  "dispatch_log": [
+    "STORE_MODEL_HIT MOE",
+    "STORE_MODEL_HIT MOE",
+    "STORE_MODEL_HIT MOE",
+    "STORE_MODEL_HIT MOE",
+    "STORE_MODEL_HIT HC",
+    "STORE_MODEL_HIT HC",
+    "STORE_MODEL_HIT HC",
+    "STORE_MODEL_HIT HC",
+    "STORE_MODEL_HIT QSA",
+    "STORE_MODEL_HIT QSA",
+    "STORE_MODEL_HIT QSA",
+    "STORE_MODEL_HIT QSA",
+    "STORE_R40_BIND rank=2 head=1 levels=2,3 layers=12 grouped=4 table=45af28c7ba78",
+    "STORE_R40_WRITE head=1 pages=1",
+    "STORE_R40_BIND rank=0 head=0 levels=2,3 layers=12 grouped=4 table=45af28c7ba78",
+    "STORE_R40_BIND rank=3 head=1 levels=2,3 layers=12 grouped=4 table=45af28c7ba78",
+    "STORE_R40_BIND rank=1 head=0 levels=2,3 layers=12 grouped=4 table=45af28c7ba78",
+    "STORE_R40_WRITE head=0 pages=1",
+    "STORE_R40_WRITE head=1 pages=1",
+    "STORE_R40_WRITE head=0 pages=1",
+    "STORE_R40_BIND rank=2 head=1 levels=2,3 layers=12 grouped=4 table=45af28c7ba78",
+    "STORE_R40_BIND rank=0 head=0 levels=2,3 layers=12 grouped=4 table=45af28c7ba78",
+    "STORE_R40_BIND rank=3 head=1 levels=2,3 layers=12 grouped=4 table=45af28c7ba78",
+    "STORE_R40_BIND rank=1 head=0 levels=2,3 layers=12 grouped=4 table=45af28c7ba78",
+    "STORE_R40_WRITE head=0 pages=64",
+    "STORE_R40_WRITE head=1 pages=64",
+    "STORE_R40_WRITE head=1 pages=64",
+    "STORE_R40_WRITE head=0 pages=64",
+    "STORE_KV_GATHER rank_device=2 batch=12 length=66036 dtype=e5m2 head=1",
+    "STORE_KV_GATHER rank_device=1 batch=12 length=66036 dtype=e5m2 head=1",
+    "STORE_KV_GATHER rank_device=0 batch=12 length=66036 dtype=e5m2 head=1",
+    "STORE_KV_GATHER rank_device=3 batch=12 length=66036 dtype=e5m2 head=1",
+    "STORE_KV_GATHER rank_device=1 batch=4 length=66036 dtype=e5m2 head=1",
+    "STORE_KV_GATHER rank_device=2 batch=4 length=66036 dtype=e5m2 head=1",
+    "STORE_KV_GATHER rank_device=0 batch=4 length=66036 dtype=e5m2 head=1",
+    "STORE_KV_GATHER rank_device=3 batch=4 length=66036 dtype=e5m2 head=1"
+  ],
+  "source_sha256": {
+    "evidence-kvserve-q38-lcfull-storef-ssd_l3-c16-kvserve/model.log": "180bbb65537825fc83bc59e39b856a0005f3bcba953a33eb38ec949bc2a05cf6",
+    "evidence-kvserve-q38-lcfull-storef-ssd_l3-c16-kvserve/forward.jsonl": "70891c261db76e95325ba3bfab079f18deeb3bc08ab1d5a077aa325ce9c2e16d",
+    "run-storef-ssd_l3-c16-kvserve/requests.jsonl": "274c658aa014c2bb84ceb04f83ec2a2a067121cdc37dcd970d671cde346f8467",
+    "run-storef-ssd_l3-c16-kvserve/summary.json": "de6b07e6e0def9a127b96e688dcf67943cbfb8af23b2e31c87bcef5473eb02fd",
+    "RESULT.json": "bb27cb75dd84108acf57f2e00a822070986e5b682bd1c2d2c8c39392d79f1338",
+    "QUALIFICATION.json": "966db22bae8a9cc47b89c4afa723ad7272682db853b36aaa8185af78f5d8c0c8",
+    "BUILD_RECEIPT.json": "240fdd0c80325b19379b1816776dbf86a4ed7ed6db6e063804c7bcad4a6b6546",
+    "evidence-kvserve-q38-lcfull-storef-ssd_l3-c16-kvserve/rank0.jsonl": "8fd79873b41a0460cc8281b994918f06300da98cc3c5208dffa25ae6ec09b5e9",
+    "evidence-kvserve-q38-lcfull-storef-ssd_l3-c16-kvserve/rank1.jsonl": "0cfea03410857dacca2c0b916e345c828a2d7d0a416472fc0f7226dd624320d1",
+    "evidence-kvserve-q38-lcfull-storef-ssd_l3-c16-kvserve/rank2.jsonl": "3c3035b81abe2008105e901420babc8c4082a7ea4a1746b22c7f7b1c38909fef",
+    "evidence-kvserve-q38-lcfull-storef-ssd_l3-c16-kvserve/rank3.jsonl": "263850ece83044e9d5ff06c38e3486e7773f3c814d8aae1dd546e40c6f1bde54"
+  },
+  "qualification_passed": true,
+  "ple_startup_passed": true,
+  "accuracy_verified": false
+}

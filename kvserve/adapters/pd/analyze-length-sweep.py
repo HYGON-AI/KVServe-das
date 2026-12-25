@@ -106,7 +106,7 @@ paths=("worker.sh","hotpot-client.py","profiling/gdn_backend.py","profiling/gdn_
 print(json.dumps(dict(model="Qwen3.8-Flash-Next-w4a8-slimquant-ngram-int8-mtp",
     sglang="HCU SGLang 0.5.18",
     image="sha256:461f8146292d3ca327f0b44350cbe2f29650783d2fa4b1d9179b21fc8a190ec5",
-    cards={"prefill":"f14r2n18 HCU6,7","decode":"f14r2n19 HCU0,1"},
+    cards={"prefill":"node-a.example HCU6,7","decode":"node-b.example HCU0,1"},
     context_limit=24576,prefill_token_budget=32768,max_concurrency=20,
     output_tokens_per_request=8,exact_input_lengths=LENGTHS,prompt_data_sha256=sha("hotpotqa.jsonl"),
     formulas={"ratio":"median summed raw sender wire bytes / median summed compressed sender wire bytes",

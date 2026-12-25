@@ -11,7 +11,7 @@ python3 "${KVSERVE_ROOT:?请设置为 KVServe-das 仓库根目录}/benchmarks/ru
   --cards 0,1 --prefill-numa 0,3 \
   --decode-cards 0,1 --decode-numa 0,3 \
   --graph decode --job-id YOUR_JOB_ID \
-  --tag YOUR_UNIQUE_TAG --workdir /public/home/YOUR_USER/YOUR_NEW_RUN_DIRECTORY \
+  --tag YOUR_UNIQUE_TAG --workdir /work/kvserve/YOUR_NEW_RUN_DIRECTORY \
   --execute
 ```
 

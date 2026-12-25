@@ -1,8 +1,9 @@
 #!/usr/bin/env bash
 # Modified by Hygon Information Technology Co., Ltd., 2026.
-# Run on the existing node18 job step before launching either test.
+# Run on an allocated node before launching either test.
 set -euo pipefail
-[[ "$(hostname -s)" == f14r2n18 && "${SLURM_JOB_ID:-}" == 983290 ]]
+[[ "${SLURM_JOB_ID:-}" =~ ^[0-9]+$ ]] || { echo "Run inside a Slurm allocation." >&2; exit 2; }
+[[ -z "${KVSERVE_NODE:-}" || "$(hostname -s)" == "${KVSERVE_NODE%%.*}" ]]
 root=$(cd "$(dirname "$0")/.." && pwd -P)
 kit=${KVSERVE_STORE_HANDOFF_DIR:-${KVSERVE_SHARED_DIR:-/srv/kvserve}/vllm-performance-dependencies}
 image=${KVSERVE_VLLM_IMAGE:-sha256:58279db9e5bb9fe6c0e5c682c7be4c1987eca3102081e82f6c3a241a7c702e6f}

@@ -2,7 +2,8 @@
 # Modified by Hygon Information Technology Co., Ltd., 2026.
 # Scenario 1: same-node real NVMe O_DIRECT KV offload; never a RAM owner.
 set -euo pipefail
-[[ "$(hostname -s)" == f14r2n18 && "${SLURM_JOB_ID:-}" == 983290 ]]
+[[ "${SLURM_JOB_ID:-}" =~ ^[0-9]+$ ]] || { echo "Run inside a Slurm allocation." >&2; exit 2; }
+[[ -z "${KVSERVE_NODE:-}" || "$(hostname -s)" == "${KVSERVE_NODE%%.*}" ]]
 root=$(cd "$(dirname "$0")/.." && pwd -P)
 suite=${1:?fresh lowercase suite tag}
 concurrency=${2:-8}
@@ -19,7 +20,7 @@ esac
 run="$root/runner/$suite"
 [[ ! -e "$run" ]] || { echo "Choose a fresh suite $suite" >&2; exit 2; }
 mkdir -p "$run"
-master=codex-int4-mooncake-master-983290
+master=codex-int4-mooncake-master-${SLURM_JOB_ID}
 current=
 current_volume=
 master_started=0
@@ -59,7 +60,7 @@ ss -ltn 'sport = :28551' | sed 1d | grep -q .
 
 for arm in "${arms[@]}"; do
   tag="$suite-ssd-$arm"
-  current="codex-realstore-$arm-$tag-983290"
+  current="codex-realstore-$arm-$tag-${SLURM_JOB_ID}"
   current_volume="kvserve-hcu-ssd-$tag"
   mark "launching SSD $arm"
   # Docker creates an exclusive named volume on /data/docker (local NVMe).

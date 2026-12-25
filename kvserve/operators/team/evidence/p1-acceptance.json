@@ -1,5 +1,5 @@
 {
-  "node": "f14r2n18",
+  "node": "node-a.example",
   "image": "kvserve-dcu:sglang-0.5.18-sf_b075-original-mixhq-lc",
   "image_id": "sha256:c2e2c9991ee317532e7639a1385e77ed8d3b267c13e14492a80b3e8a26265e05",
   "scope": "Accepted operator benchmarks under the requirement document. See each result for setup.",

@@ -1,0 +1,100 @@
+{
+  "scene": "hbm_cpu_offload",
+  "requests": 64,
+  "full_window_output_token_s": 61.5845314386314,
+  "complete_measured_window_s": 16.627552018,
+  "request_window_output_token_s": 62.29814700732234,
+  "client_ttft_mean_s": 2.4909739719375,
+  "client_tpot_mean_s": 0.029850313271875,
+  "historical_cached_tokens": 4194304,
+  "historical_recomputed_tokens": 0,
+  "actual_new_forward_tokens": 32000,
+  "read_api_activity_union_s": 0.023975733,
+  "read_payload_bytes": 245895174,
+  "read_reference": "none; no matched baseline measured",
+  "read_window_is_pure_hardware_time": false,
+  "graph_requested": {
+    "prefill": false,
+    "decode": true
+  },
+  "actual_graph_by_rank0_batch": {
+    "ForwardMode.EXTEND": {
+      "calls": 8,
+      "used": 0
+    },
+    "ForwardMode.DECODE": {
+      "calls": 128,
+      "used": 128
+    }
+  },
+  "graph_fallbacks": {
+    "ForwardMode.EXTEND": 0,
+    "ForwardMode.DECODE": 0
+  },
+  "cpu_slot_peak_bytes": [
+    2488905728,
+    2488905728,
+    2604277760,
+    2604277760
+  ],
+  "accuracy_verified": false,
+  "full_window_input_token_s": 254174.75738009147,
+  "full_window_new_input_token_s": 1924.5166074572314,
+  "restoration_calls_by_rank": [
+    17,
+    17,
+    17,
+    17
+  ],
+  "actual_graph_by_rank": {
+    "0": {
+      "prefill": {
+        "calls": 8,
+        "used": 0
+      },
+      "decode": {
+        "calls": 128,
+        "used": 128
+      }
+    },
+    "1": {
+      "prefill": {
+        "calls": 8,
+        "used": 0
+      },
+      "decode": {
+        "calls": 128,
+        "used": 128
+      }
+    },
+    "2": {
+      "prefill": {
+        "calls": 8,
+        "used": 0
+      },
+      "decode": {
+        "calls": 128,
+        "used": 128
+      }
+    },
+    "3": {
+      "prefill": {
+        "calls": 8,
+        "used": 0
+      },
+      "decode": {
+        "calls": 128,
+        "used": 128
+      }
+    }
+  },
+  "graph_disabled_eager_calls": {
+    "ForwardMode.EXTEND": 8,
+    "ForwardMode.DECODE": 0
+  },
+  "smoke": false,
+  "formal_performance_qualified": null,
+  "qualification_errors": [],
+  "test_group": "kvserve",
+  "runtime_arm": "lc"
+}
