@@ -213,11 +213,11 @@ class QuarkW4A4MXFP4(QuarkLinearScheme):
                 if _is_hcu:
                     raise NotImplementedError(
                         "Online MXFP4 quantization requires an HCU/ROCm device with "
-                        "FP4 hardware support (gfx95x, e.g. MI355x)."
+                        "FP4 hardware support."
                     )
                 raise NotImplementedError(
-                    "Online MXFP4 quantization requires an AMD ROCm device with "
-                    "FP4 hardware support (gfx95x, e.g. MI355x)."
+                    "Online MXFP4 quantization requires a supported ROCm device with "
+                    "FP4 hardware support."
                 )
             logger.info_once(
                 "Using online MXFP4 quantization in dense linear layers from a higher precision checkpoint. Beware that this optimization may degrade prediction quality - please validate your model accuracy. More details at https://docs.sglang.io/advanced_features/quantization.html#online-quantization."

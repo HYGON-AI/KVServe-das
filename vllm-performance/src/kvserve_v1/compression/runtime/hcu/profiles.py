@@ -9,6 +9,11 @@ from dataclasses import dataclass
 from typing import Mapping
 
 
+# The compliance rename changes the peer identity, so the protocol namespace
+# is versioned explicitly instead of claiming compatibility with the old v1 ID.
+PROFILE_VERSION = "v2"
+
+
 @dataclass(frozen=True)
 class CompressionProfile:
     name: str
@@ -20,12 +25,13 @@ class CompressionProfile:
 
     @property
     def format(self):
-        return f"hcu-{self.name}-v1"
+        return f"hcu-{self.name}-{PROFILE_VERSION}"
 
     @property
     def wire_format(self):
-        # Part of the v1 peer fingerprint; changing it breaks rolling upgrades.
-        return f"dcu-{self.name}-v1"
+        # This identity is part of the peer fingerprint. The v2 namespace makes
+        # the compliance rename an explicit protocol boundary for old peers.
+        return f"hcu-{self.name}-{PROFILE_VERSION}"
 
     def payload_bytes(self, raw_bytes):
         if raw_bytes <= 0 or raw_bytes % (self.group_size * 2):

@@ -88,11 +88,11 @@ class QuarkW4A4MXFp4MoE(QuarkMoEScheme):
                 if _is_hcu:
                     raise NotImplementedError(
                         "Online MXFP4 quantization for MoE layers requires an HCU/ROCm "
-                        "device with FP4 hardware support (gfx95x, e.g. MI355x)."
+                        "device with FP4 hardware support."
                     )
                 raise NotImplementedError(
-                    "Online MXFP4 quantization for MoE layers requires an AMD ROCm "
-                    "device with FP4 hardware support (gfx95x, e.g. MI355x)."
+                    "Online MXFP4 quantization for MoE layers requires a supported ROCm "
+                    "device with FP4 hardware support."
                 )
             logger.info_once(
                 "Using online MXFP4 quantization for MoE layers from a higher precision checkpoint. "
@@ -536,7 +536,7 @@ class QuarkW4A4MXFp4MoE(QuarkMoEScheme):
                         "Online MXFP4 quantization for MoE is unavailable on this HCU device."
                     )
                 raise NotImplementedError(
-                    "Online MXFP4 quantization for MoE is only supported on AMD GPUs."
+                    "Online MXFP4 quantization for MoE requires a compatible GPU."
                 )
 
             # Determine which weight parameter we're loading (w13 or w2)
@@ -706,7 +706,7 @@ class QuarkW4A4MXFp4MoE(QuarkMoEScheme):
                         raise NotImplementedError(
                             "MXFP4 quantization for MoE is unavailable on this HCU device."
                             if _is_hcu
-                            else "MXFP4 quantization for MoE is only supported on AMD GPUs."
+                            else "MXFP4 quantization for MoE requires a compatible GPU."
                         )
 
                     assert layer.w13_weight.device.type == "cuda"

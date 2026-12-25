@@ -2928,7 +2928,7 @@ def _dllm_attention_backend(view: Any) -> dict:
                 )
                 return {"attention_backend": "triton"}
             logger.warning(
-                "Attention backend is set to triton for diffusion LLM inference on AMD GPUs"
+                "Attention backend is set to triton for diffusion LLM inference on HIP-compatible accelerators"
             )
             return {"attention_backend": "triton"}
     elif is_npu():

@@ -1,6 +1,6 @@
 {
-  "source": "C:\\Users\\Administrator\\Documents\\ChatGPT\\DCU优化\\deliverables\\KVServe_DCU_Compare_20261129",
-  "remote_code_directory": "/srv/kvserve/KVServe_DCU_Compare_20261129",
+  "source": "C:\\Users\\Administrator\\Documents\\ChatGPT\\hcu优化\\deliverables\\KVServe_HCU_Compare_20261129",
+  "remote_code_directory": "/srv/kvserve/KVServe_HCU_Compare_20261129",
   "image": "sha256:461f8146292d3ca327f0b44350cbe2f29650783d2fa4b1d9179b21fc8a190ec5",
   "scenarios_completed": 3,
   "cases": 10,
